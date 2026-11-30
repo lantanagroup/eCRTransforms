@@ -6130,9 +6130,20 @@
                   <text value="Intradermal"/>
                </route>
                <doseAndRate>
-                  <doseQuantity>
-                     <unit value="mL"/>
-                  </doseQuantity>
+                  <doseRange>
+                     <low>
+                        <value value="1"/>
+                        <unit value="mL"/>
+                        <system value="http://unitsofmeasure.org"/>
+                        <code value="mL"/>
+                     </low>
+                     <high>
+                        <value value="30"/>
+                        <unit value="mL"/>
+                        <system value="http://unitsofmeasure.org"/>
+                        <code value="mL"/>
+                     </high>
+                  </doseRange>
                </doseAndRate>
             </dosageInstruction>
             <dispenseRequest>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 245-->
+<!--Element count: 323-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -193,6 +193,26 @@
                <entry>
                   <reference value="urn:uuid:UUID013"/>
                </entry>
+               <!--2.16.840.1.113883.10.20.22.4.16:2014-06-09-->
+               <entry>
+                  <reference value="urn:uuid:UUID014"/>
+               </entry>
+               <!--2.16.840.1.113883.10.20.22.4.16:2014-06-09-->
+               <entry>
+                  <reference value="urn:uuid:UUID015"/>
+               </entry>
+               <!--2.16.840.1.113883.10.20.22.4.16:2014-06-09-->
+               <entry>
+                  <reference value="urn:uuid:UUID016"/>
+               </entry>
+               <!--2.16.840.1.113883.10.20.22.4.16:2014-06-09-->
+               <entry>
+                  <reference value="urn:uuid:UUID017"/>
+               </entry>
+               <!--2.16.840.1.113883.10.20.22.4.16:2014-06-09-->
+               <entry>
+                  <reference value="urn:uuid:UUID018"/>
+               </entry>
             </section>
             <section>
                <title value="Admission Medications"/>
@@ -208,7 +228,7 @@
                </text>
                <!--2.16.840.1.113883.10.20.22.4.16:2014-06-09-->
                <entry>
-                  <reference value="urn:uuid:UUID014"/>
+                  <reference value="urn:uuid:UUID019"/>
                </entry>
             </section>
             <section>
@@ -267,7 +287,7 @@
                   <div xmlns="http://www.w3.org/1999/xhtml">No information</div>
                </text>
                <entry>
-                  <reference value="urn:uuid:UUID015"/>
+                  <reference value="urn:uuid:UUID020"/>
                </entry>
             </section>
             <section>
@@ -284,7 +304,7 @@
                   <div xmlns="http://www.w3.org/1999/xhtml">No information</div>
                </text>
                <entry>
-                  <reference value="urn:uuid:UUID016"/>
+                  <reference value="urn:uuid:UUID021"/>
                </entry>
             </section>
             <section>
@@ -395,13 +415,13 @@
                </language>
             </communication>
             <managingOrganization>
-               <reference value="urn:uuid:UUID017"/>
+               <reference value="urn:uuid:UUID022"/>
             </managingOrganization>
          </Patient>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID017"/>
+      <fullUrl value="urn:uuid:UUID022"/>
       <resource>
          <Organization>
             <meta>
@@ -427,7 +447,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID018"/>
+      <fullUrl value="urn:uuid:UUID023"/>
       <resource>
          <Patient>
             <text>
@@ -450,7 +470,7 @@
             <birthDate value="1955-03-15"/>
             <link>
                <other>
-                  <reference value="urn:uuid:UUID019"/>
+                  <reference value="urn:uuid:UUID024"/>
                </other>
                <type value="seealso"/>
             </link>
@@ -458,7 +478,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID019"/>
+      <fullUrl value="urn:uuid:UUID024"/>
       <resource>
          <RelatedPerson>
             <identifier>
@@ -524,17 +544,17 @@
             </period>
             <location>
                <location>
-                  <reference value="urn:uuid:UUID020"/>
+                  <reference value="urn:uuid:UUID025"/>
                </location>
             </location>
             <serviceProvider>
-               <reference value="urn:uuid:UUID021"/>
+               <reference value="urn:uuid:UUID026"/>
             </serviceProvider>
          </Encounter>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID020"/>
+      <fullUrl value="urn:uuid:UUID025"/>
       <resource>
          <Location>
             <meta>
@@ -560,13 +580,13 @@
                <postalCode value="02101"/>
             </address>
             <managingOrganization>
-               <reference value="urn:uuid:UUID021"/>
+               <reference value="urn:uuid:UUID026"/>
             </managingOrganization>
          </Location>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID021"/>
+      <fullUrl value="urn:uuid:UUID026"/>
       <resource>
          <Organization>
             <meta>
@@ -601,7 +621,7 @@
                <value value="1111111111"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID022"/>
+               <reference value="urn:uuid:UUID027"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -615,7 +635,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID022"/>
+      <fullUrl value="urn:uuid:UUID027"/>
       <resource>
          <Practitioner>
             <meta>
@@ -659,7 +679,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID023"/>
+      <fullUrl value="urn:uuid:UUID028"/>
       <resource>
          <Provenance>
             <target>
@@ -681,7 +701,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID024"/>
+      <fullUrl value="urn:uuid:UUID029"/>
       <resource>
          <Provenance>
             <target>
@@ -697,7 +717,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID015"/>
+      <fullUrl value="urn:uuid:UUID020"/>
       <resource>
          <Condition>
             <meta>
@@ -721,7 +741,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID016"/>
+      <fullUrl value="urn:uuid:UUID021"/>
       <resource>
          <Observation>
             <meta>
@@ -811,7 +831,7 @@
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID025"/>
+               <reference value="urn:uuid:UUID030"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -832,7 +852,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID025"/>
+      <fullUrl value="urn:uuid:UUID030"/>
       <resource>
          <Medication>
             <meta>
@@ -872,7 +892,7 @@
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID026"/>
+               <reference value="urn:uuid:UUID031"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -899,7 +919,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID026"/>
+      <fullUrl value="urn:uuid:UUID031"/>
       <resource>
          <Medication>
             <meta>
@@ -939,7 +959,7 @@
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID027"/>
+               <reference value="urn:uuid:UUID032"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -955,7 +975,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID027"/>
+      <fullUrl value="urn:uuid:UUID032"/>
       <resource>
          <Medication>
             <meta>
@@ -985,7 +1005,7 @@
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID028"/>
+               <reference value="urn:uuid:UUID033"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -1001,7 +1021,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID028"/>
+      <fullUrl value="urn:uuid:UUID033"/>
       <resource>
          <Medication>
             <meta>
@@ -1031,7 +1051,7 @@
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID029"/>
+               <reference value="urn:uuid:UUID034"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -1051,7 +1071,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID029"/>
+      <fullUrl value="urn:uuid:UUID034"/>
       <resource>
          <Medication>
             <meta>
@@ -1081,7 +1101,7 @@
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID030"/>
+               <reference value="urn:uuid:UUID035"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -1101,7 +1121,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID030"/>
+      <fullUrl value="urn:uuid:UUID035"/>
       <resource>
          <Medication>
             <meta>
@@ -1120,6 +1140,309 @@
    <entry>
       <fullUrl value="urn:uuid:UUID014"/>
       <resource>
+         <MedicationRequest>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="MT-REQ-DOSE-RANGE"/>
+            </identifier>
+            <status value="active"/>
+            <intent value="plan"/>
+            <medicationReference>
+               <reference value="urn:uuid:UUID036"/>
+            </medicationReference>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <authoredOn value="2026-07-27T10:30:00+10:00"/>
+            <requester>
+               <reference value="urn:uuid:UUID005"/>
+            </requester>
+            <dosageInstruction>
+               <timing>
+                  <repeat>
+                     <boundsPeriod>
+                        <start value="2026-07-20"/>
+                        <end value="2026-07-25"/>
+                     </boundsPeriod>
+                  </repeat>
+               </timing>
+               <doseAndRate>
+                  <doseRange>
+                     <low>
+                        <value value="1"/>
+                        <unit value="mg"/>
+                        <system value="http://unitsofmeasure.org"/>
+                        <code value="mg"/>
+                     </low>
+                     <high>
+                        <value value="2"/>
+                        <unit value="mg"/>
+                        <system value="http://unitsofmeasure.org"/>
+                        <code value="mg"/>
+                     </high>
+                  </doseRange>
+               </doseAndRate>
+            </dosageInstruction>
+         </MedicationRequest>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID036"/>
+      <resource>
+         <Medication>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication"/>
+            </meta>
+            <code>
+               <coding>
+                  <system value="http://www.nlm.nih.gov/research/umls/rxnorm"/>
+                  <code value="1191"/>
+                  <display value="aspirin"/>
+               </coding>
+            </code>
+         </Medication>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID015"/>
+      <resource>
+         <MedicationRequest>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="MT-REQ-DOSE-RANGE-OUTER-UNIT"/>
+            </identifier>
+            <status value="active"/>
+            <intent value="plan"/>
+            <medicationReference>
+               <reference value="urn:uuid:UUID037"/>
+            </medicationReference>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <authoredOn value="2026-07-27T10:30:00+10:00"/>
+            <requester>
+               <reference value="urn:uuid:UUID005"/>
+            </requester>
+            <dosageInstruction>
+               <timing>
+                  <repeat>
+                     <boundsPeriod>
+                        <start value="2026-07-20"/>
+                        <end value="2026-07-25"/>
+                     </boundsPeriod>
+                  </repeat>
+               </timing>
+               <doseAndRate>
+                  <doseRange>
+                     <low>
+                        <value value="1"/>
+                        <unit value="mL"/>
+                        <system value="http://unitsofmeasure.org"/>
+                        <code value="mL"/>
+                     </low>
+                     <high>
+                        <value value="30"/>
+                        <unit value="mL"/>
+                        <system value="http://unitsofmeasure.org"/>
+                        <code value="mL"/>
+                     </high>
+                  </doseRange>
+               </doseAndRate>
+            </dosageInstruction>
+         </MedicationRequest>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID037"/>
+      <resource>
+         <Medication>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication"/>
+            </meta>
+            <code>
+               <coding>
+                  <system value="http://www.nlm.nih.gov/research/umls/rxnorm"/>
+                  <code value="1191"/>
+                  <display value="aspirin"/>
+               </coding>
+            </code>
+         </Medication>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID016"/>
+      <resource>
+         <MedicationRequest>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="MT-REQ-RATE-RANGE"/>
+            </identifier>
+            <status value="active"/>
+            <intent value="plan"/>
+            <medicationReference>
+               <reference value="urn:uuid:UUID038"/>
+            </medicationReference>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <authoredOn value="2026-07-27T10:30:00+10:00"/>
+            <requester>
+               <reference value="urn:uuid:UUID005"/>
+            </requester>
+            <dosageInstruction>
+               <timing>
+                  <repeat>
+                     <boundsPeriod>
+                        <start value="2026-07-20"/>
+                        <end value="2026-07-25"/>
+                     </boundsPeriod>
+                  </repeat>
+               </timing>
+               <doseAndRate>
+                  <doseQuantity>
+                     <value value="1"/>
+                     <unit value="mg"/>
+                     <system value="http://unitsofmeasure.org"/>
+                     <code value="mg"/>
+                  </doseQuantity>
+                  <rateRange>
+                     <low>
+                        <value value="5"/>
+                        <unit value="mL/h"/>
+                     </low>
+                     <high>
+                        <value value="10"/>
+                        <unit value="mL/h"/>
+                     </high>
+                  </rateRange>
+               </doseAndRate>
+            </dosageInstruction>
+         </MedicationRequest>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID038"/>
+      <resource>
+         <Medication>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication"/>
+            </meta>
+            <code>
+               <coding>
+                  <system value="http://www.nlm.nih.gov/research/umls/rxnorm"/>
+                  <code value="1191"/>
+                  <display value="aspirin"/>
+               </coding>
+            </code>
+         </Medication>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID017"/>
+      <resource>
+         <MedicationRequest>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="MT-REQ-NULLDOSE-RATE"/>
+            </identifier>
+            <status value="active"/>
+            <intent value="plan"/>
+            <medicationReference>
+               <reference value="urn:uuid:UUID039"/>
+            </medicationReference>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <authoredOn value="2026-07-27T10:30:00+10:00"/>
+            <requester>
+               <reference value="urn:uuid:UUID005"/>
+            </requester>
+            <dosageInstruction>
+               <doseAndRate>
+                  <rateQuantity>
+                     <value value="5"/>
+                     <unit value="mL/h"/>
+                  </rateQuantity>
+               </doseAndRate>
+            </dosageInstruction>
+         </MedicationRequest>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID039"/>
+      <resource>
+         <Medication>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication"/>
+            </meta>
+            <code>
+               <coding>
+                  <system value="http://www.nlm.nih.gov/research/umls/rxnorm"/>
+                  <code value="1191"/>
+                  <display value="aspirin"/>
+               </coding>
+            </code>
+         </Medication>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID018"/>
+      <resource>
+         <MedicationAdministration>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-medicationadministration"/>
+               <!--CDA templateId: urn:hl7ii:2.16.840.1.113883.10.20.22.4.16:2014-06-09-->
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="MT-ADM-DOSE-RANGE"/>
+            </identifier>
+            <status value="completed"/>
+            <medicationReference>
+               <reference value="urn:uuid:UUID040"/>
+            </medicationReference>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <effectivePeriod>
+               <start value="2026-07-20"/>
+               <end value="2026-07-25"/>
+            </effectivePeriod>
+         </MedicationAdministration>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID040"/>
+      <resource>
+         <Medication>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication"/>
+            </meta>
+            <code>
+               <coding>
+                  <system value="http://www.nlm.nih.gov/research/umls/rxnorm"/>
+                  <code value="1191"/>
+                  <display value="aspirin"/>
+               </coding>
+            </code>
+         </Medication>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID019"/>
+      <resource>
          <MedicationAdministration>
             <meta>
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-medicationadministration"/>
@@ -1131,7 +1454,7 @@
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID031"/>
+               <reference value="urn:uuid:UUID041"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -1152,7 +1475,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID031"/>
+      <fullUrl value="urn:uuid:UUID041"/>
       <resource>
          <Medication>
             <meta>

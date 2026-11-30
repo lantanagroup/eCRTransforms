@@ -113,4 +113,25 @@
         <x:expect label="X3. never more than one effective[x]"
             test="every $m in //fhir:MedicationAdministration satisfies count($m/fhir:*[starts-with(local-name(), 'effective')]) le 1" />
     </x:scenario>
+    <!-- 20261130 Claude (SG decision 2026-11-30): a dose or rate given as a range (low/high) gave an empty
+         element (invalid FHIR), or a quantity with a unit and no value. A planned medication now gets
+         doseRange / rateRange; an administered one gets no dose or rate for a range (FHIR has no range
+         form there). A rate whose dose is null-flavored is no longer lost. -->
+    <x:scenario label="Y. dose and rate ranges">
+        <x:context href="../../integration-tests/documents/testMedTime.xml" />
+        <x:expect label="Y1. planned, dose range: doseRange low and high with UCUM"
+            test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MT-REQ-DOSE-RANGE']/fhir:dosageInstruction/fhir:doseAndRate/fhir:doseRange/fhir:low[fhir:value/@value = '1'][fhir:unit/@value = 'mg'][fhir:system/@value = 'http://unitsofmeasure.org'][fhir:code/@value = 'mg'] and //fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MT-REQ-DOSE-RANGE']/fhir:dosageInstruction/fhir:doseAndRate/fhir:doseRange/fhir:high/fhir:value/@value = '2'" />
+        <x:expect label="Y2. planned, dose range with the unit on the outer element only: the unit is applied to low and high"
+            test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MT-REQ-DOSE-RANGE-OUTER-UNIT']/fhir:dosageInstruction/fhir:doseAndRate/fhir:doseRange/fhir:low[fhir:value/@value = '1']/fhir:unit/@value = 'mL' and //fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MT-REQ-DOSE-RANGE-OUTER-UNIT']/fhir:dosageInstruction/fhir:doseAndRate/fhir:doseRange/fhir:high[fhir:value/@value = '30']/fhir:unit/@value = 'mL'" />
+        <x:expect label="Y3. planned, rate range: rateRange beside the dose"
+            test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MT-REQ-RATE-RANGE']/fhir:dosageInstruction/fhir:doseAndRate/fhir:rateRange/fhir:low/fhir:value/@value = '5' and //fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MT-REQ-RATE-RANGE']/fhir:dosageInstruction/fhir:doseAndRate/fhir:rateRange/fhir:high/fhir:value/@value = '10' and //fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MT-REQ-RATE-RANGE']/fhir:dosageInstruction/fhir:doseAndRate/fhir:doseQuantity/fhir:value/@value = '1'" />
+        <x:expect label="Y4. planned, null-flavored dose with a rate: the rate is carried"
+            test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MT-REQ-NULLDOSE-RATE']/fhir:dosageInstruction/fhir:doseAndRate/fhir:rateQuantity/fhir:value/@value = '5'" />
+        <x:expect label="Y5. administered, dose range: no dose and no dosage"
+            test="count(//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MT-ADM-DOSE-RANGE']) = 1 and count(//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MT-ADM-DOSE-RANGE']/fhir:dosage) = 0" />
+        <x:expect label="Y6. no element anywhere in the Bundle is empty"
+            test="count(//fhir:*[not(*) and not(@*)]) = 0" />
+        <x:expect label="Y7. control: a plain dose is unchanged"
+            test="//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MT-FREQ-VALUE-ONLY']/fhir:dosage/fhir:dose/fhir:value/@value = '2'" />
+    </x:scenario>
 </x:description>

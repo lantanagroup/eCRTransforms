@@ -99,7 +99,7 @@
            opened dosageInstruction although the timing logic inside handles it) and cda:maxDoseQuantity (a med with
            only a max dose lost its maxDosePerPeriod) -->
       <xsl:if
-        test="cda:text or cda:approachSiteCode or cda:routeCode or (not(cda:doseQuantity/@nullFlavor) and cda:doseQuantity) or cda:effectiveTime[@xsi:type = 'IVL_TS'] or cda:effectiveTime[@operator = 'A'] or cda:effectiveTime[@value] or cda:maxDoseQuantity">
+        test="cda:text or cda:approachSiteCode or cda:routeCode or (not(cda:doseQuantity/@nullFlavor) and cda:doseQuantity) or cda:rateQuantity[@value or cda:low/@value or cda:high/@value] or cda:effectiveTime[@xsi:type = 'IVL_TS'] or cda:effectiveTime[@operator = 'A'] or cda:effectiveTime[@value] or cda:maxDoseQuantity">
         <dosageInstruction>
           <xsl:choose>
             <xsl:when test="cda:text">
@@ -179,14 +179,22 @@
           
           
           <!--MD: doseAndRate must have at lease one child element -->
-          <xsl:if test="(not(cda:doseQuantity/@nullFlavor) and cda:doseQuantity) or (not(cda:rateQuantity/@nullFlavor) and cda:rateQuantity)">
+          <!-- 20261130 Claude (SG decision 2026-11-30): a dose or rate given as low/high gives doseRange /
+               rateRange; doseAndRate is written only when it has content; and a rate whose dose is
+               null-flavored now opens dosageInstruction (guard above), so it is no longer lost. -->
+          <xsl:variable name="vDoseAndRate">
+            <xsl:apply-templates select="cda:doseQuantity">
+              <xsl:with-param name="pElementName">doseQuantity</xsl:with-param>
+              <xsl:with-param name="pRangeElementName">doseRange</xsl:with-param>
+            </xsl:apply-templates>
+            <xsl:apply-templates select="cda:rateQuantity">
+              <xsl:with-param name="pElementName">rateQuantity</xsl:with-param>
+              <xsl:with-param name="pRangeElementName">rateRange</xsl:with-param>
+            </xsl:apply-templates>
+          </xsl:variable>
+          <xsl:if test="$vDoseAndRate/*">
             <doseAndRate>
-              <xsl:apply-templates select="cda:doseQuantity">
-                <xsl:with-param name="pElementName">doseQuantity</xsl:with-param>
-              </xsl:apply-templates>
-              <xsl:apply-templates select="cda:rateQuantity">
-                <xsl:with-param name="pElementName">rateQuantity</xsl:with-param>
-              </xsl:apply-templates>
+              <xsl:copy-of select="$vDoseAndRate/node()" />
             </doseAndRate>
           </xsl:if>
           <!-- 20260729 Claude: Fix - the denominator emitted unit/system unconditionally, producing unit value="" when

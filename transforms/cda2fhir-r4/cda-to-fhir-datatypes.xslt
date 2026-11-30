@@ -636,46 +636,62 @@
   <xsl:template match="cda:doseQuantity | cda:rateQuantity">
     <!-- RG: Refactoring note - Look for use of this template, and see if we can refactor the whole Dosage datatype out of the resources and into this file -->
     <xsl:param name="pElementName">doseQuantity</xsl:param>
+    <!-- 20261130 Claude (SG decision 2026-11-30): name of the Range element to write when the quantity is
+         given as low/high (doseRange, rateRange). Callers whose FHIR target has no range form
+         (MedicationAdministration dose/rate, Immunization.doseQuantity) do not pass it, and a range
+         then gives no element, only a comment. -->
+    <xsl:param name="pRangeElementName" />
     <!-- 20261125 Claude (SG decision 2026-11-25): a null-flavored dose or rate quantity gives no element. That was
          already the behaviour for every caller: all of them passed pSimpleQuantity true, so the branch that wrote
          a nullFlavor as Quantity.code never ran (and was wrong: a display word such as "Unknown" as the code,
          against the v3-NullFlavor system, with code before system). The parameter and that branch are removed. -->
-    <xsl:if test="not(@nullFlavor)">
-      <xsl:element name="{$pElementName}">
-        <xsl:if test="@value">
-          <value>
-            <xsl:attribute name="value">
-              <xsl:call-template name="add-leading-zero-to-real">
+    <!-- 20261130 Claude (SG decision 2026-11-30): the element is written only when there is a value. A range
+         (low/high, conformant CDA) used to give an empty element, or a unit with no value. -->
+    <xsl:choose>
+      <xsl:when test="@nullFlavor" />
+      <xsl:when test="@value">
+        <xsl:element name="{$pElementName}">
+          <xsl:call-template name="dose-quantity-content">
+            <xsl:with-param name="pValue" select="@value" />
+            <xsl:with-param name="pUnit" select="@unit" />
+          </xsl:call-template>
+        </xsl:element>
+      </xsl:when>
+      <xsl:when test="(cda:low/@value or cda:high/@value) and string-length($pRangeElementName) > 0">
+        <xsl:variable name="vOuterUnit" select="@unit" />
+        <xsl:element name="{$pRangeElementName}">
+          <xsl:for-each select="cda:low[@value], cda:high[@value]">
+            <xsl:element name="{local-name()}">
+              <xsl:call-template name="dose-quantity-content">
                 <xsl:with-param name="pValue" select="@value" />
+                <xsl:with-param name="pUnit" select="(@unit, $vOuterUnit)[1]" />
               </xsl:call-template>
-            </xsl:attribute>
-          </value>
-          <!--<xsl:choose>
-                        <xsl:when test="@value and starts-with(@value, '.')">
-                            <value>
-                                <xsl:attribute name="value">
-                                    <xsl:value-of select="concat('0', @value)" />
-                                </xsl:attribute>
-                            </value>
-                        </xsl:when>
-                        <xsl:when test="@value">
-                            <value>
-                                <xsl:attribute name="value">
-                                    <xsl:value-of select="@value" />
-                                </xsl:attribute>
-                            </value>
-                        </xsl:when>
-                    </xsl:choose>-->
-        </xsl:if>
-        <xsl:if test="@unit">
-          <unit value="{@unit}" />
-        </xsl:if>
-        <!-- RT-C4: system and code for a known UCUM unit (see $gvKnownUcumUnits above) -->
-        <xsl:if test="@value and not(@nullFlavor) and @unit = $gvKnownUcumUnits">
-          <system value="http://unitsofmeasure.org" />
-          <code value="{@unit}" />
-        </xsl:if>
-      </xsl:element>
+            </xsl:element>
+          </xsl:for-each>
+        </xsl:element>
+      </xsl:when>
+      <xsl:when test="cda:low/@value or cda:high/@value">
+        <xsl:comment>WARNING: <xsl:value-of select="local-name()" /> given as a range is not carried: <xsl:value-of select="$pElementName" /> has no range form in FHIR</xsl:comment>
+      </xsl:when>
+    </xsl:choose>
+  </xsl:template>
+  <!-- value, unit and (RT-C4) system and code for a known UCUM unit (see $gvKnownUcumUnits above) -->
+  <xsl:template name="dose-quantity-content">
+    <xsl:param name="pValue" />
+    <xsl:param name="pUnit" />
+    <value>
+      <xsl:attribute name="value">
+        <xsl:call-template name="add-leading-zero-to-real">
+          <xsl:with-param name="pValue" select="$pValue" />
+        </xsl:call-template>
+      </xsl:attribute>
+    </value>
+    <xsl:if test="$pUnit">
+      <unit value="{$pUnit}" />
+    </xsl:if>
+    <xsl:if test="$pUnit = $gvKnownUcumUnits">
+      <system value="http://unitsofmeasure.org" />
+      <code value="{$pUnit}" />
     </xsl:if>
   </xsl:template>
   <!-- TEMPLATE: name -->

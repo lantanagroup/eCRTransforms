@@ -281,7 +281,10 @@
 
   <xsl:template name="get-dosage">
     <xsl:if test="cda:routeCode[not(@nullFlavor) or cda:translation] or cda:doseQuantity[not(@nullFlavor)] or cda:approachSiteCode[not(@nullFlavor)] or cda:rateQuantity[not(@nullFlavor)]">
-      <dosage>
+      <!-- 20261130 Claude (SG decision 2026-11-30): dosage is written only when it has content. A dose or rate
+           given as a range gives no element here (MedicationAdministration has no range form), which
+           used to leave an empty dose, rate or dosage. -->
+      <xsl:variable name="vDosage">
         <xsl:apply-templates select="cda:approachSiteCode[not(@nullFlavor)]">
           <xsl:with-param name="pElementName">site</xsl:with-param>
         </xsl:apply-templates>
@@ -308,7 +311,12 @@
         <xsl:apply-templates select="cda:rateQuantity[not(@nullFlavor)]">
           <xsl:with-param name="pElementName">rateQuantity</xsl:with-param>
         </xsl:apply-templates>
-      </dosage>
+      </xsl:variable>
+      <xsl:if test="$vDosage/*">
+        <dosage>
+          <xsl:copy-of select="$vDosage/node()" />
+        </dosage>
+      </xsl:if>
     </xsl:if>
   </xsl:template>
 

@@ -355,6 +355,22 @@
               In any other document type the 4.49s are separate Encounter resources, and borrowing one
               encounter's class for another was a data leak. -->
       <xsl:choose>
+        <!-- 20261130 Claude (SG decision 2026-11-30): the external encounter case. The eCR FHIR IG says, on the
+             eICR Composition profile page: "Where a trigger occurs outside of an encounter and Encounter.class
+             is set to PHC2237, system=2.16.840.1.114222.4.5.274 (External Encounter) ...". So class carries
+             PHC2237 itself. It used to fall to the otherwise branch below and get a data-absent-reason of
+             "unknown". The comment there calls the class binding REQUIRED; that was wrong. It is extensible
+             in base R4, us-core-encounter and eicr-encounter, so a code outside ActEncounterCode is allowed
+             when none of its concepts applies, which is exactly this case. Tested first, so an
+             ActEncounterCode elsewhere in the document does not replace it. PHC2237 is also still written
+             to Encounter.type by the loop after this choose. -->
+        <xsl:when test="cda:code[@code = 'PHC2237'][@codeSystem = '2.16.840.1.114222.4.5.274']">
+          <class>
+            <system value="urn:oid:2.16.840.1.114222.4.5.274" />
+            <code value="PHC2237" />
+            <display value="External Encounter" />
+          </class>
+        </xsl:when>
         <xsl:when test="cda:code[@codeSystem = '2.16.840.1.113883.5.4']">
           <class>
             <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode" />
@@ -404,6 +420,9 @@
           <!-- 20260804 Claude (CDAFHIR-051): was a v3-NullFlavor NI coding (the 20260729 note below fixed
                the display spelling but left the underlying violation). Encounter.class is 1..1 with a
                REQUIRED binding to ActEncounterCode, so NI was a conformance failure rather than a null.
+               [20261130 correction: the binding is extensible, not required, and PHC2237 no longer lands
+               here; see the first branch of this choose. This branch now serves only codes that are neither
+               an ActEncounterCode nor PHC2237.]
                Live on the eICR External Encounter shape: encompassingEncounter/code PHC2237 is a PHIN VS
                local code with no translations and no ActEncounterCode anywhere in the document - the
                absence of a class is the entire point of an External Encounter, so every document using

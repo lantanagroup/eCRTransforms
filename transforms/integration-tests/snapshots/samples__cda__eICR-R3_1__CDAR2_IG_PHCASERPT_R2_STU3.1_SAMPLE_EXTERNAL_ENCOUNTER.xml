@@ -1444,9 +1444,9 @@
             </identifier>
             <status value="unknown"/>
             <class>
-               <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                  <valueCode value="unknown"/>
-               </extension>
+               <system value="urn:oid:2.16.840.1.114222.4.5.274"/>
+               <code value="PHC2237"/>
+               <display value="External Encounter"/>
             </class>
             <type>
                <coding>

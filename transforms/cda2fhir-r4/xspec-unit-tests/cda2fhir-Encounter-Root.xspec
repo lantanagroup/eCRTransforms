@@ -638,4 +638,95 @@
         <x:context href="../../integration-tests/documents/testLoc.xml" />
         <x:expect label="1. first location unchanged" test="exists(//fhir:Location[fhir:identifier/fhir:value/@value = 'fac1'][fhir:name/@value = 'Test Hospital ED'][fhir:address/fhir:line/@value = '5 Hospital Rd'])" />
     </x:scenario>
+  <!-- 20261130 Claude (SG decision 2026-11-30): Encounter.class for the external encounter case. The eCR FHIR IG
+       (eICR Composition profile page) says that where a trigger occurs outside of an encounter, Encounter.class is
+       set to PHC2237, system 2.16.840.1.114222.4.5.274 (External Encounter). The transform wrote a
+       data-absent-reason of "unknown" instead, on the mistaken ground that the class binding is required; it is
+       extensible in base R4, US Core and eicr-encounter. PHC2237 is still also written to Encounter.type. -->
+  <x:scenario label="J. Encounter.class for the external encounter case (PHC2237)">
+    <x:scenario label="J1. external encounter: class is PHC2237">
+      <x:context select="//cda:encompassingEncounter">
+        <ClinicalDocument xmlns="urn:hl7-org:v3" lcg:uuid="00000000-0000-0000-0000-0000000001e0">
+          <templateId root="2.16.840.1.113883.10.20.15.2" />
+          <componentOf>
+            <encompassingEncounter lcg:uuid="00000000-0000-0000-0000-0000000001e1">
+              <id nullFlavor="NA" />
+              <code code="PHC2237" codeSystem="2.16.840.1.114222.4.5.274" codeSystemName="PHIN VS (CDC Local Coding System)" displayName="External Encounter" />
+              <effectiveTime>
+                <low nullFlavor="NA" />
+              </effectiveTime>
+            </encompassingEncounter>
+          </componentOf>
+        </ClinicalDocument>
+      </x:context>
+      <x:expect label="J1a. class system and code" test="fhir:Encounter/fhir:class/fhir:system/@value = 'urn:oid:2.16.840.1.114222.4.5.274' and fhir:Encounter/fhir:class/fhir:code/@value = 'PHC2237'" />
+      <x:expect label="J1b. class display" test="fhir:Encounter/fhir:class/fhir:display/@value = 'External Encounter'" />
+      <x:expect label="J1c. no data-absent-reason on class" test="empty(fhir:Encounter/fhir:class/fhir:extension)" />
+      <x:expect label="J1d. element order inside class: system, code, display" test="string-join(fhir:Encounter/fhir:class/fhir:*/local-name(), ' ') = 'system code display'" />
+      <x:expect label="J1e. PHC2237 is still an Encounter.type" test="fhir:Encounter/fhir:type/fhir:coding/fhir:code/@value = 'PHC2237'" />
+    </x:scenario>
+    <x:scenario label="J2. external encounter stays PHC2237 even when a body Encounter Activity has an ActEncounterCode">
+      <x:context select="//cda:encompassingEncounter">
+        <ClinicalDocument xmlns="urn:hl7-org:v3" lcg:uuid="00000000-0000-0000-0000-0000000001e0">
+          <templateId root="2.16.840.1.113883.10.20.15.2" />
+          <componentOf>
+            <encompassingEncounter lcg:uuid="00000000-0000-0000-0000-0000000001e1">
+              <id nullFlavor="NA" />
+              <code code="PHC2237" codeSystem="2.16.840.1.114222.4.5.274" codeSystemName="PHIN VS (CDC Local Coding System)" displayName="External Encounter" />
+              <effectiveTime>
+                <low nullFlavor="NA" />
+              </effectiveTime>
+            </encompassingEncounter>
+          </componentOf>
+          <component><structuredBody><component><section>
+            <templateId root="2.16.840.1.113883.10.20.22.2.22.1" extension="2015-08-01" />
+            <code code="46240-8" codeSystem="2.16.840.1.113883.6.1" />
+            <entry>
+              <encounter classCode="ENC" moodCode="EVN" lcg:uuid="00000000-0000-0000-0000-0000000001e2">
+                <templateId root="2.16.840.1.113883.10.20.22.4.49" extension="2015-08-01" />
+                <id root="2.16.840.1.113883.19.5" extension="ENC-ACT" />
+                <code code="AMB" codeSystem="2.16.840.1.113883.5.4" />
+                <effectiveTime value="20260726" />
+              </encounter>
+            </entry>
+          </section></component></structuredBody></component>
+        </ClinicalDocument>
+      </x:context>
+      <x:expect label="J2a. class is PHC2237, not AMB" test="fhir:Encounter/fhir:class/fhir:code/@value = 'PHC2237'" />
+    </x:scenario>
+    <x:scenario label="J3. control: an ordinary encounter keeps its ActEncounterCode class">
+      <x:context select="//cda:encompassingEncounter">
+        <ClinicalDocument xmlns="urn:hl7-org:v3" lcg:uuid="00000000-0000-0000-0000-0000000001e0">
+          <templateId root="2.16.840.1.113883.10.20.15.2" />
+          <componentOf>
+            <encompassingEncounter lcg:uuid="00000000-0000-0000-0000-0000000001e1">
+              <id nullFlavor="NA" />
+              <code code="AMB" codeSystem="2.16.840.1.113883.5.4" displayName="ambulatory" />
+              <effectiveTime>
+                <low nullFlavor="NA" />
+              </effectiveTime>
+            </encompassingEncounter>
+          </componentOf>
+        </ClinicalDocument>
+      </x:context>
+      <x:expect label="J3a. class AMB in v3-ActCode" test="fhir:Encounter/fhir:class/fhir:system/@value = 'http://terminology.hl7.org/CodeSystem/v3-ActCode' and fhir:Encounter/fhir:class/fhir:code/@value = 'AMB'" />
+    </x:scenario>
+    <x:scenario label="J4. control: another code outside ActEncounterCode still leaves class with the data-absent-reason">
+      <x:context select="//cda:encompassingEncounter">
+        <ClinicalDocument xmlns="urn:hl7-org:v3" lcg:uuid="00000000-0000-0000-0000-0000000001e0">
+          <templateId root="2.16.840.1.113883.10.20.15.2" />
+          <componentOf>
+            <encompassingEncounter lcg:uuid="00000000-0000-0000-0000-0000000001e1">
+              <id nullFlavor="NA" />
+              <code code="99213" codeSystem="2.16.840.1.113883.6.12" />
+              <effectiveTime>
+                <low nullFlavor="NA" />
+              </effectiveTime>
+            </encompassingEncounter>
+          </componentOf>
+        </ClinicalDocument>
+      </x:context>
+      <x:expect label="J4a. class carries only the data-absent-reason" test="fhir:Encounter/fhir:class/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']/fhir:valueCode/@value = 'unknown' and empty(fhir:Encounter/fhir:class/fhir:code)" />
+    </x:scenario>
+  </x:scenario>
 </x:description>

@@ -459,4 +459,66 @@
       <x:expect label="R5c. no extension in the Patient is empty" test="empty(fhir:Patient//fhir:extension[not(fhir:*)])" />
     </x:scenario>
   </x:scenario>
+  <!-- 20261130 Claude (SG decision 2026-11-30): a name holding text and no name parts gave an empty name element,
+       which is invalid FHIR. The text now goes to HumanName.text. A patient name must be fielded (US Realm
+       Patient Name), so this source is nonconformant and the result still fails us-core-8 (given or family
+       required): the transform carries what it was given and does not repair it. -->
+  <x:scenario label="S. a name with text and no parts">
+    <x:scenario label="S1. text-only patient name">
+      <x:context select="//cda:recordTarget">
+        <ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc" lcg:uuid="00000000-0000-0000-0000-0000000004e0">
+          <templateId root="2.16.840.1.113883.10.20.15.2" />
+          <recordTarget lcg:uuid="00000000-0000-0000-0000-0000000004e1">
+            <patientRole>
+              <id root="2.16.840.1.113883.19.5" extension="MRN-1" />
+              <patient>
+                <name>Jane Q Tester</name>
+                <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1" />
+                <birthTime value="19800101" />
+              </patient>
+            </patientRole>
+          </recordTarget>
+        </ClinicalDocument>
+      </x:context>
+      <x:expect label="S1a. one name, with text" test="count(fhir:Patient/fhir:name) = 1 and fhir:Patient/fhir:name/fhir:text/@value = 'Jane Q Tester'" />
+      <x:expect label="S1b. no family or given is invented" test="empty(fhir:Patient/fhir:name/(fhir:family | fhir:given))" />
+      <x:expect label="S1c. no empty name element" test="empty(fhir:Patient/fhir:name[not(fhir:*)])" />
+    </x:scenario>
+    <x:scenario label="S2. text-only name with use">
+      <x:context select="//cda:recordTarget">
+        <ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc" lcg:uuid="00000000-0000-0000-0000-0000000004e0">
+          <templateId root="2.16.840.1.113883.10.20.15.2" />
+          <recordTarget lcg:uuid="00000000-0000-0000-0000-0000000004e1">
+            <patientRole>
+              <id root="2.16.840.1.113883.19.5" extension="MRN-1" />
+              <patient>
+                <name use="L">  Jane   Q Tester </name>
+                <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1" />
+                <birthTime value="19800101" />
+              </patient>
+            </patientRole>
+          </recordTarget>
+        </ClinicalDocument>
+      </x:context>
+      <x:expect label="S2a. use then text, whitespace normalised" test="string-join(fhir:Patient/fhir:name/fhir:*/local-name(), ' ') = 'use text' and fhir:Patient/fhir:name/fhir:text/@value = 'Jane Q Tester'" />
+    </x:scenario>
+    <x:scenario label="S3. control: fielded name">
+      <x:context select="//cda:recordTarget">
+        <ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc" lcg:uuid="00000000-0000-0000-0000-0000000004e0">
+          <templateId root="2.16.840.1.113883.10.20.15.2" />
+          <recordTarget lcg:uuid="00000000-0000-0000-0000-0000000004e1">
+            <patientRole>
+              <id root="2.16.840.1.113883.19.5" extension="MRN-1" />
+              <patient>
+                <name use="L"><given>Jane</given><family>Tester</family></name>
+                <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1" />
+                <birthTime value="19800101" />
+              </patient>
+            </patientRole>
+          </recordTarget>
+        </ClinicalDocument>
+      </x:context>
+      <x:expect label="S3a. family and given, no text" test="fhir:Patient/fhir:name/fhir:family/@value = 'Tester' and fhir:Patient/fhir:name/fhir:given/@value = 'Jane' and empty(fhir:Patient/fhir:name/fhir:text)" />
+    </x:scenario>
+  </x:scenario>
 </x:description>

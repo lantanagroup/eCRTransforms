@@ -757,6 +757,16 @@
                             </xsl:otherwise>
                         </xsl:choose>
                     </xsl:if>-->
+          <!-- 20261130 Claude (SG decision 2026-11-30): a name that holds text and no name parts. US Realm Person
+               Name (PN.US.FIELDED) allows a plain string for everyone except the patient (CONF:81-9371: "The
+               content of name SHALL be either a conformant Patient Name, or a string"). Only the parts were
+               read, so a provider named this way arrived as family "unknown" with the name lost, and a
+               patient named this way (not conformant: the patient name must be fielded) got an empty name
+               element, which is invalid FHIR. The string now goes to HumanName.text. Nothing is parsed out
+               of it: family and given are not invented. text comes before family in HumanName. -->
+          <xsl:if test="not(cda:*[normalize-space()]) and normalize-space(string-join(text(), ' '))">
+            <text value="{normalize-space(string-join(text(), ' '))}" />
+          </xsl:if>
           <xsl:choose>
             <!-- US Core Practitioner requires a Family, so if it's not present add a DAR
                                  pFamilyRequired parameter = true()-->

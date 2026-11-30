@@ -95,4 +95,16 @@
       <x:expect label="P10. control: a complete person performer still points at a PractitionerRole with a practitioner"
           test="exists(//fhir:entry[fhir:fullUrl/@value = //fhir:entry/fhir:resource/fhir:Immunization[fhir:identifier/fhir:value/@value[ends-with(., 'f2000000-0000-0000-0000-000000000005')]]/fhir:performer/fhir:actor/fhir:reference/@value]/fhir:resource/fhir:PractitionerRole[fhir:practitioner])" />
   </x:scenario>
+    <!-- 20261130 Claude (SG decision 2026-11-30): a person name sent as a plain string, which US Realm Person Name
+         (PN.US.FIELDED, CONF:81-9371) allows for everyone except the patient, was read for its parts only, so the
+         Practitioner got family "unknown" and the name itself was lost. The string now goes to HumanName.text.
+         Whole-pipeline test on testHdr.xml. -->
+    <x:scenario label="a provider name sent as a plain string is carried in name.text">
+        <x:context href="../../integration-tests/documents/testHdr.xml" />
+        <x:expect label="1. name.text holds the string" test="//fhir:Practitioner[fhir:identifier/fhir:value/@value = 'TEXTNAME-1']/fhir:name/fhir:text/@value = 'Dr Alex Text Only'" />
+        <x:expect label="2. family still carries the data-absent-reason us-core-practitioner needs" test="//fhir:Practitioner[fhir:identifier/fhir:value/@value = 'TEXTNAME-1']/fhir:name/fhir:family/fhir:extension/fhir:valueCode/@value = 'unknown'" />
+        <x:expect label="3. text comes before family" test="exists(//fhir:Practitioner[fhir:identifier/fhir:value/@value = 'TEXTNAME-1']/fhir:name/fhir:text/following-sibling::fhir:family)" />
+        <x:expect label="4. control: fielded names get no text" test="empty(//fhir:name[fhir:family/@value or fhir:given/@value]/fhir:text)" />
+        <x:expect label="5. no name element anywhere is empty" test="empty(//fhir:name[not(@*)][not(fhir:*)])" />
+    </x:scenario>
 </x:description>

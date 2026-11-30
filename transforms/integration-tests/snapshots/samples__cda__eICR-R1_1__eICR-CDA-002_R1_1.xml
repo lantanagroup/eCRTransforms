@@ -1056,6 +1056,7 @@
                <reference value="urn:uuid:UUID003"/>
             </subject>
             <onsetDateTime value="2015-12-31"/>
+            <recordedDate value="2016-01-05"/>
          </Condition>
       </resource>
    </entry>

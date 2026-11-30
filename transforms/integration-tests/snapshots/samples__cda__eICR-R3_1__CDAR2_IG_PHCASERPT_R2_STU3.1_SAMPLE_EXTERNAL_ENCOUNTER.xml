@@ -1792,6 +1792,7 @@
                <reference value="urn:uuid:UUID003"/>
             </subject>
             <onsetDateTime value="2020-11-07"/>
+            <recordedDate value="2020-11-07"/>
          </Condition>
       </resource>
    </entry>
@@ -1841,6 +1842,7 @@
                <reference value="urn:uuid:UUID003"/>
             </subject>
             <onsetDateTime value="2020-11-07"/>
+            <recordedDate value="2020-11-07"/>
          </Condition>
       </resource>
    </entry>

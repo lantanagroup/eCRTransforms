@@ -202,6 +202,15 @@
                         <xsl:with-param name="pElementName">recordedDate</xsl:with-param>
                     </xsl:apply-templates>
                 </xsl:when>
+                <!-- 20261130 Claude (SG decision 2026-11-30): an encounter diagnosis has no Problem Concern Act
+                     ancestor, so with no author time it had no recordedDate. Fall back to the effectiveTime
+                     of the enclosing Encounter Activity (value, else low): the 'Date of Diagnosis (Encounter
+                     Diagnosis)' data element, as the Concern Act time is for the problem list. -->
+                <xsl:when test="ancestor::cda:act[cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.80']]/ancestor::cda:encounter[cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.49']][1]/cda:effectiveTime[@value or cda:low/@value]">
+                    <xsl:apply-templates select="(ancestor::cda:act[cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.80']]/ancestor::cda:encounter[cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.49']])[last()]/cda:effectiveTime" mode="instant">
+                        <xsl:with-param name="pElementName">recordedDate</xsl:with-param>
+                    </xsl:apply-templates>
+                </xsl:when>
             </xsl:choose>
 
             <!-- recorder (max 1) (can only be Practitioner, PractitionerRole, Patient, RelatedPerson -->

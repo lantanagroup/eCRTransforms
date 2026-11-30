@@ -1551,6 +1551,7 @@
                <reference value="urn:uuid:UUID004"/>
             </subject>
             <onsetDateTime value="2025-02-21"/>
+            <recordedDate value="2025-02-21"/>
          </Condition>
       </resource>
    </entry>
@@ -1600,6 +1601,7 @@
                <reference value="urn:uuid:UUID004"/>
             </subject>
             <onsetDateTime value="2025-02-21"/>
+            <recordedDate value="2025-02-21"/>
          </Condition>
       </resource>
    </entry>

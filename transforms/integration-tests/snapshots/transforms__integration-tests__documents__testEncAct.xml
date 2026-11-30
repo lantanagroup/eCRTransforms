@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 140-->
+<!--Element count: 174-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -493,19 +493,29 @@
                <start value="2026-07-25"/>
                <end value="2026-07-26"/>
             </period>
+            <diagnosis>
+               <condition><!--2.16.840.1.113883.10.20.22.4.4:2015-08-01-->
+                  <reference value="urn:uuid:UUID014"/>
+               </condition>
+            </diagnosis>
+            <diagnosis>
+               <condition><!--2.16.840.1.113883.10.20.22.4.4:2015-08-01-->
+                  <reference value="urn:uuid:UUID015"/>
+               </condition>
+            </diagnosis>
             <location>
                <location>
-                  <reference value="urn:uuid:UUID014"/>
+                  <reference value="urn:uuid:UUID016"/>
                </location>
             </location>
             <serviceProvider>
-               <reference value="urn:uuid:UUID015"/>
+               <reference value="urn:uuid:UUID017"/>
             </serviceProvider>
          </Encounter>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID014"/>
+      <fullUrl value="urn:uuid:UUID016"/>
       <resource>
          <Location>
             <meta>
@@ -538,13 +548,13 @@
                <postalCode value="02101"/>
             </address>
             <managingOrganization>
-               <reference value="urn:uuid:UUID015"/>
+               <reference value="urn:uuid:UUID017"/>
             </managingOrganization>
          </Location>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID015"/>
+      <fullUrl value="urn:uuid:UUID017"/>
       <resource>
          <Organization>
             <meta>
@@ -579,7 +589,7 @@
                <value value="1111111111"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID016"/>
+               <reference value="urn:uuid:UUID018"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -593,7 +603,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID016"/>
+      <fullUrl value="urn:uuid:UUID018"/>
       <resource>
          <Practitioner>
             <meta>
@@ -637,7 +647,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID017"/>
+      <fullUrl value="urn:uuid:UUID019"/>
       <resource>
          <Provenance>
             <target>
@@ -659,7 +669,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID018"/>
+      <fullUrl value="urn:uuid:UUID020"/>
       <resource>
          <Provenance>
             <target>
@@ -787,50 +797,6 @@
                <value value="ACT-PERF"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID019"/>
-            </practitioner>
-            <telecom>
-               <system value="other"/>
-               <value>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </value>
-            </telecom>
-         </PractitionerRole>
-      </resource>
-   </entry>
-   <entry>
-      <fullUrl value="urn:uuid:UUID019"/>
-      <resource>
-         <Practitioner>
-            <meta>
-               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
-            </meta>
-            <identifier>
-               <system value="http://hl7.org/fhir/sid/us-npi"/>
-               <value value="ACT-PERF"/>
-            </identifier>
-            <name>
-               <family value="Performer"/>
-               <given value="Enc"/>
-            </name>
-         </Practitioner>
-      </resource>
-   </entry>
-   <entry>
-      <fullUrl value="urn:uuid:UUID020"/>
-      <resource>
-         <PractitionerRole>
-            <meta>
-               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
-            </meta>
-            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/encounter[cda:id[@root="UUID002"]]/author/assignedAuthor[cda:id[@root="2.16.840.1.113883.4.6"][@extension="ACT-AUTH"]]-->
-            <identifier>
-               <system value="http://hl7.org/fhir/sid/us-npi"/>
-               <value value="ACT-AUTH"/>
-            </identifier>
-            <practitioner>
                <reference value="urn:uuid:UUID021"/>
             </practitioner>
             <telecom>
@@ -853,6 +819,50 @@
             </meta>
             <identifier>
                <system value="http://hl7.org/fhir/sid/us-npi"/>
+               <value value="ACT-PERF"/>
+            </identifier>
+            <name>
+               <family value="Performer"/>
+               <given value="Enc"/>
+            </name>
+         </Practitioner>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID022"/>
+      <resource>
+         <PractitionerRole>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
+            </meta>
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/encounter[cda:id[@root="UUID002"]]/author/assignedAuthor[cda:id[@root="2.16.840.1.113883.4.6"][@extension="ACT-AUTH"]]-->
+            <identifier>
+               <system value="http://hl7.org/fhir/sid/us-npi"/>
+               <value value="ACT-AUTH"/>
+            </identifier>
+            <practitioner>
+               <reference value="urn:uuid:UUID023"/>
+            </practitioner>
+            <telecom>
+               <system value="other"/>
+               <value>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                     <valueCode value="unknown"/>
+                  </extension>
+               </value>
+            </telecom>
+         </PractitionerRole>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID023"/>
+      <resource>
+         <Practitioner>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
+            </meta>
+            <identifier>
+               <system value="http://hl7.org/fhir/sid/us-npi"/>
                <value value="ACT-AUTH"/>
             </identifier>
             <name>
@@ -863,7 +873,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID022"/>
+      <fullUrl value="urn:uuid:UUID024"/>
       <resource>
          <Provenance>
             <target>
@@ -878,7 +888,166 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID020"/>
+                  <reference value="urn:uuid:UUID022"/>
+               </who>
+            </agent>
+         </Provenance>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID014"/>
+      <resource>
+         <Condition>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-condition"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="ENCDX-NO-AUTHOR"/>
+            </identifier>
+            <clinicalStatus>
+               <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/condition-clinical"/>
+                  <code value="active"/>
+               </coding>
+            </clinicalStatus>
+            <category>
+               <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/condition-category"/>
+                  <code value="encounter-diagnosis"/>
+               </coding>
+            </category>
+            <category>
+               <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="29308-4"/>
+                  <display value="Diagnosis"/>
+               </coding>
+            </category>
+            <code>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <code value="27836007"/>
+                  <display value="Pertussis"/>
+               </coding>
+            </code>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <onsetDateTime value="2025-12-30"/>
+            <recordedDate value="2026-01-01"/>
+         </Condition>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID015"/>
+      <resource>
+         <Condition>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-condition"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="ENCDX-AUTHOR"/>
+            </identifier>
+            <clinicalStatus>
+               <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/condition-clinical"/>
+                  <code value="active"/>
+               </coding>
+            </clinicalStatus>
+            <category>
+               <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/condition-category"/>
+                  <code value="encounter-diagnosis"/>
+               </coding>
+            </category>
+            <category>
+               <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="29308-4"/>
+                  <display value="Diagnosis"/>
+               </coding>
+            </category>
+            <code>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <code value="38341003"/>
+                  <display value="Hypertensive disorder, systemic arterial"/>
+               </coding>
+            </code>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <onsetDateTime value="2025-12-30"/>
+            <recordedDate value="2026-01-05"/>
+            <recorder>
+               <reference value="urn:uuid:UUID025"/>
+            </recorder>
+         </Condition>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID025"/>
+      <resource>
+         <PractitionerRole>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
+            </meta>
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/encounter[cda:id[@root="UUID002"]]/entryRelationship/act/entryRelationship/observation[cda:id[@root="2.16.840.1.113883.19.5"][@extension="ENCDX-AUTHOR"]]/author/assignedAuthor[cda:id[@root="2.16.840.1.113883.4.6"][@extension="ACT-AUTH"]]-->
+            <identifier>
+               <system value="http://hl7.org/fhir/sid/us-npi"/>
+               <value value="ACT-AUTH"/>
+            </identifier>
+            <practitioner>
+               <reference value="urn:uuid:UUID026"/>
+            </practitioner>
+            <telecom>
+               <system value="other"/>
+               <value>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                     <valueCode value="unknown"/>
+                  </extension>
+               </value>
+            </telecom>
+         </PractitionerRole>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID026"/>
+      <resource>
+         <Practitioner>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
+            </meta>
+            <identifier>
+               <system value="http://hl7.org/fhir/sid/us-npi"/>
+               <value value="ACT-AUTH"/>
+            </identifier>
+            <name>
+               <family value="Recorder"/>
+               <given value="Enc"/>
+            </name>
+         </Practitioner>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID027"/>
+      <resource>
+         <Provenance>
+            <target>
+               <reference value="urn:uuid:UUID015"/>
+            </target>
+            <recorded value="2026-01-05T00:00:00Z"/>
+            <agent>
+               <type>
+                  <coding>
+                     <system value="http://terminology.hl7.org/CodeSystem/provenance-participant-type"/>
+                     <code value="author"/>
+                  </coding>
+               </type>
+               <who>
+                  <reference value="urn:uuid:UUID025"/>
                </who>
             </agent>
          </Provenance>

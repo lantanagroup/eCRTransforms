@@ -107,6 +107,39 @@
                   <playingEntity classCode="PLC"><name>Activity Clinic</name></playingEntity>
                 </participantRole>
               </participant>
+              <entryRelationship typeCode="COMP">
+                <act classCode="ACT" moodCode="EVN">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.80" extension="2015-08-01"/>
+                  <code code="29308-4" codeSystem="2.16.840.1.113883.6.1" displayName="Diagnosis"/>
+                  <entryRelationship typeCode="SUBJ">
+                    <observation classCode="OBS" moodCode="EVN">
+                      <templateId root="2.16.840.1.113883.10.20.22.4.4" extension="2015-08-01"/>
+                      <id root="2.16.840.1.113883.19.5" extension="ENCDX-NO-AUTHOR"/>
+                      <code code="29308-4" codeSystem="2.16.840.1.113883.6.1" displayName="Diagnosis"/>
+                      <statusCode code="completed"/>
+                      <effectiveTime><low value="20251230"/></effectiveTime>
+                      <value xsi:type="CD" code="27836007" codeSystem="2.16.840.1.113883.6.96" displayName="Pertussis"/>
+                    </observation>
+                  </entryRelationship>
+                </act>
+              </entryRelationship>
+              <entryRelationship typeCode="COMP">
+                <act classCode="ACT" moodCode="EVN">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.80" extension="2015-08-01"/>
+                  <code code="29308-4" codeSystem="2.16.840.1.113883.6.1" displayName="Diagnosis"/>
+                  <entryRelationship typeCode="SUBJ">
+                    <observation classCode="OBS" moodCode="EVN">
+                      <templateId root="2.16.840.1.113883.10.20.22.4.4" extension="2015-08-01"/>
+                      <id root="2.16.840.1.113883.19.5" extension="ENCDX-AUTHOR"/>
+                      <code code="29308-4" codeSystem="2.16.840.1.113883.6.1" displayName="Diagnosis"/>
+                      <statusCode code="completed"/>
+                      <effectiveTime><low value="20251230"/></effectiveTime>
+                      <value xsi:type="CD" code="38341003" codeSystem="2.16.840.1.113883.6.96" displayName="Hypertensive disorder, systemic arterial"/>
+                      <author><time value="20260105"/><assignedAuthor><id root="2.16.840.1.113883.4.6" extension="ACT-AUTH"/><assignedPerson><name><given>Enc</given><family>Recorder</family></name></assignedPerson></assignedAuthor></author>
+                    </observation>
+                  </entryRelationship>
+                </act>
+              </entryRelationship>
             </encounter>
           </entry>
         </section>

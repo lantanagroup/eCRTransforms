@@ -629,8 +629,8 @@
         <x:expect label="5. the header location takes the activity location's id, name and address where it has none"
             test="//fhir:Location/fhir:identifier/fhir:value/@value = 'ACT-LOC-ID' and //fhir:Location/fhir:name/@value = 'Activity Clinic' and //fhir:Location/fhir:address/fhir:line/@value = '9 Activity Street'" />
         <x:expect label="6. still one Location on the Encounter" test="count(//fhir:Location) = 1 and count(//fhir:Encounter/fhir:location) = 1" />
-        <x:expect label="7. the activity dates are not used: period is the header's"
-            test="//fhir:Encounter/fhir:period/fhir:start/@value = '2026-07-25' and empty(//fhir:*[@value = ('2026-01-01', '2026-01-02')])" />
+        <x:expect label="7. the activity dates are not used on the Encounter: period is the header's (they are the recordedDate fallback for an encounter diagnosis)"
+            test="//fhir:Encounter/fhir:period/fhir:start/@value = '2026-07-25' and empty(//fhir:Encounter//fhir:*[@value = ('2026-01-01', '2026-01-02')])" />
         <x:expect label="8. every urn:uuid reference in the bundle resolves to an entry"
             test="every $r in //fhir:reference/@value[starts-with(., 'urn:uuid:')] satisfies $r = //fhir:entry/fhir:fullUrl/@value" />
     </x:scenario>

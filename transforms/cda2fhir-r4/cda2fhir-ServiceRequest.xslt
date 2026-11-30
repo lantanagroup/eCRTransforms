@@ -89,10 +89,22 @@
             <!-- subject -->
             <xsl:call-template name="subject-reference" />
             
-            <!-- occurrenceDateTime -->
-            <xsl:apply-templates select="cda:effectiveTime" mode="instant">
-                <xsl:with-param name="pElementName" select="'occurrenceDateTime'" />
-            </xsl:apply-templates>
+            <!-- occurrence[x] -->
+            <!-- 20261130 Claude (SG decision 2026-11-30): an effectiveTime with low or high gives occurrencePeriod
+                 (was reduced to its low, and a high on its own gave nothing); a single value still gives
+                 occurrenceDateTime. -->
+            <xsl:choose>
+                <xsl:when test="cda:effectiveTime[cda:low or cda:high]">
+                    <xsl:apply-templates select="cda:effectiveTime[cda:low or cda:high][1]" mode="period">
+                        <xsl:with-param name="pElementName">occurrencePeriod</xsl:with-param>
+                    </xsl:apply-templates>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:apply-templates select="cda:effectiveTime" mode="instant">
+                        <xsl:with-param name="pElementName">occurrenceDateTime</xsl:with-param>
+                    </xsl:apply-templates>
+                </xsl:otherwise>
+            </xsl:choose>
             
             <!-- authoredOn -->
             <xsl:apply-templates select="cda:author[1]/cda:time" mode="instant">
@@ -152,10 +164,22 @@
             <xsl:call-template name="subject-reference" />
             <xsl:apply-templates select="cda:entryRelationship" mode="encounter-reference" />
 
-            <!-- occurrenceDateTime -->
-            <xsl:apply-templates select="cda:effectiveTime" mode="instant">
-                <xsl:with-param name="pElementName">occurrenceDateTime</xsl:with-param>
-            </xsl:apply-templates>
+            <!-- occurrence[x] -->
+            <!-- 20261130 Claude (SG decision 2026-11-30): an effectiveTime with low or high gives occurrencePeriod
+                 (was reduced to its low, and a high on its own gave nothing); a single value still gives
+                 occurrenceDateTime. -->
+            <xsl:choose>
+                <xsl:when test="cda:effectiveTime[cda:low or cda:high]">
+                    <xsl:apply-templates select="cda:effectiveTime[cda:low or cda:high][1]" mode="period">
+                        <xsl:with-param name="pElementName">occurrencePeriod</xsl:with-param>
+                    </xsl:apply-templates>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:apply-templates select="cda:effectiveTime" mode="instant">
+                        <xsl:with-param name="pElementName">occurrenceDateTime</xsl:with-param>
+                    </xsl:apply-templates>
+                </xsl:otherwise>
+            </xsl:choose>
             
             <!-- authoredOn -->
             <xsl:apply-templates select="cda:author[1]/cda:time" mode="instant">

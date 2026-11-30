@@ -103,6 +103,42 @@
               <effectiveTime value="20260801"/>
             </observation>
           </entry>
+          <entry>
+            <observation classCode="OBS" moodCode="RQO">
+              <templateId root="2.16.840.1.113883.10.20.22.4.44" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="SR-HIGH-ONLY"/>
+              <code code="24357-6" codeSystem="2.16.840.1.113883.6.1" displayName="Urinalysis macro (dipstick) panel - Urine"/>
+              <statusCode code="new"/>
+              <effectiveTime><high value="20260815"/></effectiveTime>
+            </observation>
+          </entry>
+          <entry>
+            <observation classCode="OBS" moodCode="RQO">
+              <templateId root="2.16.840.1.113883.10.20.22.4.44" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="SR-LOW-HIGH"/>
+              <code code="24357-6" codeSystem="2.16.840.1.113883.6.1" displayName="Urinalysis macro (dipstick) panel - Urine"/>
+              <statusCode code="new"/>
+              <effectiveTime><low value="20260801"/><high value="20260815"/></effectiveTime>
+            </observation>
+          </entry>
+          <entry>
+            <observation classCode="OBS" moodCode="RQO">
+              <templateId root="2.16.840.1.113883.10.20.22.4.44" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="SR-LOW-ONLY"/>
+              <code code="24357-6" codeSystem="2.16.840.1.113883.6.1" displayName="Urinalysis macro (dipstick) panel - Urine"/>
+              <statusCode code="new"/>
+              <effectiveTime><low value="20260801"/></effectiveTime>
+            </observation>
+          </entry>
+          <entry>
+            <procedure classCode="PROC" moodCode="RQO">
+              <templateId root="2.16.840.1.113883.10.20.22.4.41" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="SR-PROC-HIGH-ONLY"/>
+              <code code="24357-6" codeSystem="2.16.840.1.113883.6.1" displayName="Urinalysis macro (dipstick) panel - Urine"/>
+              <statusCode code="new"/>
+              <effectiveTime><high value="20260820"/></effectiveTime>
+            </procedure>
+          </entry>
         </section>
       </component>
     </structuredBody>

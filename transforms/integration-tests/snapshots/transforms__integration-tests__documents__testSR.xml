@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 119-->
+<!--Element count: 152-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -173,6 +173,22 @@
                <entry>
                   <reference value="urn:uuid:UUID008"/>
                </entry>
+               <!--2.16.840.1.113883.10.20.22.4.44:2014-06-09-->
+               <entry>
+                  <reference value="urn:uuid:UUID009"/>
+               </entry>
+               <!--2.16.840.1.113883.10.20.22.4.44:2014-06-09-->
+               <entry>
+                  <reference value="urn:uuid:UUID010"/>
+               </entry>
+               <!--2.16.840.1.113883.10.20.22.4.44:2014-06-09-->
+               <entry>
+                  <reference value="urn:uuid:UUID011"/>
+               </entry>
+               <!--2.16.840.1.113883.10.20.22.4.41:2014-06-09-->
+               <entry>
+                  <reference value="urn:uuid:UUID012"/>
+               </entry>
             </section>
             <section>
                <title value="REASON FOR VISIT"/>
@@ -230,7 +246,7 @@
                   <div xmlns="http://www.w3.org/1999/xhtml">No information</div>
                </text>
                <entry>
-                  <reference value="urn:uuid:UUID009"/>
+                  <reference value="urn:uuid:UUID013"/>
                </entry>
             </section>
             <section>
@@ -247,7 +263,7 @@
                   <div xmlns="http://www.w3.org/1999/xhtml">No information</div>
                </text>
                <entry>
-                  <reference value="urn:uuid:UUID010"/>
+                  <reference value="urn:uuid:UUID014"/>
                </entry>
             </section>
             <section>
@@ -372,13 +388,13 @@
                </language>
             </communication>
             <managingOrganization>
-               <reference value="urn:uuid:UUID011"/>
+               <reference value="urn:uuid:UUID015"/>
             </managingOrganization>
          </Patient>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID011"/>
+      <fullUrl value="urn:uuid:UUID015"/>
       <resource>
          <Organization>
             <meta>
@@ -404,7 +420,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID012"/>
+      <fullUrl value="urn:uuid:UUID016"/>
       <resource>
          <Patient>
             <text>
@@ -427,7 +443,7 @@
             <birthDate value="1955-03-15"/>
             <link>
                <other>
-                  <reference value="urn:uuid:UUID013"/>
+                  <reference value="urn:uuid:UUID017"/>
                </other>
                <type value="seealso"/>
             </link>
@@ -435,7 +451,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID013"/>
+      <fullUrl value="urn:uuid:UUID017"/>
       <resource>
          <RelatedPerson>
             <identifier>
@@ -501,17 +517,17 @@
             </period>
             <location>
                <location>
-                  <reference value="urn:uuid:UUID014"/>
+                  <reference value="urn:uuid:UUID018"/>
                </location>
             </location>
             <serviceProvider>
-               <reference value="urn:uuid:UUID015"/>
+               <reference value="urn:uuid:UUID019"/>
             </serviceProvider>
          </Encounter>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID014"/>
+      <fullUrl value="urn:uuid:UUID018"/>
       <resource>
          <Location>
             <meta>
@@ -537,13 +553,13 @@
                <postalCode value="02101"/>
             </address>
             <managingOrganization>
-               <reference value="urn:uuid:UUID015"/>
+               <reference value="urn:uuid:UUID019"/>
             </managingOrganization>
          </Location>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID015"/>
+      <fullUrl value="urn:uuid:UUID019"/>
       <resource>
          <Organization>
             <meta>
@@ -578,7 +594,7 @@
                <value value="1111111111"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID016"/>
+               <reference value="urn:uuid:UUID020"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -592,7 +608,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID016"/>
+      <fullUrl value="urn:uuid:UUID020"/>
       <resource>
          <Practitioner>
             <meta>
@@ -636,7 +652,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID017"/>
+      <fullUrl value="urn:uuid:UUID021"/>
       <resource>
          <Provenance>
             <target>
@@ -658,7 +674,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID018"/>
+      <fullUrl value="urn:uuid:UUID022"/>
       <resource>
          <Provenance>
             <target>
@@ -674,7 +690,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID009"/>
+      <fullUrl value="urn:uuid:UUID013"/>
       <resource>
          <Condition>
             <meta>
@@ -698,7 +714,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID010"/>
+      <fullUrl value="urn:uuid:UUID014"/>
       <resource>
          <Observation>
             <meta>
@@ -782,7 +798,7 @@
             </meta>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID019"/>
+               <value value="urn:uuid:UUID023"/>
             </identifier>
             <status value="draft"/>
             <intent value="order"/>
@@ -797,6 +813,124 @@
                <reference value="urn:uuid:UUID003"/>
             </subject>
             <occurrenceDateTime value="2026-08-01"/>
+         </ServiceRequest>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID009"/>
+      <resource>
+         <ServiceRequest>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-servicerequest"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="SR-HIGH-ONLY"/>
+            </identifier>
+            <status value="draft"/>
+            <intent value="order"/>
+            <code>
+               <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="24357-6"/>
+                  <display value="Urinalysis macro (dipstick) panel - Urine"/>
+               </coding>
+            </code>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <occurrencePeriod>
+               <end value="2026-08-15"/>
+            </occurrencePeriod>
+         </ServiceRequest>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID010"/>
+      <resource>
+         <ServiceRequest>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-servicerequest"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="SR-LOW-HIGH"/>
+            </identifier>
+            <status value="draft"/>
+            <intent value="order"/>
+            <code>
+               <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="24357-6"/>
+                  <display value="Urinalysis macro (dipstick) panel - Urine"/>
+               </coding>
+            </code>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <occurrencePeriod>
+               <start value="2026-08-01"/>
+               <end value="2026-08-15"/>
+            </occurrencePeriod>
+         </ServiceRequest>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID011"/>
+      <resource>
+         <ServiceRequest>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-servicerequest"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="SR-LOW-ONLY"/>
+            </identifier>
+            <status value="draft"/>
+            <intent value="order"/>
+            <code>
+               <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="24357-6"/>
+                  <display value="Urinalysis macro (dipstick) panel - Urine"/>
+               </coding>
+            </code>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <occurrencePeriod>
+               <start value="2026-08-01"/>
+            </occurrencePeriod>
+         </ServiceRequest>
+      </resource>
+   </entry>
+   <!--Planned Procedure-->
+   <entry>
+      <fullUrl value="urn:uuid:UUID012"/>
+      <resource>
+         <ServiceRequest>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-servicerequest"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="SR-PROC-HIGH-ONLY"/>
+            </identifier>
+            <status value="draft"/>
+            <intent value="order"/>
+            <code>
+               <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="24357-6"/>
+                  <display value="Urinalysis macro (dipstick) panel - Urine"/>
+               </coding>
+            </code>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <occurrencePeriod>
+               <end value="2026-08-20"/>
+            </occurrencePeriod>
          </ServiceRequest>
       </resource>
    </entry>

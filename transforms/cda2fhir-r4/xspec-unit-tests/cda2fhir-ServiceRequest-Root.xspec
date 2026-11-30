@@ -142,4 +142,24 @@
             test="count(fhir:ServiceRequest/fhir:intent[@value = 'order']) = 1" />
     </x:scenario>
 
+    <!-- 20261130 Claude (SG decision 2026-11-30): a planned order whose effectiveTime is an interval was
+         reduced to its low, and one with only a high (live in two real eICRs) lost its date entirely.
+         An effectiveTime with low or high now gives occurrencePeriod; a single value still gives
+         occurrenceDateTime. Whole-pipeline test on integration-tests/documents/testSR.xml. -->
+    <x:scenario label="Planned order date given as an interval gives occurrencePeriod">
+        <x:context href="../../integration-tests/documents/testSR.xml" />
+        <x:expect label="1. high only: occurrencePeriod with end and no start"
+            test="//fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-HIGH-ONLY']/fhir:occurrencePeriod/fhir:end/@value = '2026-08-15' and count(//fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-HIGH-ONLY']/fhir:occurrencePeriod/fhir:start) = 0" />
+        <x:expect label="2. low and high: occurrencePeriod with start and end"
+            test="//fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-LOW-HIGH']/fhir:occurrencePeriod/fhir:start/@value = '2026-08-01' and //fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-LOW-HIGH']/fhir:occurrencePeriod/fhir:end/@value = '2026-08-15'" />
+        <x:expect label="3. low only: occurrencePeriod with start only"
+            test="//fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-LOW-ONLY']/fhir:occurrencePeriod/fhir:start/@value = '2026-08-01' and count(//fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-LOW-ONLY']/fhir:occurrencePeriod/fhir:end) = 0" />
+        <x:expect label="4. Planned Procedure, high only: occurrencePeriod with end"
+            test="//fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-PROC-HIGH-ONLY']/fhir:occurrencePeriod/fhir:end/@value = '2026-08-20'" />
+        <x:expect label="5. control: a single value still gives occurrenceDateTime"
+            test="count(//fhir:ServiceRequest/fhir:occurrenceDateTime[@value = '2026-08-01']) = 1" />
+        <x:expect label="6. never more than one occurrence[x]"
+            test="every $m in //fhir:ServiceRequest satisfies count($m/fhir:*[starts-with(local-name(), 'occurrence')]) le 1" />
+    </x:scenario>
+
 </x:description>

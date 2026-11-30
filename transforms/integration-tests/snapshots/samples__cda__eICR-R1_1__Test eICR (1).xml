@@ -10997,6 +10997,9 @@
             <subject>
                <reference value="urn:uuid:UUID002"/>
             </subject>
+            <occurrencePeriod>
+               <end value="2023-01-03"/>
+            </occurrencePeriod>
             <authoredOn value="2023-01-03T18:16:19-08:00"/>
             <requester>
                <reference value="urn:uuid:UUID252"/>
@@ -11059,6 +11062,9 @@
             <subject>
                <reference value="urn:uuid:UUID002"/>
             </subject>
+            <occurrencePeriod>
+               <end value="2023-01-03"/>
+            </occurrencePeriod>
             <authoredOn value="2023-01-03T23:26:30-08:00"/>
             <requester>
                <reference value="urn:uuid:UUID254"/>
@@ -11090,6 +11096,9 @@
             <subject>
                <reference value="urn:uuid:UUID002"/>
             </subject>
+            <occurrencePeriod>
+               <end value="2023-01-03"/>
+            </occurrencePeriod>
             <authoredOn value="2023-01-03T23:26:30-08:00"/>
             <requester>
                <reference value="urn:uuid:UUID255"/>

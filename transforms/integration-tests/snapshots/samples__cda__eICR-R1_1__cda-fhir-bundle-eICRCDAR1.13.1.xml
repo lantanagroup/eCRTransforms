@@ -2294,6 +2294,7 @@
             </subject>
             <effectivePeriod>
                <start value="2018-11-07"/>
+               <end value="2018-11-07"/>
             </effectivePeriod>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01-->
                <reference value="urn:uuid:UUID054"/>
@@ -2444,6 +2445,7 @@
             </subject>
             <effectivePeriod>
                <start value="2018-11-07"/>
+               <end value="2018-11-07"/>
             </effectivePeriod>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--2.16.840.1.113883.10.20.15.2.3.2:2019-04-01-->
                <reference value="urn:uuid:UUID014"/>
@@ -2532,6 +2534,7 @@
             </subject>
             <effectivePeriod>
                <start value="2018-11-07"/>
+               <end value="2018-11-07"/>
             </effectivePeriod>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--2.16.840.1.113883.10.20.15.2.3.2:2019-04-01-->
                <reference value="urn:uuid:UUID016"/>

@@ -11514,6 +11514,7 @@
             </subject>
             <effectivePeriod>
                <start value="2023-01-04T01:36:00+00:00"/>
+               <end value="2023-01-04T01:36:00+00:00"/>
             </effectivePeriod>
             <issued value="2023-01-03T17:54:00-08:00"/>
             <performer>
@@ -11893,6 +11894,7 @@
             </subject>
             <effectivePeriod>
                <start value="2023-01-04T01:36:00+00:00"/>
+               <end value="2023-01-04T01:36:00+00:00"/>
             </effectivePeriod>
             <issued value="2023-01-03T21:06:30-08:00"/>
             <performer>
@@ -12242,6 +12244,7 @@
             </subject>
             <effectivePeriod>
                <start value="2023-01-04T03:05:00+00:00"/>
+               <end value="2023-01-04T03:05:00+00:00"/>
             </effectivePeriod>
             <issued value="2023-01-03T21:09:49-08:00"/>
             <performer>
@@ -12675,6 +12678,7 @@
             </subject>
             <effectivePeriod>
                <start value="2023-01-04T03:05:00+00:00"/>
+               <end value="2023-01-04T03:05:00+00:00"/>
             </effectivePeriod>
             <issued value="2023-01-03T20:13:31-08:00"/>
             <performer>
@@ -13258,6 +13262,7 @@
             </subject>
             <effectivePeriod>
                <start value="2023-01-04T03:10:00+00:00"/>
+               <end value="2023-01-04T03:10:00+00:00"/>
             </effectivePeriod>
             <issued value="2023-01-03T23:34:00-08:00"/>
             <performer>
@@ -14746,6 +14751,7 @@
             </subject>
             <effectivePeriod>
                <start value="2023-01-04T06:51:00+00:00"/>
+               <end value="2023-01-04T06:51:00+00:00"/>
             </effectivePeriod>
             <issued value="2023-01-03T23:21:45-08:00"/>
             <performer>

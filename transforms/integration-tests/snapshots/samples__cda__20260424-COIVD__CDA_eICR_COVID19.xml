@@ -901,6 +901,7 @@
             </participant>
             <period>
                <start value="2020-05-13"/>
+               <end value="2020-05-13"/>
             </period>
             <diagnosis><!--eICR Trigger Code Flag Extension-->
                <extension url="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-trigger-code-flag-extension">

@@ -825,6 +825,7 @@
             </participant>
             <period>
                <start value="2020-05-13"/>
+               <end value="2020-05-13"/>
             </period>
             <location>
                <location>
@@ -1367,6 +1368,7 @@
             </subject>
             <effectivePeriod>
                <start value="2020-05-13"/>
+               <end value="2020-05-13"/>
             </effectivePeriod>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--2.16.840.1.113883.10.20.15.2.3.2:2016-12-01-->
                <reference value="urn:uuid:UUID009"/>
@@ -1445,6 +1447,7 @@
             </subject>
             <effectivePeriod>
                <start value="2020-05-13"/>
+               <end value="2020-05-13"/>
             </effectivePeriod>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--2.16.840.1.113883.10.20.15.2.3.2:2016-12-01-->
                <reference value="urn:uuid:UUID011"/>

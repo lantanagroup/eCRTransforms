@@ -651,6 +651,7 @@
             </participant>
             <period>
                <start value="2016-05-01"/>
+               <end value="2016-05-01"/>
             </period>
             <diagnosis><!--eICR Trigger Code Flag Extension-->
                <extension url="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-trigger-code-flag-extension">

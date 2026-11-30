@@ -1262,6 +1262,7 @@
             </participant>
             <period>
                <start value="2025-10-21"/>
+               <end value="2025-10-21"/>
             </period>
             <diagnosis><!--eICR Trigger Code Flag Extension-->
                <extension url="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-trigger-code-flag-extension">
@@ -2199,6 +2200,7 @@
             </subject>
             <effectivePeriod>
                <start value="2025-10-22T15:20:00+00:00"/>
+               <end value="2025-10-22T15:20:00+00:00"/>
             </effectivePeriod>
             <specimen>
                <reference value="urn:uuid:UUID052"/>
@@ -2942,6 +2944,7 @@
             </subject>
             <effectivePeriod>
                <start value="2025-10-22T15:20:00+00:00"/>
+               <end value="2025-10-22T15:20:00+00:00"/>
             </effectivePeriod>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--2.16.840.1.113883.10.20.15.2.3.2:2016-12-01-->
                <reference value="urn:uuid:UUID014"/>
@@ -3088,6 +3091,7 @@
             </subject>
             <effectivePeriod>
                <start value="2025-10-22T15:20:00+00:00"/>
+               <end value="2025-10-22T15:20:00+00:00"/>
             </effectivePeriod>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01-->
                <reference value="urn:uuid:UUID070"/>
@@ -3238,6 +3242,7 @@
             </subject>
             <effectivePeriod>
                <start value="2025-10-22T15:20:00+00:00"/>
+               <end value="2025-10-22T15:20:00+00:00"/>
             </effectivePeriod>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--2.16.840.1.113883.10.20.15.2.3.2:2016-12-01-->
                <reference value="urn:uuid:UUID019"/>
@@ -3326,6 +3331,7 @@
             </subject>
             <effectivePeriod>
                <start value="2025-10-22T15:20:00+00:00"/>
+               <end value="2025-10-22T15:20:00+00:00"/>
             </effectivePeriod>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--2.16.840.1.113883.10.20.15.2.3.2:2016-12-01-->
                <reference value="urn:uuid:UUID021"/>

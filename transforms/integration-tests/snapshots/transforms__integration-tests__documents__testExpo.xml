@@ -1145,6 +1145,7 @@
             </subject>
             <effectivePeriod>
                <start value="2026-07-05"/>
+               <end value="2026-07-05"/>
             </effectivePeriod>
          </Observation>
       </resource>
@@ -1231,6 +1232,7 @@
             </subject>
             <effectivePeriod>
                <start value="2026-07-05"/>
+               <end value="2026-07-05"/>
             </effectivePeriod>
          </Observation>
       </resource>

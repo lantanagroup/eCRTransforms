@@ -2663,6 +2663,7 @@
             </subject>
             <effectivePeriod>
                <start value="2020-11-07"/>
+               <end value="2020-11-07"/>
             </effectivePeriod>
             <specimen><!--2.16.840.1.113883.10.20.22.4.415:2018-09-01-->
                <reference value="urn:uuid:UUID075"/>
@@ -2850,6 +2851,7 @@
             </subject>
             <effectivePeriod>
                <start value="2020-11-07"/>
+               <end value="2020-11-07"/>
             </effectivePeriod>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--2.16.840.1.113883.10.20.15.2.3.2:2019-04-01-->
                <reference value="urn:uuid:UUID019"/>
@@ -2938,6 +2940,7 @@
             </subject>
             <effectivePeriod>
                <start value="2020-11-07"/>
+               <end value="2020-11-07"/>
             </effectivePeriod>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--2.16.840.1.113883.10.20.15.2.3.2:2019-04-01-->
                <reference value="urn:uuid:UUID021"/>

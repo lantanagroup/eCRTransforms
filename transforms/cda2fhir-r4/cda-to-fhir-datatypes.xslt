@@ -85,7 +85,7 @@
       </xsl:when>
     </xsl:choose>
   </xsl:function>
-  <!-- 20260811 Claude (CDAFHIR-003): does a period's high genuinely fall after its low? Six sites used
+  <!-- 20260811 Claude (CDAFHIR-003): does a period's high fall on or after its low? Six sites used
        to ask this as `cda:high/@value > cda:low/@value`. Both operands are untypedAtomic, so XPath 2.0
        casts them to xs:string and compares LEXICOGRAPHICALLY - which is right only by accident of CDA's
        zero-padded fixed-width format, and wrong as soon as the two ends carry different offsets or
@@ -93,13 +93,15 @@
        EARLIER). No corpus document trips it: all 136 low/high pairs share an offset and a precision.
        Fixed for shape, and because the next document need not be so tidy.
        An absent low means "no lower bound", so the high is emitted - preserving the old
-       `or not(cda:low/@value)` limb. An unusable high is not emitted. -->
-  <xsl:function name="lcg:highIsAfterLow" as="xs:boolean">
+       `or not(cda:low/@value)` limb. An unusable high is not emitted.
+       20261130 Claude (SG decision): a high EQUAL to its low is emitted (was strictly-after). FHIR per-1
+       is `start <= end`, so a one-day period at day precision is valid and its end is source data. -->
+  <xsl:function name="lcg:highIsNotBeforeLow" as="xs:boolean">
     <xsl:param name="high" as="xs:string?" />
     <xsl:param name="low" as="xs:string?" />
     <xsl:variable name="vHigh" as="xs:dateTime?" select="lcg:cdaTScomparable($high)" />
     <xsl:variable name="vLow" as="xs:dateTime?" select="lcg:cdaTScomparable($low)" />
-    <xsl:sequence select="if (empty($vLow)) then true() else if (empty($vHigh)) then false() else ($vHigh gt $vLow)" />
+    <xsl:sequence select="if (empty($vLow)) then true() else if (empty($vHigh)) then false() else ($vHigh ge $vLow)" />
   </xsl:function>
   <!-- FUNCTION:  to convert CDA TS to FHIR date -->
   <xsl:function name="lcg:cdaTS2date" as="xs:string">
@@ -311,7 +313,7 @@
           <xsl:if test="cda:low/@value">
             <start value="{lcg:cdaTS2date(cda:low/@value)}" />
           </xsl:if>
-          <xsl:if test="cda:high/@value and lcg:highIsAfterLow(cda:high/@value, cda:low/@value)">
+          <xsl:if test="cda:high/@value and lcg:highIsNotBeforeLow(cda:high/@value, cda:low/@value)">
             <end value="{lcg:cdaTS2date(cda:high/@value)}" />
           </xsl:if>
         </period>
@@ -335,7 +337,7 @@
           <xsl:if test="cda:low/@value">
             <start value="{lcg:cdaTS2date(cda:low/@value)}" />
           </xsl:if>
-          <xsl:if test="cda:high/@value and lcg:highIsAfterLow(cda:high/@value, cda:low/@value)">
+          <xsl:if test="cda:high/@value and lcg:highIsNotBeforeLow(cda:high/@value, cda:low/@value)">
             <end value="{lcg:cdaTS2date(cda:high/@value)}" />
           </xsl:if>
         </period>
@@ -527,7 +529,7 @@
     <xsl:if test="cda:low[@value]">
       <start value="{lcg:cdaTS2date(cda:low/@value)}" />
     </xsl:if>
-    <xsl:if test="cda:high[@value] and lcg:highIsAfterLow(cda:high/@value, cda:low/@value)">
+    <xsl:if test="cda:high[@value] and lcg:highIsNotBeforeLow(cda:high/@value, cda:low/@value)">
       <end value="{lcg:cdaTS2date(cda:high/@value)}" />
     </xsl:if>
     <xsl:if test="@value and not(cda:low/@value)">

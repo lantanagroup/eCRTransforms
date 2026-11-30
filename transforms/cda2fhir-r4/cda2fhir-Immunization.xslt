@@ -48,9 +48,23 @@
             </xsl:call-template>
             <!-- encounter -->
             <!-- occurrence[x] -->
-            <xsl:apply-templates select="cda:effectiveTime" mode="instant">
-                <xsl:with-param name="pElementName">occurrenceDateTime</xsl:with-param>
-            </xsl:apply-templates>
+            <!-- 20261130 Claude (SG decision 2026-11-30): a null-flavored effectiveTime is conformant CDA
+                 (CONF:1198-8834 requires the element, not a value) but gave no occurrence[x], which is
+                 1..1 in FHIR. It now gives occurrenceDateTime carrying a data-absent-reason taken from
+                 the nullFlavor ('masked' only for MSK). An effectiveTime with neither a value nor a
+                 nullFlavor is not conformant and still gives nothing. -->
+            <xsl:choose>
+                <xsl:when test="cda:effectiveTime[@nullFlavor] and not(cda:effectiveTime[@value or cda:low/@value or cda:center/@value])">
+                    <occurrenceDateTime>
+                        <xsl:apply-templates select="(cda:effectiveTime/@nullFlavor)[1]" mode="data-absent-reason-extension" />
+                    </occurrenceDateTime>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:apply-templates select="cda:effectiveTime" mode="instant">
+                        <xsl:with-param name="pElementName">occurrenceDateTime</xsl:with-param>
+                    </xsl:apply-templates>
+                </xsl:otherwise>
+            </xsl:choose>
 
             <xsl:comment>INFO: Defaulting primarySource to data-absent-reason='unknown' since this required data element is not in the C-CDA Immunization Activity template</xsl:comment>
             <primarySource>

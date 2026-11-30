@@ -76,16 +76,35 @@
            The frequency itself is still not carried (SG: keep dropping it). -->
       <xsl:variable name="vAdministrationTime"
         select="(cda:effectiveTime[not(@operator = 'A')][@value or cda:low or cda:high], cda:effectiveTime[1])[1]" />
+      <!-- 20261130 Claude (SG decision 2026-11-30): when no administration time can be written and the
+           activity has a null-flavored effectiveTime (conformant CDA: the element is required, a value
+           is not), write effectiveDateTime carrying a data-absent-reason taken from the nullFlavor,
+           because effective[x] is 1..1. A frequency alone, with no null-flavored time, still gives none. -->
+      <xsl:variable name="vEffective">
+        <xsl:choose>
+          <xsl:when test="$vAdministrationTime/cda:low or $vAdministrationTime/cda:high">
+            <xsl:apply-templates select="$vAdministrationTime" mode="period">
+              <xsl:with-param name="pElementName">effectivePeriod</xsl:with-param>
+            </xsl:apply-templates>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:apply-templates select="$vAdministrationTime" mode="instant">
+              <xsl:with-param name="pElementName">effectiveDateTime</xsl:with-param>
+            </xsl:apply-templates>
+          </xsl:otherwise>
+        </xsl:choose>
+      </xsl:variable>
       <xsl:choose>
-        <xsl:when test="$vAdministrationTime/cda:low or $vAdministrationTime/cda:high">
-          <xsl:apply-templates select="$vAdministrationTime" mode="period">
-            <xsl:with-param name="pElementName">effectivePeriod</xsl:with-param>
-          </xsl:apply-templates>
+        <xsl:when test="$vEffective/*">
+          <xsl:copy-of select="$vEffective/node()" />
+        </xsl:when>
+        <xsl:when test="cda:effectiveTime[@nullFlavor]">
+          <effectiveDateTime>
+            <xsl:apply-templates select="(cda:effectiveTime/@nullFlavor)[1]" mode="data-absent-reason-extension" />
+          </effectiveDateTime>
         </xsl:when>
         <xsl:otherwise>
-          <xsl:apply-templates select="$vAdministrationTime" mode="instant">
-            <xsl:with-param name="pElementName">effectiveDateTime</xsl:with-param>
-          </xsl:apply-templates>
+          <xsl:copy-of select="$vEffective/node()" />
         </xsl:otherwise>
       </xsl:choose>
 
@@ -179,16 +198,35 @@
            The frequency itself is still not carried (SG: keep dropping it). -->
       <xsl:variable name="vAdministrationTime"
         select="(cda:effectiveTime[not(@operator = 'A')][@value or cda:low or cda:high], cda:effectiveTime[1])[1]" />
+      <!-- 20261130 Claude (SG decision 2026-11-30): when no administration time can be written and the
+           activity has a null-flavored effectiveTime (conformant CDA: the element is required, a value
+           is not), write effectiveDateTime carrying a data-absent-reason taken from the nullFlavor,
+           because effective[x] is 1..1. A frequency alone, with no null-flavored time, still gives none. -->
+      <xsl:variable name="vEffective">
+        <xsl:choose>
+          <xsl:when test="$vAdministrationTime/cda:low or $vAdministrationTime/cda:high">
+            <xsl:apply-templates select="$vAdministrationTime" mode="period">
+              <xsl:with-param name="pElementName">effectivePeriod</xsl:with-param>
+            </xsl:apply-templates>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:apply-templates select="$vAdministrationTime" mode="instant">
+              <xsl:with-param name="pElementName">effectiveDateTime</xsl:with-param>
+            </xsl:apply-templates>
+          </xsl:otherwise>
+        </xsl:choose>
+      </xsl:variable>
       <xsl:choose>
-        <xsl:when test="$vAdministrationTime/cda:low or $vAdministrationTime/cda:high">
-          <xsl:apply-templates select="$vAdministrationTime" mode="period">
-            <xsl:with-param name="pElementName">effectivePeriod</xsl:with-param>
-          </xsl:apply-templates>
+        <xsl:when test="$vEffective/*">
+          <xsl:copy-of select="$vEffective/node()" />
+        </xsl:when>
+        <xsl:when test="cda:effectiveTime[@nullFlavor]">
+          <effectiveDateTime>
+            <xsl:apply-templates select="(cda:effectiveTime/@nullFlavor)[1]" mode="data-absent-reason-extension" />
+          </effectiveDateTime>
         </xsl:when>
         <xsl:otherwise>
-          <xsl:apply-templates select="$vAdministrationTime" mode="instant">
-            <xsl:with-param name="pElementName">effectiveDateTime</xsl:with-param>
-          </xsl:apply-templates>
+          <xsl:copy-of select="$vEffective/node()" />
         </xsl:otherwise>
       </xsl:choose>
       <!-- 20261124 Claude (SG decision 2026-11-24, re-trace finding RT-C1 / register item B18f): was a fixed

@@ -101,4 +101,16 @@
             test="exists(//fhir:Medication[fhir:code/fhir:coding/fhir:code/@value = '161']) and empty(//fhir:Medication[fhir:code/fhir:coding/fhir:code/@value = '161']/(fhir:manufacturer | fhir:batch | fhir:ingredient))" />
         <x:expect label="W8. every reference in the bundle resolves" test="every $r in //fhir:reference/@value[starts-with(., 'urn:uuid:')] satisfies exists(//fhir:entry[fhir:fullUrl/@value = $r])" />
     </x:scenario>
+    <!-- 20261130 Claude (SG decision 2026-11-30): a null-flavored administration time is conformant CDA
+         (the effectiveTime is required, a value is not) but gave no effective[x], which is 1..1. It now
+         gives effectiveDateTime carrying a data-absent-reason taken from the nullFlavor. -->
+    <x:scenario label="X. null-flavored administration time gives effectiveDateTime with a data-absent-reason">
+        <x:context href="../../integration-tests/documents/testMedTime.xml" />
+        <x:expect label="X1. effectiveTime nullFlavor UNK: effectiveDateTime with data-absent-reason unknown"
+            test="//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MT-NULL-TIME']/fhir:effectiveDateTime[not(@value)]/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']/fhir:valueCode/@value = 'unknown'" />
+        <x:expect label="X2. frequency first, null-flavored time second: the same"
+            test="//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MT-NULL-AFTER-FREQ']/fhir:effectiveDateTime[not(@value)]/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']/fhir:valueCode/@value = 'unknown'" />
+        <x:expect label="X3. never more than one effective[x]"
+            test="every $m in //fhir:MedicationAdministration satisfies count($m/fhir:*[starts-with(local-name(), 'effective')]) le 1" />
+    </x:scenario>
 </x:description>

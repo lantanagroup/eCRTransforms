@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 285-->
+<!--Element count: 321-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -172,6 +172,14 @@
                <entry>
                   <reference value="urn:uuid:UUID011"/>
                </entry>
+               <!--2.16.840.1.113883.10.20.22.4.52:2015-08-01-->
+               <entry>
+                  <reference value="urn:uuid:UUID012"/>
+               </entry>
+               <!--2.16.840.1.113883.10.20.22.4.52:2015-08-01-->
+               <entry>
+                  <reference value="urn:uuid:UUID013"/>
+               </entry>
             </section>
             <section>
                <title value="Medications Administered"/>
@@ -187,19 +195,19 @@
                </text>
                <!--2.16.840.1.113883.10.20.22.4.16:2014-06-09-->
                <entry>
-                  <reference value="urn:uuid:UUID012"/>
+                  <reference value="urn:uuid:UUID014"/>
                </entry>
                <!--2.16.840.1.113883.10.20.22.4.16:2014-06-09-->
                <entry>
-                  <reference value="urn:uuid:UUID013"/>
-               </entry>
-               <!--2.16.840.1.113883.10.20.22.4.18:2014-06-09-->
-               <entry>
-                  <reference value="urn:uuid:UUID014"/>
-               </entry>
-               <!--2.16.840.1.113883.10.20.22.4.18:2014-06-09-->
-               <entry>
                   <reference value="urn:uuid:UUID015"/>
+               </entry>
+               <!--2.16.840.1.113883.10.20.22.4.18:2014-06-09-->
+               <entry>
+                  <reference value="urn:uuid:UUID016"/>
+               </entry>
+               <!--2.16.840.1.113883.10.20.22.4.18:2014-06-09-->
+               <entry>
+                  <reference value="urn:uuid:UUID017"/>
                </entry>
             </section>
             <section>
@@ -216,11 +224,11 @@
                </text>
                <!--2.16.840.1.113883.10.20.22.4.44:2014-06-09-->
                <entry>
-                  <reference value="urn:uuid:UUID016"/>
+                  <reference value="urn:uuid:UUID018"/>
                </entry>
                <!--2.16.840.1.113883.10.20.22.4.44:2014-06-09-->
                <entry>
-                  <reference value="urn:uuid:UUID017"/>
+                  <reference value="urn:uuid:UUID019"/>
                </entry>
             </section>
             <section>
@@ -279,7 +287,7 @@
                   <div xmlns="http://www.w3.org/1999/xhtml">No information</div>
                </text>
                <entry>
-                  <reference value="urn:uuid:UUID018"/>
+                  <reference value="urn:uuid:UUID020"/>
                </entry>
             </section>
             <section>
@@ -296,7 +304,7 @@
                   <div xmlns="http://www.w3.org/1999/xhtml">No information</div>
                </text>
                <entry>
-                  <reference value="urn:uuid:UUID019"/>
+                  <reference value="urn:uuid:UUID021"/>
                </entry>
             </section>
             <section>
@@ -407,13 +415,13 @@
                </language>
             </communication>
             <managingOrganization>
-               <reference value="urn:uuid:UUID020"/>
+               <reference value="urn:uuid:UUID022"/>
             </managingOrganization>
          </Patient>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID020"/>
+      <fullUrl value="urn:uuid:UUID022"/>
       <resource>
          <Organization>
             <meta>
@@ -478,17 +486,17 @@
             </period>
             <location>
                <location>
-                  <reference value="urn:uuid:UUID021"/>
+                  <reference value="urn:uuid:UUID023"/>
                </location>
             </location>
             <serviceProvider>
-               <reference value="urn:uuid:UUID022"/>
+               <reference value="urn:uuid:UUID024"/>
             </serviceProvider>
          </Encounter>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID021"/>
+      <fullUrl value="urn:uuid:UUID023"/>
       <resource>
          <Location>
             <meta>
@@ -514,13 +522,13 @@
                <postalCode value="02101"/>
             </address>
             <managingOrganization>
-               <reference value="urn:uuid:UUID022"/>
+               <reference value="urn:uuid:UUID024"/>
             </managingOrganization>
          </Location>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID022"/>
+      <fullUrl value="urn:uuid:UUID024"/>
       <resource>
          <Organization>
             <meta>
@@ -555,7 +563,7 @@
                <value value="1111111111"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID023"/>
+               <reference value="urn:uuid:UUID025"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -569,7 +577,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID023"/>
+      <fullUrl value="urn:uuid:UUID025"/>
       <resource>
          <Practitioner>
             <meta>
@@ -613,7 +621,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID024"/>
+      <fullUrl value="urn:uuid:UUID026"/>
       <resource>
          <Provenance>
             <target>
@@ -635,7 +643,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID025"/>
+      <fullUrl value="urn:uuid:UUID027"/>
       <resource>
          <Provenance>
             <target>
@@ -651,7 +659,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID018"/>
+      <fullUrl value="urn:uuid:UUID020"/>
       <resource>
          <Condition>
             <meta>
@@ -675,7 +683,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID019"/>
+      <fullUrl value="urn:uuid:UUID021"/>
       <resource>
          <Observation>
             <meta>
@@ -724,7 +732,7 @@
             </meta>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID026"/>
+               <value value="urn:uuid:UUID028"/>
             </identifier>
             <status value="completed"/>
             <vaccineCode>
@@ -746,7 +754,7 @@
             </primarySource>
             <performer>
                <actor>
-                  <reference value="urn:uuid:UUID027"/>
+                  <reference value="urn:uuid:UUID029"/>
                </actor>
             </performer>
          </Immunization>
@@ -762,7 +770,7 @@
             </meta>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID028"/>
+               <value value="urn:uuid:UUID030"/>
             </identifier>
             <status value="completed"/>
             <vaccineCode>
@@ -784,7 +792,7 @@
             </primarySource>
             <performer>
                <actor>
-                  <reference value="urn:uuid:UUID027"/>
+                  <reference value="urn:uuid:UUID029"/>
                </actor>
             </performer>
          </Immunization>
@@ -800,7 +808,7 @@
             </meta>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID029"/>
+               <value value="urn:uuid:UUID031"/>
             </identifier>
             <status value="completed"/>
             <vaccineCode>
@@ -838,7 +846,7 @@
             </meta>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID030"/>
+               <value value="urn:uuid:UUID032"/>
             </identifier>
             <status value="completed"/>
             <vaccineCode>
@@ -860,14 +868,14 @@
             </primarySource>
             <performer>
                <actor>
-                  <reference value="urn:uuid:UUID031"/>
+                  <reference value="urn:uuid:UUID033"/>
                </actor>
             </performer>
          </Immunization>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID031"/>
+      <fullUrl value="urn:uuid:UUID033"/>
       <resource>
          <Organization>
             <meta>
@@ -906,7 +914,7 @@
             </meta>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID032"/>
+               <value value="urn:uuid:UUID034"/>
             </identifier>
             <status value="completed"/>
             <vaccineCode>
@@ -928,26 +936,26 @@
             </primarySource>
             <performer>
                <actor>
-                  <reference value="urn:uuid:UUID033"/>
+                  <reference value="urn:uuid:UUID035"/>
                </actor>
             </performer>
          </Immunization>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID033"/>
+      <fullUrl value="urn:uuid:UUID035"/>
       <resource>
          <PractitionerRole>
             <meta>
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
             </meta>
-            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/substanceAdministration[cda:id[@root="UUID032"]]/performer/assignedEntity[cda:id[@root="2.16.840.1.113883.19.80"][@extension="PERSON-1"]]-->
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/substanceAdministration[cda:id[@root="UUID034"]]/performer/assignedEntity[cda:id[@root="2.16.840.1.113883.19.80"][@extension="PERSON-1"]]-->
             <identifier>
                <system value="urn:oid:2.16.840.1.113883.19.80"/>
                <value value="PERSON-1"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID034"/>
+               <reference value="urn:uuid:UUID036"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -961,7 +969,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID034"/>
+      <fullUrl value="urn:uuid:UUID036"/>
       <resource>
          <Practitioner>
             <meta>
@@ -981,6 +989,178 @@
    <entry>
       <fullUrl value="urn:uuid:UUID012"/>
       <resource>
+         <Immunization>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization"/>
+               <!--CDA templateId: urn:hl7ii:2.16.840.1.113883.10.20.22.4.52:2015-08-01-->
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="IMM-NULL-UNK"/>
+            </identifier>
+            <status value="completed"/>
+            <vaccineCode>
+               <coding>
+                  <system value="urn:oid:2.16.840.1.113883.12.292"/>
+                  <code value="140"/>
+                  <display value="Influenza, seasonal, injectable, preservative free"/>
+               </coding>
+            </vaccineCode>
+            <patient>
+               <reference value="urn:uuid:UUID003"/>
+            </patient>
+            <occurrenceDateTime>
+               <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                  <valueCode value="unknown"/>
+               </extension>
+            </occurrenceDateTime>
+            <!--INFO: Defaulting primarySource to data-absent-reason='unknown' since this required data element is not in the C-CDA Immunization Activity template-->
+            <primarySource>
+               <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                  <valueCode value="unknown"/>
+               </extension>
+            </primarySource>
+            <performer>
+               <actor>
+                  <reference value="urn:uuid:UUID037"/>
+               </actor>
+            </performer>
+         </Immunization>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID037"/>
+      <resource>
+         <PractitionerRole>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
+            </meta>
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/substanceAdministration[cda:id[@root="2.16.840.1.113883.19.5"][@extension="IMM-NULL-UNK"]]/performer/assignedEntity[cda:id[@root="2.16.840.1.113883.19.80"][@extension="PERSON-1"]]-->
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.80"/>
+               <value value="PERSON-1"/>
+            </identifier>
+            <practitioner>
+               <reference value="urn:uuid:UUID038"/>
+            </practitioner>
+            <telecom>
+               <system value="other"/>
+               <value>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                     <valueCode value="unknown"/>
+                  </extension>
+               </value>
+            </telecom>
+         </PractitionerRole>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID038"/>
+      <resource>
+         <Practitioner>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.80"/>
+               <value value="PERSON-1"/>
+            </identifier>
+            <name>
+               <family value="Nurse"/>
+               <given value="Nora"/>
+            </name>
+         </Practitioner>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID013"/>
+      <resource>
+         <Immunization>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization"/>
+               <!--CDA templateId: urn:hl7ii:2.16.840.1.113883.10.20.22.4.52:2015-08-01-->
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="IMM-NULL-MSK"/>
+            </identifier>
+            <status value="completed"/>
+            <vaccineCode>
+               <coding>
+                  <system value="urn:oid:2.16.840.1.113883.12.292"/>
+                  <code value="140"/>
+                  <display value="Influenza, seasonal, injectable, preservative free"/>
+               </coding>
+            </vaccineCode>
+            <patient>
+               <reference value="urn:uuid:UUID003"/>
+            </patient>
+            <occurrenceDateTime>
+               <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                  <valueCode value="masked"/>
+               </extension>
+            </occurrenceDateTime>
+            <!--INFO: Defaulting primarySource to data-absent-reason='unknown' since this required data element is not in the C-CDA Immunization Activity template-->
+            <primarySource>
+               <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                  <valueCode value="unknown"/>
+               </extension>
+            </primarySource>
+            <performer>
+               <actor>
+                  <reference value="urn:uuid:UUID039"/>
+               </actor>
+            </performer>
+         </Immunization>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID039"/>
+      <resource>
+         <PractitionerRole>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
+            </meta>
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/substanceAdministration[cda:id[@root="2.16.840.1.113883.19.5"][@extension="IMM-NULL-MSK"]]/performer/assignedEntity[cda:id[@root="2.16.840.1.113883.19.80"][@extension="PERSON-1"]]-->
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.80"/>
+               <value value="PERSON-1"/>
+            </identifier>
+            <practitioner>
+               <reference value="urn:uuid:UUID040"/>
+            </practitioner>
+            <telecom>
+               <system value="other"/>
+               <value>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                     <valueCode value="unknown"/>
+                  </extension>
+               </value>
+            </telecom>
+         </PractitionerRole>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID040"/>
+      <resource>
+         <Practitioner>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.80"/>
+               <value value="PERSON-1"/>
+            </identifier>
+            <name>
+               <family value="Nurse"/>
+               <given value="Nora"/>
+            </name>
+         </Practitioner>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID014"/>
+      <resource>
          <MedicationAdministration>
             <meta>
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-medicationadministration"/>
@@ -988,11 +1168,11 @@
             </meta>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID035"/>
+               <value value="urn:uuid:UUID041"/>
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID036"/>
+               <reference value="urn:uuid:UUID042"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -1003,7 +1183,7 @@
             </effectivePeriod>
             <performer>
                <actor>
-                  <reference value="urn:uuid:UUID027"/>
+                  <reference value="urn:uuid:UUID029"/>
                </actor>
             </performer>
             <dosage>
@@ -1018,7 +1198,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID036"/>
+      <fullUrl value="urn:uuid:UUID042"/>
       <resource>
          <Medication>
             <meta>
@@ -1035,7 +1215,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID013"/>
+      <fullUrl value="urn:uuid:UUID015"/>
       <resource>
          <MedicationAdministration>
             <meta>
@@ -1044,11 +1224,11 @@
             </meta>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID037"/>
+               <value value="urn:uuid:UUID043"/>
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID038"/>
+               <reference value="urn:uuid:UUID044"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -1059,7 +1239,7 @@
             </effectivePeriod>
             <performer>
                <actor>
-                  <reference value="urn:uuid:UUID039"/>
+                  <reference value="urn:uuid:UUID045"/>
                </actor>
             </performer>
             <dosage>
@@ -1074,7 +1254,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID040"/>
+      <fullUrl value="urn:uuid:UUID046"/>
       <resource>
          <Organization>
             <meta>
@@ -1104,7 +1284,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID039"/>
+      <fullUrl value="urn:uuid:UUID045"/>
       <resource>
          <PractitionerRole>
             <identifier>
@@ -1112,13 +1292,13 @@
                <value value="ORGROLE-2"/>
             </identifier>
             <organization>
-               <reference value="urn:uuid:UUID040"/>
+               <reference value="urn:uuid:UUID046"/>
             </organization>
          </PractitionerRole>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID038"/>
+      <fullUrl value="urn:uuid:UUID044"/>
       <resource>
          <Medication>
             <meta>
@@ -1135,24 +1315,24 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID014"/>
+      <fullUrl value="urn:uuid:UUID016"/>
       <resource>
          <MedicationDispense><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:2.16.840.1.113883.10.20.22.4.18:2014-06-09-->
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID041"/>
+               <value value="urn:uuid:UUID047"/>
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID042"/>
+               <reference value="urn:uuid:UUID048"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
             </subject>
             <performer>
                <actor>
-                  <reference value="urn:uuid:UUID043"/>
+                  <reference value="urn:uuid:UUID049"/>
                </actor>
             </performer>
             <quantity>
@@ -1162,7 +1342,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID043"/>
+      <fullUrl value="urn:uuid:UUID049"/>
       <resource>
          <Organization>
             <meta>
@@ -1192,7 +1372,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID042"/>
+      <fullUrl value="urn:uuid:UUID048"/>
       <resource>
          <Medication>
             <meta>
@@ -1209,24 +1389,24 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID015"/>
+      <fullUrl value="urn:uuid:UUID017"/>
       <resource>
          <MedicationDispense><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:2.16.840.1.113883.10.20.22.4.18:2014-06-09-->
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID044"/>
+               <value value="urn:uuid:UUID050"/>
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID045"/>
+               <reference value="urn:uuid:UUID051"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
             </subject>
             <performer>
                <actor>
-                  <reference value="urn:uuid:UUID027"/>
+                  <reference value="urn:uuid:UUID029"/>
                </actor>
             </performer>
             <quantity>
@@ -1236,7 +1416,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID045"/>
+      <fullUrl value="urn:uuid:UUID051"/>
       <resource>
          <Medication>
             <meta>
@@ -1253,7 +1433,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID016"/>
+      <fullUrl value="urn:uuid:UUID018"/>
       <resource>
          <ServiceRequest>
             <meta>
@@ -1261,7 +1441,7 @@
             </meta>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID046"/>
+               <value value="urn:uuid:UUID052"/>
             </identifier>
             <status value="active"/>
             <intent value="order"/>
@@ -1276,13 +1456,13 @@
             </subject>
             <occurrenceDateTime value="2026-08-01"/>
             <performer>
-               <reference value="urn:uuid:UUID027"/>
+               <reference value="urn:uuid:UUID029"/>
             </performer>
          </ServiceRequest>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID017"/>
+      <fullUrl value="urn:uuid:UUID019"/>
       <resource>
          <ServiceRequest>
             <meta>
@@ -1290,7 +1470,7 @@
             </meta>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID047"/>
+               <value value="urn:uuid:UUID053"/>
             </identifier>
             <status value="active"/>
             <intent value="order"/>
@@ -1305,13 +1485,13 @@
             </subject>
             <occurrenceDateTime value="2026-08-01"/>
             <performer>
-               <reference value="urn:uuid:UUID048"/>
+               <reference value="urn:uuid:UUID054"/>
             </performer>
          </ServiceRequest>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID048"/>
+      <fullUrl value="urn:uuid:UUID054"/>
       <resource>
          <Organization>
             <meta>
@@ -1341,13 +1521,13 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID027"/>
+      <fullUrl value="urn:uuid:UUID029"/>
       <resource>
          <Practitioner>
             <meta>
                <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
             </meta>
-            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/substanceAdministration[cda:id[@root="UUID026"]]/performer/assignedEntity[cda:id[@root="2.16.840.1.113883.19.77"][@extension="PERF-IDONLY"]]-->
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/substanceAdministration[cda:id[@root="UUID028"]]/performer/assignedEntity[cda:id[@root="2.16.840.1.113883.19.77"][@extension="PERF-IDONLY"]]-->
             <identifier>
                <system value="urn:oid:2.16.840.1.113883.19.77"/>
                <value value="PERF-IDONLY"/>

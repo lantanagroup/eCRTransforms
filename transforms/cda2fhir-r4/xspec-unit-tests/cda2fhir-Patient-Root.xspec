@@ -521,4 +521,22 @@
       <x:expect label="S3a. family and given, no text" test="fhir:Patient/fhir:name/fhir:family/@value = 'Tester' and fhir:Patient/fhir:name/fhir:given/@value = 'Jane' and empty(fhir:Patient/fhir:name/fhir:text)" />
     </x:scenario>
   </x:scenario>
+    <!-- 20261203 Claude (SG decision 2026-12-03): telecom @use. TMP gives 'temp' everywhere. A use with no
+         rule of its own (AS, EC, PG, BAD, several codes together, anything else) gives 'home' on the
+         patient's and a guardian's telecom and stays 'work' everywhere else. H/HP/HV, WP/DIR/PUB and MC
+         are unchanged. Whole-pipeline test on integration-tests/documents/testNok.xml. -->
+    <x:scenario label="T. telecom use: TMP, and the default for patient and guardian">
+      <x:context href="../../integration-tests/documents/testNok.xml" />
+      <x:expect label="T1. patient TMP: temp" test="//fhir:Patient/fhir:telecom[fhir:value/@value = '+1-617-555-2001']/fhir:use/@value = 'temp'" />
+      <x:expect label="T2. patient EC, AS, PG, BAD and 'HP MC': home"
+        test="every $v in ('+1-617-555-2002', '+1-617-555-2003', '+1-617-555-2004', '+1-617-555-2005', '+1-617-555-2006') satisfies //fhir:Patient/fhir:telecom[fhir:value/@value = $v]/fhir:use/@value = 'home'" />
+      <x:expect label="T3. guardian TMP: temp" test="//fhir:Patient/fhir:contact/fhir:telecom[fhir:value/@value = '+1-555-555-2101']/fhir:use/@value = 'temp'" />
+      <x:expect label="T4. guardian EC: home" test="//fhir:Patient/fhir:contact/fhir:telecom[fhir:value/@value = '+1-555-555-2102']/fhir:use/@value = 'home'" />
+      <x:expect label="T5. organization TMP: temp" test="//fhir:Organization/fhir:telecom[fhir:value/@value = '+1-617-555-2201']/fhir:use/@value = 'temp'" />
+      <x:expect label="T6. next of kin TMP: temp" test="//fhir:telecom[fhir:value/@value = '+1-555-000-2302']/fhir:use/@value = 'temp'" />
+      <x:expect label="T7. control: organization PG stays work" test="//fhir:Organization/fhir:telecom[fhir:value/@value = '+1-617-555-2202']/fhir:use/@value = 'work'" />
+      <x:expect label="T8. control: next of kin EC stays work" test="//fhir:telecom[fhir:value/@value = '+1-555-000-2301']/fhir:use/@value = 'work' and not(//fhir:telecom[fhir:value/@value = '+1-555-000-2301']/fhir:use/@value = 'home')" />
+      <x:expect label="T9. control: patient WP stays work, HP stays home"
+        test="//fhir:Patient/fhir:telecom[fhir:value/@value = '+1-617-555-2007']/fhir:use/@value = 'work' and //fhir:Patient/fhir:telecom[fhir:value/@value = '+1-617-5555-1234']/fhir:use/@value = 'home'" />
+    </x:scenario>
 </x:description>

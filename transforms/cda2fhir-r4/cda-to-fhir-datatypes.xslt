@@ -925,6 +925,12 @@
                   <xsl:when test="@use = 'H' or @use = 'HP' or @use = 'HV'">home</xsl:when>
                   <xsl:when test="@use = 'WP' or @use = 'DIR' or @use = 'PUB'">work</xsl:when>
                   <xsl:when test="@use = 'MC'">mobile</xsl:when>
+                  <!-- 20261203 Claude (SG decision 2026-12-03): TMP gives 'temp' for every telecom. A use with
+                       no rule of its own (AS, EC, PG, BAD, several codes together, anything else) gives
+                       'home' on the patient's own telecom and on a guardian's, and 'work' everywhere
+                       else (was 'work' for all). -->
+                  <xsl:when test="@use = 'TMP'">temp</xsl:when>
+                  <xsl:when test="parent::cda:patientRole or parent::cda:guardian">home</xsl:when>
                   <!-- default to work -->
                   <xsl:otherwise>work</xsl:otherwise>
                 </xsl:choose>

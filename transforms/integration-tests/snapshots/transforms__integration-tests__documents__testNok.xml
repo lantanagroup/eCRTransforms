@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 143-->
+<!--Element count: 156-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -122,7 +122,7 @@
                                style="width: 20%; background-color: #3399ff; padding: 0.1cm 0.2cm; vertical-align: top; background-color: #ffffcc;">
                               <span class="td_label">Contact info</span>
                            </td>
-                           <td class="td_header_role_value">1 Kin St<br/>Boston, MA 02101<br/>Tel:  +1-555-000-3333<br/>
+                           <td class="td_header_role_value">1 Kin St<br/>Boston, MA 02101<br/>Tel:  +1-555-000-3333<br/>Tel (EC):  +1-555-000-2301<br/>Tel (TMP):  +1-555-000-2302<br/>
                            </td>
                         </tr>
                      </tbody>
@@ -314,6 +314,13 @@
                <div xmlns="http://www.w3.org/1999/xhtml">
                   <h1>Tester, Jane</h1>
                   <p>Telecom: tel:+1-617-5555-1234</p>
+                  <p>Telecom: tel:+1-617-555-2001</p>
+                  <p>Telecom: tel:+1-617-555-2002</p>
+                  <p>Telecom: tel:+1-617-555-2003</p>
+                  <p>Telecom: tel:+1-617-555-2004</p>
+                  <p>Telecom: tel:+1-617-555-2005</p>
+                  <p>Telecom: tel:+1-617-555-2006</p>
+                  <p>Telecom: tel:+1-617-555-2007</p>
                   <p>Address: 1 Test St<br/>Boston<br/>MA<br/>02101</p>
                   <p>Gender: F</p>
                   <p>Birthdate: 1980-01-01</p>
@@ -370,6 +377,41 @@
                <value value="+1-617-5555-1234"/>
                <use value="home"/>
             </telecom>
+            <telecom>
+               <system value="phone"/>
+               <value value="+1-617-555-2001"/>
+               <use value="temp"/>
+            </telecom>
+            <telecom>
+               <system value="phone"/>
+               <value value="+1-617-555-2002"/>
+               <use value="home"/>
+            </telecom>
+            <telecom>
+               <system value="phone"/>
+               <value value="+1-617-555-2003"/>
+               <use value="home"/>
+            </telecom>
+            <telecom>
+               <system value="phone"/>
+               <value value="+1-617-555-2004"/>
+               <use value="home"/>
+            </telecom>
+            <telecom>
+               <system value="phone"/>
+               <value value="+1-617-555-2005"/>
+               <use value="home"/>
+            </telecom>
+            <telecom>
+               <system value="phone"/>
+               <value value="+1-617-555-2006"/>
+               <use value="home"/>
+            </telecom>
+            <telecom>
+               <system value="phone"/>
+               <value value="+1-617-555-2007"/>
+               <use value="work"/>
+            </telecom>
             <gender value="female"/>
             <birthDate value="1980-01-01"/>
             <deceasedBoolean>
@@ -403,6 +445,16 @@
                <telecom>
                   <system value="phone"/>
                   <value value="+1-555-555-0100"/>
+                  <use value="home"/>
+               </telecom>
+               <telecom>
+                  <system value="phone"/>
+                  <value value="+1-555-555-2101"/>
+                  <use value="temp"/>
+               </telecom>
+               <telecom>
+                  <system value="phone"/>
+                  <value value="+1-555-555-2102"/>
                   <use value="home"/>
                </telecom>
                <address>
@@ -444,6 +496,16 @@
             <telecom>
                <system value="phone"/>
                <value value="+1-617-5555-0000"/>
+            </telecom>
+            <telecom>
+               <system value="phone"/>
+               <value value="+1-617-555-2201"/>
+               <use value="temp"/>
+            </telecom>
+            <telecom>
+               <system value="phone"/>
+               <value value="+1-617-555-2202"/>
+               <use value="work"/>
             </telecom>
             <address>
                <line value="2 Org St"/>
@@ -770,6 +832,16 @@
             <telecom>
                <system value="phone"/>
                <value value="+1-555-000-3333"/>
+            </telecom>
+            <telecom>
+               <system value="phone"/>
+               <value value="+1-555-000-2301"/>
+               <use value="work"/>
+            </telecom>
+            <telecom>
+               <system value="phone"/>
+               <value value="+1-555-000-2302"/>
+               <use value="temp"/>
             </telecom>
             <address>
                <line value="1 Kin St"/>

@@ -19,6 +19,13 @@
       <id root="2.16.840.1.113883.19.5" extension="12345"/>
       <addr use="H"><streetAddressLine>1 Test St</streetAddressLine><city>Boston</city><state>MA</state><postalCode>02101</postalCode></addr>
       <telecom use="HP" value="tel:+1-617-5555-1234"/>
+      <telecom use="TMP" value="tel:+1-617-555-2001"/>
+      <telecom use="EC" value="tel:+1-617-555-2002"/>
+      <telecom use="AS" value="tel:+1-617-555-2003"/>
+      <telecom use="PG" value="tel:+1-617-555-2004"/>
+      <telecom use="BAD" value="tel:+1-617-555-2005"/>
+      <telecom use="HP MC" value="tel:+1-617-555-2006"/>
+      <telecom use="WP" value="tel:+1-617-555-2007"/>
       <patient>
         <name use="L"><given>Jane</given><family>Tester</family></name>
         <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1"/>
@@ -31,18 +38,20 @@
           <code code="MTH" codeSystem="2.16.840.1.113883.5.111" displayName="mother"/>
           <addr use="H"><streetAddressLine>1 Main St</streetAddressLine><city>Springfield</city><state>IL</state><postalCode>61707</postalCode><country>US</country></addr>
           <telecom value="tel:+1-555-555-0100" use="HP"/>
+          <telecom value="tel:+1-555-555-2101" use="TMP"/>
+          <telecom value="tel:+1-555-555-2102" use="EC"/>
           <guardianPerson><name><given>Gua</given><family>Rdian</family></name></guardianPerson>
         </guardian>
         <birthplace><place><name>Auckland</name></place></birthplace>
         <languageCommunication><languageCode code="eng"/></languageCommunication>
       </patient>
-      <providerOrganization><id root="2.16.840.1.113883.4.6" extension="9999999999"/><name>Test Org</name><telecom value="tel:+1-617-5555-0000"/><addr><streetAddressLine>2 Org St</streetAddressLine><city>Boston</city><state>MA</state><postalCode>02101</postalCode></addr></providerOrganization>
+      <providerOrganization><id root="2.16.840.1.113883.4.6" extension="9999999999"/><name>Test Org</name><telecom value="tel:+1-617-5555-0000"/><telecom use="TMP" value="tel:+1-617-555-2201"/><telecom use="PG" value="tel:+1-617-555-2202"/><addr><streetAddressLine>2 Org St</streetAddressLine><city>Boston</city><state>MA</state><postalCode>02101</postalCode></addr></providerOrganization>
     </patientRole>
   </recordTarget>
   <author><time value="20260727103000+1000"/><assignedAuthor><id root="2.16.840.1.113883.4.6" extension="1111111111"/><assignedPerson><name><given>Doc</given><family>Author</family></name></assignedPerson></assignedAuthor></author>
   <custodian><assignedCustodian><representedCustodianOrganization><id root="2.16.840.1.113883.4.6" extension="222"/><name>Custodian Org</name></representedCustodianOrganization></assignedCustodian></custodian>
   <participant typeCode="IND"><associatedEntity classCode="NOK"><id root="2.16.840.1.113883.19.5" extension="NOK-1"/><code code="MTH" codeSystem="2.16.840.1.113883.5.111" displayName="mother"/><addr><streetAddressLine>1 Kin St</streetAddressLine><city>Boston</city><state>MA</state><postalCode>02101</postalCode></addr><telecom value="tel:+1-555-000-3333"/><associatedPerson><name><given>Nora</given><family>Kin</family></name></associatedPerson></associatedEntity></participant>
-  <participant typeCode="IND"><associatedEntity classCode="NOK"><id root="2.16.840.1.113883.19.5" extension="NOK-2"/><code code="FTH" codeSystem="2.16.840.1.113883.5.111" displayName="father"/><addr><streetAddressLine>1 Kin St</streetAddressLine><city>Boston</city><state>MA</state><postalCode>02101</postalCode></addr><telecom value="tel:+1-555-000-3333"/><associatedPerson><name><given>Ned</given><family>Kin</family></name></associatedPerson></associatedEntity></participant>
+  <participant typeCode="IND"><associatedEntity classCode="NOK"><id root="2.16.840.1.113883.19.5" extension="NOK-2"/><code code="FTH" codeSystem="2.16.840.1.113883.5.111" displayName="father"/><addr><streetAddressLine>1 Kin St</streetAddressLine><city>Boston</city><state>MA</state><postalCode>02101</postalCode></addr><telecom value="tel:+1-555-000-3333"/><telecom use="EC" value="tel:+1-555-000-2301"/><telecom use="TMP" value="tel:+1-555-000-2302"/><associatedPerson><name><given>Ned</given><family>Kin</family></name></associatedPerson></associatedEntity></participant>
   <componentOf>
     <encompassingEncounter>
       <id root="e9000000-0000-0000-0000-000000000001"/>

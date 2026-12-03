@@ -406,4 +406,27 @@
       <x:expect label="O2b. control: its own name, telecom and address are unaffected" test="fhir:Organization/fhir:name/@value = 'Umbrella Health System' and fhir:Organization/fhir:telecom/fhir:value/@value = '+1-555-777-0123' and fhir:Organization/fhir:address/fhir:line/@value = '9 System Ave'" />
     </x:scenario>
   </x:scenario>
+  <!-- 20261203 Claude (SG decision 2026-12-03): a telecom with neither a value nor a nullFlavor is not carried,
+       and counts as absent for the "no telecom found" fallback. -->
+  <x:scenario label="P. organization whose only telecom has no value and no nullFlavor gets the no-telecom fallback">
+      <x:context select="//cda:providerOrganization">
+      <ClinicalDocument xmlns="urn:hl7-org:v3" lcg:uuid="00000000-0000-0000-0000-0000000007a0">
+        <templateId root="2.16.840.1.113883.10.20.15.2" />
+        <recordTarget lcg:uuid="00000000-0000-0000-0000-0000000007a1">
+          <patientRole>
+            <id root="2.16.840.1.113883.19.5" extension="PATIENT-MRN-1" />
+            <patient><name><given>Pat</given><family>Ient</family></name></patient>
+            <providerOrganization lcg:uuid="00000000-0000-0000-0000-0000000007a2">
+              <id root="2.16.840.1.113883.4.6" extension="9999999999" />
+              <name>Provider Org</name>
+              <telecom use="WP" />
+              <addr><streetAddressLine>2 Org St</streetAddressLine><city>Boston</city><state>MA</state><postalCode>02101</postalCode></addr>
+            </providerOrganization>
+          </patientRole>
+        </recordTarget>
+      </ClinicalDocument>
+      </x:context>
+      <x:expect label="P1. no telecom has the literal value Unknown" test="empty(fhir:Organization/fhir:telecom/fhir:value[@value = 'Unknown'])" />
+      <x:expect label="P2. exactly one telecom, carrying data-absent-reason unknown" test="count(fhir:Organization/fhir:telecom) = 1 and fhir:Organization/fhir:telecom//fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']/fhir:valueCode/@value = 'unknown'" />
+  </x:scenario>
 </x:description>

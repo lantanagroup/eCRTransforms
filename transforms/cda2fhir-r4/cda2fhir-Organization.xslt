@@ -267,19 +267,22 @@
             in the case of location/serviceProviderOrganization, let's check siblings
              -->
       <xsl:choose>
+        <!-- 20261203 Claude (SG decision 2026-12-03): a telecom with neither a value nor a nullFlavor is no
+             longer carried (see the cda:telecom template), so the tests below count only usable telecoms;
+             otherwise such a telecom would switch off the fallback and leave the resource with none. -->
         <!-- If the organization has a telecom, use it -->
-        <xsl:when test="cda:telecom">
+        <xsl:when test="cda:telecom[normalize-space(@value) or @nullFlavor]">
           <xsl:apply-templates select="cda:telecom" />
         </xsl:when>
         <!-- If the parent role has a telcom, use that -->
-        <xsl:when test="$vInheritRoleContact and parent::*/cda:telecom">
+        <xsl:when test="$vInheritRoleContact and parent::*/cda:telecom[normalize-space(@value) or @nullFlavor]">
           <xsl:apply-templates select="parent::*/cda:telecom" />
         </xsl:when>
         <!-- else if a sibling has a telecom, use that -->
-        <xsl:when test="$vInheritRoleContact and preceding-sibling::*/cda:telecom">
+        <xsl:when test="$vInheritRoleContact and preceding-sibling::*/cda:telecom[normalize-space(@value) or @nullFlavor]">
           <xsl:apply-templates select="preceding-sibling::*/cda:telecom" />
         </xsl:when>
-        <xsl:when test="$vInheritRoleContact and following-sibling::*/cda:telecom">
+        <xsl:when test="$vInheritRoleContact and following-sibling::*/cda:telecom[normalize-space(@value) or @nullFlavor]">
           <xsl:apply-templates select="following-sibling::*/cda:telecom" />
         </xsl:when>
         <xsl:otherwise>

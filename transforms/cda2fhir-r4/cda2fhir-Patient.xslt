@@ -197,7 +197,7 @@
                          contact; a value-only telecom fails cpt-2 instead). The one asserted code
                          is SG's mapping decision, like the Composition.title constant.
                          A PRESENT-but-null-flavored telecom/addr keeps its item-055 handling. -->
-                    <xsl:if test="not(cda:telecom)">
+                    <xsl:if test="not(cda:telecom[normalize-space(@value) or @nullFlavor])">
                         <telecom>
                             <system value="phone" />
                             <value>

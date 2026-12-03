@@ -877,6 +877,13 @@
       </xsl:choose>
     </xsl:variable>
     <xsl:choose>
+      <!-- 20261203 Claude (SG decision 2026-12-03): a telecom with neither a value nor a nullFlavor is not
+           conformant (an unknown required element must carry a nullFlavor). It used to give a ContactPoint
+           whose value was the literal text "Unknown"; an empty @value gave an empty value. It now gives
+           nothing but this comment. -->
+      <xsl:when test="not(@nullFlavor) and not(normalize-space(@value))">
+        <xsl:comment>WARNING: telecom with no value and no nullFlavor is not carried</xsl:comment>
+      </xsl:when>
       <xsl:when test="@nullFlavor">
         <telecom>
           <!-- US Core forces a system value if telecom is present -->
@@ -902,21 +909,9 @@
             </xsl:attribute>
           </system>
           <value>
-            <xsl:choose>
-              <xsl:when test="@value">
-                <xsl:attribute name="value">
-                  <xsl:value-of select="$value" />
-                </xsl:attribute>
-              </xsl:when>
-              <xsl:otherwise>
-                <!-- TODO: Believe this extension needs to appear 1st in the datatype resource -->
-                <!-- this appears to cause problems with the FHIR->JSON converter -->
-                <!--<extension url="http://terminology.hl7.org/CodeSystem/v3-NullFlavor"> 
-									<valueCode value="UNK"/>
-								</extension>-->
-                <xsl:attribute name="value">Unknown</xsl:attribute>
-              </xsl:otherwise>
-            </xsl:choose>
+            <xsl:attribute name="value">
+              <xsl:value-of select="$value" />
+            </xsl:attribute>
           </value>
           <xsl:if test="@use">
             <use>

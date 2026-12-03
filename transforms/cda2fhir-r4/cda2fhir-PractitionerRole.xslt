@@ -183,10 +183,10 @@
             <!-- eCR PractitionerRole must have a telecom, if there is no telecom at this level, look into the 
                  person and organization for a telecom, otherwise data-absent-reason -->
             <xsl:choose>
-                <xsl:when test="cda:telecom">
+                <xsl:when test="cda:telecom[normalize-space(@value) or @nullFlavor]">
                     <xsl:apply-templates select="cda:telecom" />
                 </xsl:when>
-                <xsl:when test="descendant::cda:telecom">
+                <xsl:when test="descendant::cda:telecom[normalize-space(@value) or @nullFlavor]">
                     <xsl:apply-templates select="descendant::cda:telecom" />
                 </xsl:when>
                 <xsl:otherwise>

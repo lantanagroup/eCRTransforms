@@ -579,4 +579,39 @@
       <x:expect label="V2. with no use and no type" test="empty(fhir:Patient/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/patient-birthPlace']/fhir:valueAddress/fhir:use) and empty(fhir:Patient/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/patient-birthPlace']/fhir:valueAddress/fhir:type)" />
       <x:expect label="V3. control: the patient's own address keeps its use" test="fhir:Patient/fhir:address/fhir:use/@value = 'home'" />
     </x:scenario>
+    <!-- 20261203 Claude (SG decision 2026-12-03): a telecom with neither a value nor a nullFlavor (not
+         conformant: an unknown required element must carry a nullFlavor) used to give a ContactPoint whose
+         value was the literal text "Unknown". It now gives nothing, with a WARNING comment, and the
+         "no telecom found" fallbacks treat it as absent. -->
+    <x:scenario label="W. telecom with no value and no nullFlavor is not carried">
+      <x:context select="//cda:recordTarget">
+        <ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc" lcg:uuid="00000000-0000-0000-0000-0000000006e0">
+          <templateId root="2.16.840.1.113883.10.20.15.2" />
+          <recordTarget lcg:uuid="00000000-0000-0000-0000-0000000006e1">
+            <patientRole>
+              <id root="2.16.840.1.113883.19.5" extension="MRN-1" />
+              <telecom use="HP" />
+              <telecom use="WP" value="" />
+              <telecom use="MC" value="tel:+1-617-555-0001" />
+              <telecom nullFlavor="UNK" />
+              <patient>
+                <name use="L"><given>Jane</given><family>Tester</family></name>
+                <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1" />
+                <birthTime value="19800101" />
+              </patient>
+            </patientRole>
+          </recordTarget>
+        </ClinicalDocument>
+      </x:context>
+      <x:expect label="W1. only the valued and the null-flavored telecom are written" test="count(fhir:Patient/fhir:telecom) = 2" />
+      <x:expect label="W2. no telecom has the literal value Unknown or an empty value" test="empty(fhir:Patient/fhir:telecom/fhir:value[@value = ('Unknown', '')])" />
+      <x:expect label="W3. control: the valued telecom is unchanged" test="fhir:Patient/fhir:telecom[fhir:value/@value = '+1-617-555-0001'][fhir:system/@value = 'phone']/fhir:use/@value = 'mobile'" />
+      <x:expect label="W4. control: the null-flavored telecom still carries a data-absent-reason" test="fhir:Patient/fhir:telecom[fhir:system/@value = 'other']/fhir:value/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']/fhir:valueCode/@value = 'unknown'" />
+    </x:scenario>
+    <x:scenario label="X. a role whose only telecom has no value and no nullFlavor gets the no-telecom fallback">
+      <x:context href="../../integration-tests/documents/testNok.xml" />
+      <x:expect label="X1. no ContactPoint anywhere has the literal value Unknown" test="empty(//fhir:telecom/fhir:value[@value = 'Unknown'])" />
+      <x:expect label="X2. the author PractitionerRole has the fallback telecom: system other, value data-absent-reason unknown"
+        test="count(//fhir:PractitionerRole[fhir:identifier/fhir:value/@value = '1111111111']/fhir:telecom) = 1 and //fhir:PractitionerRole[fhir:identifier/fhir:value/@value = '1111111111']/fhir:telecom[fhir:system/@value = 'other']/fhir:value/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']/fhir:valueCode/@value = 'unknown'" />
+    </x:scenario>
 </x:description>

@@ -3201,7 +3201,6 @@
                         </tr>
                      </tbody>
                   </table>
-                  <p>...</p>
                </div>
             </text>
             <!--INFO: Ids from encompassingEncounter + Encounter Activity / Encounter Diagnosis acts, deduplicated by (system, value)-->
@@ -3932,7 +3931,7 @@
                   <display value="EPC"/>
                </assigner>
             </identifier>
-            <status value="superseded"/>
+            <status value="current"/>
             <type>
                <coding>
                   <system value="http://loinc.org"/>

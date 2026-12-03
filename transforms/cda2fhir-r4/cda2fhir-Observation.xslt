@@ -1811,10 +1811,9 @@
             </xsl:for-each>-->
       <!-- value -->
       <xsl:choose>
-        <xsl:when test="cda:value[1][@xsi:type = 'INT']">
-          <!-- There is no valueInteger in observations. Assume is a scale instead -->
-          <xsl:apply-templates select="cda:value[1]" mode="scale" />
-        </xsl:when>
+        <!-- 20261203 Claude (SG decision 2026-12-03): an INT value used to be written here as valueQuantity with
+             UCUM code "{score}". It now falls through to the shared value templates like every other type:
+             valueInteger when it has a value, dataAbsentReason when it is null-flavored. -->
         <xsl:when test="cda:value[1][@xsi:type = 'CD']">
           <xsl:apply-templates select="cda:value[1]" />
         </xsl:when>

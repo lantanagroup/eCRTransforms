@@ -141,8 +141,11 @@ samples/cda/eICR-R1_1/eICR-CDA-001_R1_1.xml	2	error: Unknown code 'observation_t
 samples/cda/eICR-R1_1/eICR-CDA-001_R1_1.xml	2	error: Unknown code 'observation_value_trigger' in the CodeSystem 'http://snomed.info/sct' version '<version>'
 samples/cda/eICR-R1_1/eICR-CDA-001_R1_1.xml	1	error: Unknown code 'organizer_code_not_trigger' in the CodeSystem 'http://loinc.org' version '<version>'
 samples/cda/eICR-R1_1/eICR-CDA-001_R1_1.xml	1	error: Wrong Display Name 'Hematocrit [Volume Fraction] of Blood' for http://loinc.org#20570-8. Valid display is <valid displays>
+samples/cda/eICR-R1_1/eICR-CDA-002_R1_1.xml	1	error: Composition.extension: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-composition|2.1.2)
+samples/cda/eICR-R1_1/eICR-CDA-002_R1_1.xml	1	error: Composition.identifier: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-composition|2.1.2)
 samples/cda/eICR-R1_1/eICR-CDA-002_R1_1.xml	1	error: Encounter.identifier: max allowed = 1, but found 2 (from http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-encounter|2.1.2)
 samples/cda/eICR-R1_1/eICR-CDA-002_R1_1.xml	1	error: Slice 'Bundle.entry:slicePublicHealthComposition': a matching slice is required, but not found (from http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-document-bundle|2.1.2). Note that other slices are allowed in addition to this required slice
+samples/cda/eICR-R1_1/eICR-CDA-002_R1_1.xml	1	error: Slice 'Composition.extension:sliceExtensionVersionNumber' for extension 'http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber': a matching slice is required, but not found (from http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-composition|2.1.2). Note that other slices are allowed in addition to this required slice
 samples/cda/eICR-R1_1/eICR-CDA-002_R1_1.xml	1	error: Unable to find a profile match for urn:uuid:<uuid> among choices: http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication
 samples/cda/eICR-R1_1/eICR-CDA-002_R1_1.xml	1	error: Unable to find a profile match for urn:uuid:<uuid> among choices: http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-encounter
 samples/cda/eICR-R1_1/eICR-CDA-002_R1_1.xml	1	error: Wrong Display Name 'Current employment' for http://loinc.org#11295-3. Valid display is <valid displays>

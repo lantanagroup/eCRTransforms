@@ -1364,7 +1364,7 @@
                   </valueCoding>
                </extension>
                <extension url="text">
-                  <valueString value="UNK"/>
+                  <valueString value="Unknown"/>
                </extension>
             </extension>
             <extension url="http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity">
@@ -1376,7 +1376,7 @@
                   </valueCoding>
                </extension>
                <extension url="text">
-                  <valueString value="UNK"/>
+                  <valueString value="Unknown"/>
                </extension>
             </extension>
             <extension url="http://hl7.org/fhir/us/core/StructureDefinition/us-core-birthsex">
@@ -1555,7 +1555,6 @@
                         </tr>
                      </tbody>
                   </table>
-                  <p>...</p>
                </div>
             </text>
             <!--INFO: Ids from encompassingEncounter + Encounter Activity / Encounter Diagnosis acts, deduplicated by (system, value)-->
@@ -2302,7 +2301,7 @@
                   <display value="EPC"/>
                </assigner>
             </identifier>
-            <status value="superseded"/>
+            <status value="current"/>
             <type>
                <coding>
                   <system value="http://loinc.org"/>

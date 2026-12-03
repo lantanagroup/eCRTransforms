@@ -226,21 +226,24 @@
         <xsl:when test="$gvCurrentIg = 'eICR'">
           <xsl:call-template name="add-participant-meta" />
           <!-- For eICR we need to grab the Encounter section text -->
-          <text>
-            <xsl:choose>
-              <xsl:when
-                test="count(//cda:section[cda:templateId/@root = '2.16.840.1.113883.10.20.22.2.22.1']/cda:entry) = count(//cda:section[cda:templateId/@root = '2.16.840.1.113883.10.20.22.2.22.1']/cda:entry[@typeCode = 'DRIV'])">
-                <status value="generated" />
-              </xsl:when>
-              <xsl:otherwise>
-                <status value="additional" />
-              </xsl:otherwise>
-            </xsl:choose>
-            <div xmlns="http://www.w3.org/1999/xhtml">
-              <xsl:apply-templates select="//cda:section[cda:templateId/@root = '2.16.840.1.113883.10.20.22.2.22.1']/cda:text" />
-              <p>...</p>
-            </div>
-          </text>
+          <!-- 20261203 Claude (SG decision 2026-12-03): the narrative is written only when the Encounters section
+               has text (Encounter.text is optional); the fixed paragraph "..." that used to follow it is gone. -->
+          <xsl:if test="//cda:section[cda:templateId/@root = '2.16.840.1.113883.10.20.22.2.22.1']/cda:text[normalize-space(.) or *]">
+            <text>
+              <xsl:choose>
+                <xsl:when
+                  test="count(//cda:section[cda:templateId/@root = '2.16.840.1.113883.10.20.22.2.22.1']/cda:entry) = count(//cda:section[cda:templateId/@root = '2.16.840.1.113883.10.20.22.2.22.1']/cda:entry[@typeCode = 'DRIV'])">
+                  <status value="generated" />
+                </xsl:when>
+                <xsl:otherwise>
+                  <status value="additional" />
+                </xsl:otherwise>
+              </xsl:choose>
+              <div xmlns="http://www.w3.org/1999/xhtml">
+                <xsl:apply-templates select="//cda:section[cda:templateId/@root = '2.16.840.1.113883.10.20.22.2.22.1']/cda:text" />
+              </div>
+            </text>
+          </xsl:if>
         </xsl:when>
         <xsl:otherwise>
           <!-- set meta profile based on Ig -->

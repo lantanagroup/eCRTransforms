@@ -318,7 +318,7 @@
                   </valueCoding>
                </extension>
                <extension url="text">
-                  <valueString value="ASKU, ASKU"/>
+                  <valueString value="Asked but unknown"/>
                </extension>
             </extension>
             <extension url="http://hl7.org/fhir/StructureDefinition/patient-birthPlace">
@@ -460,12 +460,6 @@
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-encounter"/>
                <!--CDA participant: ClinicalDocument[templateId/@root='2.16.840.1.113883.10.20.15.2'][templateId/@extension='2022-05-01']/componentOf/encompassingEncounter-->
             </meta>
-            <text>
-               <status value="generated"/>
-               <div xmlns="http://www.w3.org/1999/xhtml">
-                  <p>...</p>
-               </div>
-            </text>
             <!--INFO: Ids from encompassingEncounter + Encounter Activity / Encounter Diagnosis acts, deduplicated by (system, value)-->
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
@@ -639,7 +633,7 @@
                <system value="urn:oid:2.16.840.1.113883.19.5.99"/>
                <value value="set-1:2"/>
             </identifier>
-            <status value="superseded"/>
+            <status value="current"/>
             <type>
                <coding>
                   <system value="http://loinc.org"/>

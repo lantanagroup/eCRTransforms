@@ -470,30 +470,37 @@
                     select="cda:patientRole/cda:patient/sdtc:raceCode[not(@nullFlavor)][not(@code = ('1002-5', '2028-9', '2054-5', '2076-8', '2106-3'))]" />
                 <extension url="text">
                     <xsl:choose>
-                        <xsl:when test="count($vOmbRaceCodes) > 1">
-                            <valueString value="Mixed" />
-                        </xsl:when>
-                        <xsl:when test="count($vOmbRaceCodes) = 1">
-                            <xsl:variable name="vPrimaryRace"
-                                select="(cda:patientRole/cda:patient/cda:raceCode[not(@nullFlavor)] | cda:patientRole/cda:patient/sdtc:raceCode[not(@nullFlavor)])[@code = $vOmbRaceCodes[1]][1]" />
-                            <valueString>
-                                <xsl:attribute name="value">
-                                    <xsl:choose>
-                                        <xsl:when test="$vPrimaryRace/@displayName">
-                                            <xsl:apply-templates select="$vPrimaryRace/@displayName" />
-                                        </xsl:when>
-                                        <xsl:otherwise>
-                                            <xsl:value-of select="$vPrimaryRace/@code" />
-                                        </xsl:otherwise>
-                                    </xsl:choose>
-                                </xsl:attribute>
-                            </valueString>
+                        <!-- 20261203 Claude (SG decision 2026-12-03): several OMB categories used to give the word
+                             "Mixed"; the text is now their names joined with commas (one category: its name). -->
+                        <xsl:when test="count($vOmbRaceCodes) > 0">
+                            <xsl:variable name="vPatient" select="cda:patientRole/cda:patient" />
+                            <!-- @displayName goes through its own template, as before, so a display listed in
+                                 code-display-mapping.xml is still replaced by the mapped text -->
+                            <xsl:variable name="vOmbRaceNames" as="xs:string*">
+                                <xsl:for-each select="$vOmbRaceCodes">
+                                    <xsl:variable name="vCode" select="." />
+                                    <xsl:variable name="vRace" select="($vPatient/cda:raceCode[not(@nullFlavor)] | $vPatient/sdtc:raceCode[not(@nullFlavor)])[@code = $vCode][1]" />
+                                    <xsl:variable name="vName">
+                                        <xsl:choose>
+                                            <xsl:when test="$vRace/@displayName">
+                                                <xsl:apply-templates select="$vRace/@displayName" />
+                                            </xsl:when>
+                                            <xsl:otherwise>
+                                                <xsl:value-of select="$vCode" />
+                                            </xsl:otherwise>
+                                        </xsl:choose>
+                                    </xsl:variable>
+                                    <xsl:sequence select="string($vName)" />
+                                </xsl:for-each>
+                            </xsl:variable>
+                            <valueString value="{string-join($vOmbRaceNames, ', ')}" />
                         </xsl:when>
                         <xsl:when test="count($vDetailedRaceCodes) > 0">
                             <valueString value="{string-join($vDetailedRaceCodes/(if (@displayName) then @displayName else @code), ', ')}" />
                         </xsl:when>
                         <xsl:when test="cda:patientRole/cda:patient/cda:raceCode/@nullFlavor | cda:patientRole/cda:patient/sdtc:raceCode/@nullFlavor">
-                            <valueString value="{(cda:patientRole/cda:patient/cda:raceCode/@nullFlavor | cda:patientRole/cda:patient/sdtc:raceCode/@nullFlavor)[1]}" />
+                            <!-- 20261203 Claude (SG decision 2026-12-03): readable name of the nullFlavor, not its mnemonic -->
+                            <valueString value="{lcg:fcnMapNullFlavor(string((cda:patientRole/cda:patient/cda:raceCode/@nullFlavor | cda:patientRole/cda:patient/sdtc:raceCode/@nullFlavor)[1]))}" />
                         </xsl:when>
                         <xsl:otherwise>
                             <valueString value="Unknown" />
@@ -573,7 +580,7 @@
                             <xsl:value-of select="cda:patientRole/cda:patient/cda:ethnicGroupCode/@displayName" />
                         </xsl:when>
                         <xsl:when test="cda:patientRole/cda:patient/cda:ethnicGroupCode/@nullFlavor">
-                            <xsl:value-of select="cda:patientRole/cda:patient/cda:ethnicGroupCode/@nullFlavor" />
+                            <xsl:value-of select="lcg:fcnMapNullFlavor(string(cda:patientRole/cda:patient/cda:ethnicGroupCode[1]/@nullFlavor))" />
                         </xsl:when>
                         <xsl:otherwise>
                             <xsl:value-of select="cda:patientRole/cda:patient/cda:ethnicGroupCode/@code" />
@@ -588,7 +595,7 @@
                         <xsl:when test="cda:patientRole/cda:patient/sdtc:ethnicGroupCode[1]/@nullFlavor">
                             <!-- 20260727 Claude: Fix - path selected the nonexistent sdtc:patient element, so this branch
                                  always produced an empty string -->
-                            <xsl:value-of select="cda:patientRole/cda:patient/sdtc:ethnicGroupCode[1]/@nullFlavor" />
+                            <xsl:value-of select="lcg:fcnMapNullFlavor(string(cda:patientRole/cda:patient/sdtc:ethnicGroupCode[1]/@nullFlavor))" />
                         </xsl:when>
                         <xsl:otherwise>
                             <xsl:value-of select="cda:patientRole/cda:patient/sdtc:ethnicGroupCode/@code" separator=", " />
@@ -598,6 +605,11 @@
 
                 <extension url="text">
                     <xsl:choose>
+                        <!-- 20261203 Claude (SG decision 2026-12-03): null flavors appear by their readable name, and
+                             the same text is not written twice (both codes null-flavored used to give "ASKU, ASKU"). -->
+                        <xsl:when test="string-length($vOMBText) > 0 and string($vOMBText) = string($vDetailedText)">
+                            <valueString value="{$vOMBText}" />
+                        </xsl:when>
                         <xsl:when test="string-length($vOMBText) > 0 and string-length($vDetailedText) > 0">
                             <valueString value="{concat($vOMBText, ', ', $vDetailedText)}" />
                         </xsl:when>

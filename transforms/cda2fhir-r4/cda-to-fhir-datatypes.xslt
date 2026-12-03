@@ -1516,22 +1516,6 @@
       <xsl:with-param name="pElementName" select="'interpretation'" />
     </xsl:call-template>
   </xsl:template>
-  <xsl:template match="cda:value[@xsi:type = 'INT']" mode="scale">
-    <xsl:param name="pElementName" select="'valueQuantity'" />
-    <xsl:element name="{$pElementName}">
-      <xsl:if test="@value">
-        <value>
-          <xsl:attribute name="value">
-            <xsl:value-of select="@value" />
-          </xsl:attribute>
-        </value>
-      </xsl:if>
-      <system value="http://unitsofmeasure.org" />
-      <code>
-        <xsl:attribute name="value">{score}</xsl:attribute>
-      </code>
-    </xsl:element>
-  </xsl:template>
   <xsl:template match="cda:value[@xsi:type = 'TS']">
     <xsl:param name="pElementName" select="'valueDateTime'" />
     <xsl:if test="@value">

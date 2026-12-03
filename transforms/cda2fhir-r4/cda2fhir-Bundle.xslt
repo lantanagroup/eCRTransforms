@@ -67,7 +67,7 @@
       <type value="document" />
       <!-- 20260803 Claude (item 43/CDAFHIR-006): a missing or null-flavored ClinicalDocument
            effectiveTime used to emit timestamp value="NI", which is not a valid FHIR instant.
-           Absent-in-source now follows the house convention: data-absent-reason extension, no value. -->
+           Absent-in-source: see the otherwise branch below. -->
       <xsl:choose>
         <xsl:when test="cda:ClinicalDocument/cda:effectiveTime/@value">
           <!-- 20261124 Claude (SG decision 2026-11-24, re-trace finding RT-A2): Bundle.timestamp is an
@@ -82,11 +82,9 @@
           </timestamp>
         </xsl:when>
         <xsl:otherwise>
-          <timestamp>
-            <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-              <valueCode value="unknown" />
-            </extension>
-          </timestamp>
+          <!-- 20261203 Claude (SG decision 2026-12-03): the CDA requires a document effectiveTime with a value, so
+               nothing is written here (it used to be a data-absent-reason, which fails Bundle invariant bdl-10). -->
+          <xsl:comment>WARNING: ClinicalDocument/effectiveTime has no value; no Bundle.timestamp is written</xsl:comment>
         </xsl:otherwise>
       </xsl:choose>
       <xsl:apply-templates mode="bundle-entry" select="cda:ClinicalDocument" />

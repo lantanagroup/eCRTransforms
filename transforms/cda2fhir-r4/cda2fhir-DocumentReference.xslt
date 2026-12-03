@@ -13,7 +13,7 @@
   </xsl:template>
   <!-- 20260424 SG: manually create bundle-entry for CDA Document as DocumentReference -->
   <!-- 20260727 Claude: Fix - when the CDA has no setId this emitted an entry with an empty fullUrl ("urn:uuid:").
-       The DocumentReference records the prior/superseded document version identified by setId, so when there is no
+       The DocumentReference records the CDA document version identified by setId, so when there is no
        setId there is nothing meaningful to record - skip the entry entirely (nothing references it: Composition's
        relatesTo uses targetIdentifier, not a reference) -->
   <xsl:template match="cda:ClinicalDocument" mode="manual-bundle-entry">
@@ -308,7 +308,10 @@
       <xsl:call-template name="createIdentifierWithVersionNumber" >
         <xsl:with-param name="pAssigningAuthorityName" select="$vAssigningAuthorityName" />
       </xsl:call-template>
-      <status value="superseded" />
+      <!-- 20261203 Claude (SG decision 2026-12-03): status is current. This DocumentReference describes the CDA
+           document being transformed; the transform derives a FHIR rendering from it and does not replace it.
+           The XFRM parent above keeps superseded. -->
+      <status value="current" />
       <!-- type -->
       <xsl:apply-templates select="cda:code">
         <xsl:with-param name="pElementName" select="'type'" />

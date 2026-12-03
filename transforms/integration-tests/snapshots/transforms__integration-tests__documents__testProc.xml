@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 174-->
+<!--Element count: 176-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -108,8 +108,8 @@
                <valueString value="1"/>
             </extension>
             <identifier>
-               <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID001"/>
+               <system value="urn:oid:2.16.840.1.113883.19.5.99999.19"/>
+               <value value="testProc-set"/>
             </identifier>
             <status value="final"/>
             <type>
@@ -344,7 +344,7 @@
                   </valueCoding>
                </extension>
                <extension url="text">
-                  <valueString value="ASKU, ASKU"/>
+                  <valueString value="Asked but unknown"/>
                </extension>
             </extension>
             <extension url="http://hl7.org/fhir/StructureDefinition/patient-birthPlace">
@@ -486,12 +486,6 @@
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-encounter"/>
                <!--CDA participant: ClinicalDocument[templateId/@root='2.16.840.1.113883.10.20.15.2'][templateId/@extension='2022-05-01']/componentOf/encompassingEncounter-->
             </meta>
-            <text>
-               <status value="generated"/>
-               <div xmlns="http://www.w3.org/1999/xhtml">
-                  <p>...</p>
-               </div>
-            </text>
             <!--INFO: Ids from encompassingEncounter + Encounter Activity / Encounter Diagnosis acts, deduplicated by (system, value)-->
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
@@ -703,6 +697,37 @@
    <entry>
       <fullUrl value="urn:uuid:UUID020"/>
       <resource>
+         <DocumentReference><!--DocumentReference.masterIdentifier = ClinicalDocument/id-->
+            <masterIdentifier>
+               <system value="urn:oid:1.2.3.4"/>
+               <value value="doc1"/>
+            </masterIdentifier>
+            <!--DocumentReference.identifier = ClinicalDocument/setId-->
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5.99999.19"/>
+               <value value="testProc-set:1"/>
+            </identifier>
+            <status value="current"/>
+            <type>
+               <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="55751-2"/>
+               </coding>
+            </type>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <content>
+               <attachment>
+                  <contentType value="text/plain"/>
+               </attachment>
+            </content>
+         </DocumentReference>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID021"/>
+      <resource>
          <Provenance>
             <target>
                <reference value="urn:uuid:UUID001"/>
@@ -723,7 +748,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID021"/>
+      <fullUrl value="urn:uuid:UUID022"/>
       <resource>
          <Provenance>
             <target>
@@ -735,6 +760,12 @@
                   <display value="cda-to-fhir-transform"/>
                </who>
             </agent>
+            <entity>
+               <role value="derivation"/>
+               <what>
+                  <reference value="urn:uuid:UUID020"/>
+               </what>
+            </entity>
          </Provenance>
       </resource>
    </entry>
@@ -845,7 +876,7 @@
                         urn:hl7ii:2.16.840.1.113883.10.20.22.4.61:2015-08-01-->
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID022"/>
+               <value value="urn:uuid:UUID023"/>
             </identifier>
             <status value="active"/>
             <type>
@@ -872,13 +903,13 @@
                </coding>
             </relationship>
             <payor>
-               <reference value="urn:uuid:UUID023"/>
+               <reference value="urn:uuid:UUID024"/>
             </payor>
          </Coverage>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID023"/>
+      <fullUrl value="urn:uuid:UUID024"/>
       <resource>
          <Organization>
             <identifier>
@@ -905,7 +936,7 @@
             </meta>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID024"/>
+               <value value="urn:uuid:UUID025"/>
             </identifier>
             <status value="completed"/>
             <code>
@@ -926,18 +957,18 @@
                <end value="2026-07-25"/>
             </performedPeriod>
             <location>
-               <reference value="urn:uuid:UUID025"/>
+               <reference value="urn:uuid:UUID026"/>
             </location>
             <focalDevice>
                <manipulated>
-                  <reference value="urn:uuid:UUID026"/>
+                  <reference value="urn:uuid:UUID027"/>
                </manipulated>
             </focalDevice>
          </Procedure>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID025"/>
+      <fullUrl value="urn:uuid:UUID026"/>
       <resource>
          <Location>
             <meta>
@@ -971,12 +1002,12 @@
    <!--WARNING: No match for  encounter-->
    <!--INFO: cda:participant/cda:participantRole [C-CDA R1.1] Product Instance-->
    <entry>
-      <fullUrl value="urn:uuid:UUID026"/>
+      <fullUrl value="urn:uuid:UUID027"/>
       <resource>
          <Device>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID027"/>
+               <value value="urn:uuid:UUID028"/>
             </identifier>
             <!--INFO: cda:participant/cda:participantRole [C-CDA R1.1] Product Instance-->
          </Device>

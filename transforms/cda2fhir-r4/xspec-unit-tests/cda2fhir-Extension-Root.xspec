@@ -26,4 +26,52 @@
         <x:expect label="D. There should be an extension.valueString='Rule used in reportability determination'" test="count(//fhir:extension/fhir:valueString[@value='Rule used in reportability determination'])=1"
          />
     </x:scenario>
+
+    <!-- 20261203 Claude (SG decision 2026-12-03): a trigger code with @sdtc:valueSet but no @sdtc:valueSetVersion
+         (not conformant: when either is present both SHALL be present) used to give the version sub-extension
+         with an empty valueString, which is invalid FHIR. The version sub-extension is now left out, with a
+         WARNING comment; the value set and the code are still carried. -->
+    <x:scenario label="E. Trigger code flag: value set version">
+        <x:scenario label="E1. no @sdtc:valueSetVersion">
+            <x:context mode="entry-extension" select="//cda:observation/cda:code">
+                <ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc">
+                    <templateId root="2.16.840.1.113883.10.20.15.2" extension="2022-05-01" />
+                    <component><structuredBody><component><section><entry>
+                        <observation classCode="OBS" moodCode="EVN">
+                            <code code="64572001" codeSystem="2.16.840.1.113883.6.96" displayName="Condition" sdtc:valueSet="2.16.840.1.114222.4.11.7508" />
+                        </observation>
+                    </entry></section></component></structuredBody></component>
+                </ClinicalDocument>
+            </x:context>
+            <x:expect label="E1a. the flag is written with value set and code" test="count(fhir:extension[@url = 'http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-trigger-code-flag-extension']) = 1 and fhir:extension[@url = 'http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-trigger-code-flag-extension']/fhir:extension[@url = 'triggerCodeValueSet']/fhir:valueOid/@value = 'urn:oid:2.16.840.1.114222.4.11.7508' and fhir:extension[@url = 'http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-trigger-code-flag-extension']/fhir:extension[@url = 'triggerCode']/fhir:valueCoding/fhir:code/@value = '64572001'" />
+            <x:expect label="E1b. no version sub-extension" test="empty(fhir:extension[@url = 'http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-trigger-code-flag-extension']/fhir:extension[@url = 'triggerCodeValueSetVersion'])" />
+            <x:expect label="E1c. nothing with an empty value" test="empty(//@value[. = ''])" />
+        </x:scenario>
+        <x:scenario label="E2. empty @sdtc:valueSetVersion">
+            <x:context mode="entry-extension" select="//cda:observation/cda:code">
+                <ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc">
+                    <templateId root="2.16.840.1.113883.10.20.15.2" extension="2022-05-01" />
+                    <component><structuredBody><component><section><entry>
+                        <observation classCode="OBS" moodCode="EVN">
+                            <code code="64572001" codeSystem="2.16.840.1.113883.6.96" displayName="Condition" sdtc:valueSet="2.16.840.1.114222.4.11.7508" sdtc:valueSetVersion=" " />
+                        </observation>
+                    </entry></section></component></structuredBody></component>
+                </ClinicalDocument>
+            </x:context>
+            <x:expect label="E2a. no version sub-extension" test="empty(fhir:extension[@url = 'http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-trigger-code-flag-extension']/fhir:extension[@url = 'triggerCodeValueSetVersion'])" />
+        </x:scenario>
+        <x:scenario label="E3. control: version present">
+            <x:context mode="entry-extension" select="//cda:observation/cda:code">
+                <ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc">
+                    <templateId root="2.16.840.1.113883.10.20.15.2" extension="2022-05-01" />
+                    <component><structuredBody><component><section><entry>
+                        <observation classCode="OBS" moodCode="EVN">
+                            <code code="64572001" codeSystem="2.16.840.1.113883.6.96" displayName="Condition" sdtc:valueSet="2.16.840.1.114222.4.11.7508" sdtc:valueSetVersion="2020-11-13" />
+                        </observation>
+                    </entry></section></component></structuredBody></component>
+                </ClinicalDocument>
+            </x:context>
+            <x:expect label="E3a. version carried" test="fhir:extension[@url = 'http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-trigger-code-flag-extension']/fhir:extension[@url = 'triggerCodeValueSetVersion']/fhir:valueString/@value = '2020-11-13'" />
+        </x:scenario>
+    </x:scenario>
 </x:description>

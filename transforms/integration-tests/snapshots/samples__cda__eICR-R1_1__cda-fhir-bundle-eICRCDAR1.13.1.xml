@@ -1444,7 +1444,6 @@
                      </tbody>
                   </table>
                   <p>...</p>
-                  <p>...</p>
                </div>
             </text>
             <!--INFO: Ids from encompassingEncounter + Encounter Activity / Encounter Diagnosis acts, deduplicated by (system, value)-->
@@ -1860,7 +1859,7 @@
                <system value="urn:oid:2.16.840.1.113883.3.117.1.1.5.2.1.1.1"/>
                <value value="31:2"/>
             </identifier>
-            <status value="superseded"/>
+            <status value="current"/>
             <type>
                <coding>
                   <system value="http://loinc.org"/>

@@ -823,23 +823,26 @@
 -->
     <!-- FUNCTION: Map nullFlavor values -->
 
+    <!-- 20261203 Claude (SG decision 2026-12-03): readable name of a nullFlavor, used for the text of the US Core
+         race and ethnicity extensions. Names completed (No information, Temporarily unavailable, ...); a value
+         that is not a nullFlavor gives "Unknown". -->
     <xsl:function name="lcg:fcnMapNullFlavor" as="xs:string">
         <xsl:param name="pNullFlavorValue" as="xs:string" />
         <xsl:choose>
             <xsl:when test="$pNullFlavorValue = 'ASKU'">Asked but unknown</xsl:when>
             <xsl:when test="$pNullFlavorValue = 'MSK'">Masked</xsl:when>
             <xsl:when test="$pNullFlavorValue = 'NINF'">Negative infinity</xsl:when>
-            <xsl:when test="$pNullFlavorValue = 'NI'">NoInformation</xsl:when>
+            <xsl:when test="$pNullFlavorValue = 'NI'">No information</xsl:when>
             <xsl:when test="$pNullFlavorValue = 'NA'">Not applicable</xsl:when>
             <xsl:when test="$pNullFlavorValue = 'NASK'">Not asked</xsl:when>
             <xsl:when test="$pNullFlavorValue = 'OTH'">Other</xsl:when>
-            <xsl:when test="$pNullFlavorValue = 'PINF'">Positive</xsl:when>
-            <xsl:when test="$pNullFlavorValue = 'QS'">Sufficient</xsl:when>
-            <xsl:when test="$pNullFlavorValue = 'NAV'">Temporarily</xsl:when>
+            <xsl:when test="$pNullFlavorValue = 'PINF'">Positive infinity</xsl:when>
+            <xsl:when test="$pNullFlavorValue = 'QS'">Sufficient quantity</xsl:when>
+            <xsl:when test="$pNullFlavorValue = 'NAV'">Temporarily unavailable</xsl:when>
             <xsl:when test="$pNullFlavorValue = 'TRC'">Trace</xsl:when>
             <xsl:when test="$pNullFlavorValue = 'UNC'">Un-encoded</xsl:when>
             <xsl:when test="$pNullFlavorValue = 'UNK'">Unknown</xsl:when>
-            <xsl:otherwise>Invalid nullFlavor</xsl:otherwise>
+            <xsl:otherwise>Unknown</xsl:otherwise>
         </xsl:choose>
     </xsl:function>
 

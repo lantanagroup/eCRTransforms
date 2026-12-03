@@ -85,9 +85,11 @@
     <x:scenario label="U. no invented attachment.url on the document's own DocumentReference (RT-A3)">
         <x:scenario label="U1. the current document">
             <x:context href="../../../samples/cda/xspec-test-files/XSPEC_eICR-CDA-001_R3_1.xml" />
-            <x:expect label="U1a. the superseded DocumentReference exists with a content.attachment.contentType" test="count(//fhir:DocumentReference[fhir:status/@value = 'superseded']/fhir:content/fhir:attachment/fhir:contentType) = 1" />
-            <x:expect label="U1b. it has no attachment.url" test="count(//fhir:DocumentReference[fhir:status/@value = 'superseded']/fhir:content/fhir:attachment/fhir:url) = 0" />
-            <x:expect label="U1c. control: its identifier still carries setId and version" test="exists(//fhir:DocumentReference[fhir:status/@value = 'superseded']/fhir:identifier/fhir:value/@value)" />
+            <x:expect label="U1a. the document's own DocumentReference exists with a content.attachment.contentType" test="count(//fhir:entry[fhir:fullUrl/@value = //fhir:Provenance/fhir:entity/fhir:what/fhir:reference/@value]/fhir:resource/fhir:DocumentReference/fhir:content/fhir:attachment/fhir:contentType) = 1" />
+            <x:expect label="U1b. it has no attachment.url" test="count(//fhir:entry[fhir:fullUrl/@value = //fhir:Provenance/fhir:entity/fhir:what/fhir:reference/@value]/fhir:resource/fhir:DocumentReference/fhir:content/fhir:attachment/fhir:url) = 0" />
+            <x:expect label="U1c. control: its identifier still carries setId and version" test="exists(//fhir:entry[fhir:fullUrl/@value = //fhir:Provenance/fhir:entity/fhir:what/fhir:reference/@value]/fhir:resource/fhir:DocumentReference/fhir:identifier/fhir:value/@value)" />
+            <x:expect label="U1d. its status is current: the transform derives from the CDA document, it does not replace it" test="//fhir:entry[fhir:fullUrl/@value = //fhir:Provenance/fhir:entity/fhir:what/fhir:reference/@value]/fhir:resource/fhir:DocumentReference/fhir:status/@value = 'current'" />
+            <x:expect label="U1e. no DocumentReference in the bundle is superseded (this document has no XFRM parent)" test="count(//fhir:DocumentReference[fhir:status/@value = 'superseded']) = 0" />
         </x:scenario>
         <x:scenario label="U2. an XFRM parent document">
             <x:context select="//cda:relatedDocument">
@@ -108,6 +110,7 @@
             <x:expect label="U2a. content.attachment.contentType present" test="count(fhir:DocumentReference/fhir:content/fhir:attachment/fhir:contentType) = 1" />
             <x:expect label="U2b. no attachment.url" test="count(fhir:DocumentReference/fhir:content/fhir:attachment/fhir:url) = 0" />
             <x:expect label="U2c. control: identifier value is setId extension and version" test="fhir:DocumentReference/fhir:identifier/fhir:value/@value = 'SET-1:3'" />
+            <x:expect label="U2d. control: the XFRM parent keeps status superseded" test="fhir:DocumentReference/fhir:status/@value = 'superseded'" />
         </x:scenario>
         <x:scenario label="U3. the RR's reference to its eICR (15.2.3.10): setId with an extension">
             <x:context select="//cda:externalDocument">

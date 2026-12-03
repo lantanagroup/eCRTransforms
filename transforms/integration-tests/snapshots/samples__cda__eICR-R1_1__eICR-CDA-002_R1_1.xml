@@ -136,13 +136,8 @@
                </div>
             </text>
             <!--Version Number-->
-            <extension url="http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber">
-               <valueString value="1"/>
-            </extension>
-            <identifier>
-               <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID001"/>
-            </identifier>
+            <!--WARNING: ClinicalDocument/versionNumber is missing; no version number extension is written-->
+            <!--WARNING: ClinicalDocument/setId is missing; no Composition.identifier is written-->
             <status value="final"/>
             <type>
                <coding>
@@ -599,7 +594,6 @@
                         </tr>
                      </tbody>
                   </table>
-                  <p>...</p>
                </div>
             </text>
             <!--INFO: Ids from encompassingEncounter + Encounter Activity / Encounter Diagnosis acts, deduplicated by (system, value)-->

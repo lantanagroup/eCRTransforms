@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 272-->
+<!--Element count: 274-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -108,8 +108,8 @@
                <valueString value="1"/>
             </extension>
             <identifier>
-               <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID001"/>
+               <system value="urn:oid:2.16.840.1.113883.19.5.99999.19"/>
+               <value value="testBP-set"/>
             </identifier>
             <status value="final"/>
             <type>
@@ -360,7 +360,7 @@
                   </valueCoding>
                </extension>
                <extension url="text">
-                  <valueString value="ASKU, ASKU"/>
+                  <valueString value="Asked but unknown"/>
                </extension>
             </extension>
             <extension url="http://hl7.org/fhir/StructureDefinition/patient-birthPlace">
@@ -502,12 +502,6 @@
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-encounter"/>
                <!--CDA participant: ClinicalDocument[templateId/@root='2.16.840.1.113883.10.20.15.2'][templateId/@extension='2022-05-01']/componentOf/encompassingEncounter-->
             </meta>
-            <text>
-               <status value="generated"/>
-               <div xmlns="http://www.w3.org/1999/xhtml">
-                  <p>...</p>
-               </div>
-            </text>
             <!--INFO: Ids from encompassingEncounter + Encounter Activity / Encounter Diagnosis acts, deduplicated by (system, value)-->
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
@@ -671,6 +665,37 @@
    <entry>
       <fullUrl value="urn:uuid:UUID022"/>
       <resource>
+         <DocumentReference><!--DocumentReference.masterIdentifier = ClinicalDocument/id-->
+            <masterIdentifier>
+               <system value="urn:oid:1.2.3.4"/>
+               <value value="doc1"/>
+            </masterIdentifier>
+            <!--DocumentReference.identifier = ClinicalDocument/setId-->
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5.99999.19"/>
+               <value value="testBP-set:1"/>
+            </identifier>
+            <status value="current"/>
+            <type>
+               <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="55751-2"/>
+               </coding>
+            </type>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <content>
+               <attachment>
+                  <contentType value="text/plain"/>
+               </attachment>
+            </content>
+         </DocumentReference>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID023"/>
+      <resource>
          <Provenance>
             <target>
                <reference value="urn:uuid:UUID001"/>
@@ -691,7 +716,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID023"/>
+      <fullUrl value="urn:uuid:UUID024"/>
       <resource>
          <Provenance>
             <target>
@@ -703,6 +728,12 @@
                   <display value="cda-to-fhir-transform"/>
                </who>
             </agent>
+            <entity>
+               <role value="derivation"/>
+               <what>
+                  <reference value="urn:uuid:UUID022"/>
+               </what>
+            </entity>
          </Provenance>
       </resource>
    </entry>
@@ -841,13 +872,13 @@
             </subject>
             <effectiveDateTime value="2026-07-26"/>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.27:2014-06-09-->
-               <reference value="urn:uuid:UUID024"/>
+               <reference value="urn:uuid:UUID025"/>
             </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID024"/>
+      <fullUrl value="urn:uuid:UUID025"/>
       <resource>
          <Observation>
             <meta>
@@ -942,13 +973,13 @@
             </subject>
             <effectiveDateTime value="2026-07-26"/>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.27:2014-06-09-->
-               <reference value="urn:uuid:UUID025"/>
+               <reference value="urn:uuid:UUID026"/>
             </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID025"/>
+      <fullUrl value="urn:uuid:UUID026"/>
       <resource>
          <Observation>
             <meta>
@@ -1043,16 +1074,16 @@
             </subject>
             <effectiveDateTime value="2026-07-26"/>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.27:2014-06-09-->
-               <reference value="urn:uuid:UUID026"/>
+               <reference value="urn:uuid:UUID027"/>
             </hasMember>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.27:2014-06-09-->
-               <reference value="urn:uuid:UUID027"/>
+               <reference value="urn:uuid:UUID028"/>
             </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID026"/>
+      <fullUrl value="urn:uuid:UUID027"/>
       <resource>
          <Observation>
             <meta>
@@ -1113,7 +1144,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID027"/>
+      <fullUrl value="urn:uuid:UUID028"/>
       <resource>
          <Observation>
             <meta>
@@ -1185,13 +1216,13 @@
             </subject>
             <effectiveDateTime value="2026-07-26"/>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.27:2014-06-09-->
-               <reference value="urn:uuid:UUID028"/>
+               <reference value="urn:uuid:UUID029"/>
             </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID028"/>
+      <fullUrl value="urn:uuid:UUID029"/>
       <resource>
          <Observation>
             <meta>
@@ -1263,16 +1294,16 @@
             </subject>
             <effectiveDateTime value="2026-07-26"/>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.27:2014-06-09-->
-               <reference value="urn:uuid:UUID029"/>
+               <reference value="urn:uuid:UUID030"/>
             </hasMember>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.27:2014-06-09-->
-               <reference value="urn:uuid:UUID030"/>
+               <reference value="urn:uuid:UUID031"/>
             </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID029"/>
+      <fullUrl value="urn:uuid:UUID030"/>
       <resource>
          <Observation>
             <meta>
@@ -1333,7 +1364,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID030"/>
+      <fullUrl value="urn:uuid:UUID031"/>
       <resource>
          <Observation>
             <meta>
@@ -1419,16 +1450,16 @@
                <reference value="urn:uuid:UUID003"/>
             </subject>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.67:2014-06-09-->
-               <reference value="urn:uuid:UUID031"/>
+               <reference value="urn:uuid:UUID032"/>
             </hasMember>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.67:2014-06-09-->
-               <reference value="urn:uuid:UUID032"/>
+               <reference value="urn:uuid:UUID033"/>
             </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID031"/>
+      <fullUrl value="urn:uuid:UUID032"/>
       <resource><!--Processing as generic observation: 2.16.840.1.113883.10.20.22.4.67:2014-06-09-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:2.16.840.1.113883.10.20.22.4.67:2014-06-09-->
@@ -1459,7 +1490,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID032"/>
+      <fullUrl value="urn:uuid:UUID033"/>
       <resource><!--Processing as generic observation: 2.16.840.1.113883.10.20.22.4.67:2014-06-09-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:2.16.840.1.113883.10.20.22.4.67:2014-06-09-->

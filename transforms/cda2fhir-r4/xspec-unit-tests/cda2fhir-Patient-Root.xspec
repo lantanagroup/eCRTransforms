@@ -614,4 +614,71 @@
       <x:expect label="X2. the author PractitionerRole has the fallback telecom: system other, value data-absent-reason unknown"
         test="count(//fhir:PractitionerRole[fhir:identifier/fhir:value/@value = '1111111111']/fhir:telecom) = 1 and //fhir:PractitionerRole[fhir:identifier/fhir:value/@value = '1111111111']/fhir:telecom[fhir:system/@value = 'other']/fhir:value/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']/fhir:valueCode/@value = 'unknown'" />
     </x:scenario>
+
+  <!-- 20261203 Claude (SG decision 2026-12-03): the required text of the US Core race and ethnicity extensions.
+       A null-flavored code used to put the nullFlavor mnemonic in the text ("UNK"; "ASKU, ASKU" when both
+       ethnicity codes were null-flavored), and more than one OMB race gave the word "Mixed". Now a nullFlavor
+       gives its readable name, once, and several races give their names joined with commas. -->
+  <x:scenario label="Y. race and ethnicity text">
+    <x:scenario label="Y1. null-flavored race and both ethnicity codes null-flavored">
+      <x:context select="//cda:recordTarget">
+        <ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc" lcg:uuid="00000000-0000-0000-0000-0000000007a0">
+          <templateId root="2.16.840.1.113883.10.20.15.2" />
+          <recordTarget lcg:uuid="00000000-0000-0000-0000-0000000007a1">
+            <patientRole>
+              <id root="2.16.840.1.113883.19.5" extension="MRN-1" />
+              <patient>
+                <name><given>Pat</given><family>Ient</family></name>
+                <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1" />
+                <birthTime value="19800101" />
+                <raceCode nullFlavor="UNK" /><ethnicGroupCode nullFlavor="ASKU" /><sdtc:ethnicGroupCode nullFlavor="ASKU" />
+              </patient>
+            </patientRole>
+          </recordTarget>
+        </ClinicalDocument>
+      </x:context>
+      <x:expect label="Y1a. race text is the readable name" test="fhir:Patient/fhir:extension[@url = 'http://hl7.org/fhir/us/core/StructureDefinition/us-core-race']/fhir:extension[@url = 'text']/fhir:valueString/@value = 'Unknown'" />
+      <x:expect label="Y1b. ethnicity text is the readable name, once" test="fhir:Patient/fhir:extension[@url = 'http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity']/fhir:extension[@url = 'text']/fhir:valueString/@value = 'Asked but unknown'" />
+    </x:scenario>
+    <x:scenario label="Y2. two OMB races">
+      <x:context select="//cda:recordTarget">
+        <ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc" lcg:uuid="00000000-0000-0000-0000-0000000007b0">
+          <templateId root="2.16.840.1.113883.10.20.15.2" />
+          <recordTarget lcg:uuid="00000000-0000-0000-0000-0000000007b1">
+            <patientRole>
+              <id root="2.16.840.1.113883.19.5" extension="MRN-1" />
+              <patient>
+                <name><given>Pat</given><family>Ient</family></name>
+                <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1" />
+                <birthTime value="19800101" />
+                <raceCode code="2106-3" codeSystem="2.16.840.1.113883.6.238" displayName="White" /><sdtc:raceCode code="2028-9" codeSystem="2.16.840.1.113883.6.238" displayName="Asian" /><sdtc:raceCode code="2108-9" codeSystem="2.16.840.1.113883.6.238" displayName="European" /><ethnicGroupCode code="2186-5" codeSystem="2.16.840.1.113883.6.238" displayName="Not Hispanic or Latino" /><sdtc:ethnicGroupCode nullFlavor="NI" />
+              </patient>
+            </patientRole>
+          </recordTarget>
+        </ClinicalDocument>
+      </x:context>
+      <x:expect label="Y2a. race text lists both categories" test="fhir:Patient/fhir:extension[@url = 'http://hl7.org/fhir/us/core/StructureDefinition/us-core-race']/fhir:extension[@url = 'text']/fhir:valueString/@value = 'White, Asian'" />
+      <x:expect label="Y2b. ethnicity text: display, then the readable null flavor" test="fhir:Patient/fhir:extension[@url = 'http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity']/fhir:extension[@url = 'text']/fhir:valueString/@value = 'Not Hispanic or Latino, No information'" />
+    </x:scenario>
+    <x:scenario label="Y3. control: one race, one ethnicity">
+      <x:context select="//cda:recordTarget">
+        <ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc" lcg:uuid="00000000-0000-0000-0000-0000000007c0">
+          <templateId root="2.16.840.1.113883.10.20.15.2" />
+          <recordTarget lcg:uuid="00000000-0000-0000-0000-0000000007c1">
+            <patientRole>
+              <id root="2.16.840.1.113883.19.5" extension="MRN-1" />
+              <patient>
+                <name><given>Pat</given><family>Ient</family></name>
+                <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1" />
+                <birthTime value="19800101" />
+                <raceCode code="2106-3" codeSystem="2.16.840.1.113883.6.238" displayName="White" /><ethnicGroupCode code="2186-5" codeSystem="2.16.840.1.113883.6.238" displayName="Not Hispanic or Latino" />
+              </patient>
+            </patientRole>
+          </recordTarget>
+        </ClinicalDocument>
+      </x:context>
+      <x:expect label="Y3a. race text" test="fhir:Patient/fhir:extension[@url = 'http://hl7.org/fhir/us/core/StructureDefinition/us-core-race']/fhir:extension[@url = 'text']/fhir:valueString/@value = 'White'" />
+      <x:expect label="Y3b. ethnicity text" test="fhir:Patient/fhir:extension[@url = 'http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity']/fhir:extension[@url = 'text']/fhir:valueString/@value = 'Not Hispanic or Latino'" />
+    </x:scenario>
+  </x:scenario>
 </x:description>

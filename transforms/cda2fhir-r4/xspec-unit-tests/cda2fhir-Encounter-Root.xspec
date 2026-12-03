@@ -729,4 +729,19 @@
       <x:expect label="J4a. class carries only the data-absent-reason" test="fhir:Encounter/fhir:class/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']/fhir:valueCode/@value = 'unknown' and empty(fhir:Encounter/fhir:class/fhir:code)" />
     </x:scenario>
   </x:scenario>
+  <!-- 20261203 Claude (SG decision 2026-12-03): the eICR Encounter narrative ended with a fixed paragraph "..."
+       after the Encounters section text, and consisted of that paragraph alone when the document had no
+       Encounters section text. Encounter.text is optional, so it is now written only when the section has
+       text, and the paragraph is gone. -->
+  <x:scenario label="K. Encounter narrative: no filler paragraph">
+    <x:scenario label="K1. Encounters section with text">
+      <x:context href="../../../samples/cda/xspec-test-files/XSPEC_eICR-CDA-001_R3_1.xml" />
+      <x:expect label="K1a. the Encounter has a narrative with content" test="count(//fhir:Encounter[fhir:meta]/fhir:text) = 1 and string-length(normalize-space(string-join(//fhir:Encounter[fhir:meta]/fhir:text//text(), ''))) gt 3" />
+      <x:expect label="K1b. no paragraph of three dots" test="empty(//fhir:Encounter/fhir:text//*[local-name() = 'p'][normalize-space(.) = '...'])" />
+    </x:scenario>
+    <x:scenario label="K2. no Encounters section">
+      <x:context href="../../integration-tests/documents/testDate.xml" />
+      <x:expect label="K2a. the Encounter exists and has no text" test="count(//fhir:Encounter) ge 1 and empty(//fhir:Encounter/fhir:text)" />
+    </x:scenario>
+  </x:scenario>
 </x:description>

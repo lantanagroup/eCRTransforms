@@ -21,9 +21,19 @@
                     <xsl:variable name="vValueOid" select="concat('urn:oid:', @sdtc:valueSet)" />
                     <valueOid value="{$vValueOid}" />
                 </extension>
-                <extension url="triggerCodeValueSetVersion">
-                    <valueString value="{@sdtc:valueSetVersion}" />
-                </extension>
+                <!-- 20261203 Claude (SG decision 2026-12-03): no version sub-extension when @sdtc:valueSetVersion is
+                     missing or empty (it used to be written with an empty value, which is invalid FHIR). The source is
+                     not conformant in that case, so the missing sub-extension is left for the validator to report. -->
+                <xsl:choose>
+                    <xsl:when test="normalize-space(@sdtc:valueSetVersion)">
+                        <extension url="triggerCodeValueSetVersion">
+                            <valueString value="{@sdtc:valueSetVersion}" />
+                        </extension>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:comment>WARNING: @sdtc:valueSetVersion is missing; no triggerCodeValueSetVersion is written</xsl:comment>
+                    </xsl:otherwise>
+                </xsl:choose>
                 <extension url="triggerCode">
                     <xsl:apply-templates select=".">
                         <xsl:with-param name="pElementName">valueCoding</xsl:with-param>

@@ -142,13 +142,25 @@
                 - for eCR versionNumber will go into the official FHIR extension
                 - for others versionNumber will go into the C-CDA on FHIR extension in Composition 
             -->
-      <!-- For eICR/RR default version number to 1 when it's missing -->
+      <!-- 20261203 Claude (SG decision 2026-12-03): a missing versionNumber used to be written as "1" for
+           both eICR and RR, a value the source never gave. Now, by the absent-data policy:
+           - eICR: the CDA requires versionNumber (CONF:4527-459), so nothing is written and the
+             eicr-composition error (the extension is 1..1) is the signal to the sender;
+           - RR: the CDA does not require it but rr-composition requires the extension, so it is written
+             with a data-absent-reason on valueString. -->
       <xsl:comment>Version Number</xsl:comment>
       <xsl:choose>
-        <xsl:when test="(/cda:ClinicalDocument[cda:templateId/@root = '2.16.840.1.113883.10.20.15.2'] or /cda:ClinicalDocument[cda:templateId/@root = '2.16.840.1.113883.10.20.15.2.1.2']) and not(cda:versionNumber/@value)">
+        <xsl:when test="/cda:ClinicalDocument[cda:templateId/@root = '2.16.840.1.113883.10.20.15.2.1.2'] and not(normalize-space(cda:versionNumber/@value))">
           <extension url="http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber">
-            <valueString value="1" />
+            <valueString>
+              <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                <valueCode value="unknown" />
+              </extension>
+            </valueString>
           </extension>
+        </xsl:when>
+        <xsl:when test="/cda:ClinicalDocument[cda:templateId/@root = '2.16.840.1.113883.10.20.15.2'] and not(normalize-space(cda:versionNumber/@value))">
+          <xsl:comment>WARNING: ClinicalDocument/versionNumber is missing; no version number extension is written</xsl:comment>
         </xsl:when>
         <xsl:otherwise>
           <xsl:apply-templates select="cda:versionNumber" />
@@ -167,6 +179,22 @@
       <xsl:choose>
         <xsl:when test="cda:setId">
           <xsl:apply-templates select="cda:setId" />
+        </xsl:when>
+        <!-- 20261203 Claude (SG decision 2026-12-03): no generated identifier when the source has no setId.
+             RR: setId is optional in the CDA (CONF:1198-5261) and rr-composition requires the identifier,
+             so the value carries a data-absent-reason. eICR: setId is required in the CDA (CONF:4527-458),
+             so nothing is written and the profile error is the signal to the sender. -->
+        <xsl:when test="/cda:ClinicalDocument[cda:templateId/@root = '2.16.840.1.113883.10.20.15.2.1.2']">
+          <identifier>
+            <value>
+              <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                <valueCode value="unknown" />
+              </extension>
+            </value>
+          </identifier>
+        </xsl:when>
+        <xsl:when test="/cda:ClinicalDocument[cda:templateId/@root = '2.16.840.1.113883.10.20.15.2']">
+          <xsl:comment>WARNING: ClinicalDocument/setId is missing; no Composition.identifier is written</xsl:comment>
         </xsl:when>
         <xsl:otherwise>
           <identifier>
@@ -189,8 +217,7 @@
       </xsl:if>
       <!-- 20260803 Claude (item 43/CDAFHIR-008): cdaTS2date takes exactly one xs:string, so a
            null-flavored ClinicalDocument effectiveTime (no @value) killed the whole transform with
-           XPTY0004 (reproduced). Composition.date is required, so the absent case follows the house
-           convention: data-absent-reason extension, no value. -->
+           XPTY0004 (reproduced). The absent case: see the otherwise branch below. -->
       <xsl:choose>
         <xsl:when test="cda:effectiveTime/@value">
       <date>
@@ -200,11 +227,9 @@
       </date>
         </xsl:when>
         <xsl:otherwise>
-          <date>
-            <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-              <valueCode value="unknown" />
-            </extension>
-          </date>
+          <!-- 20261203 Claude (SG decision 2026-12-03): the CDA requires a document effectiveTime with a value, so
+               nothing is written here (it used to be a data-absent-reason). -->
+          <xsl:comment>WARNING: ClinicalDocument/effectiveTime has no value; no Composition.date is written</xsl:comment>
         </xsl:otherwise>
       </xsl:choose>
       <!-- 20261124 Claude (SG decision 2026-11-24, re-trace finding RT-A10): was a reference to the assignedAuthor's
@@ -231,6 +256,12 @@
           <xsl:value-of select="cda:title" />
         </xsl:attribute>
       </title>
+        </xsl:when>
+        <!-- 20261203 Claude (SG decision 2026-12-03): the fallback text is the title the eICR template fixes
+             (CONF:4527-109), so it is used for an eICR only. The RR template does not fix its title, so an RR
+             with no title gets none and the profile error is the signal to the sender. -->
+        <xsl:when test="/cda:ClinicalDocument[cda:templateId/@root = '2.16.840.1.113883.10.20.15.2.1.2']">
+          <xsl:comment>WARNING: ClinicalDocument/title is missing; no Composition.title is written</xsl:comment>
         </xsl:when>
         <xsl:otherwise>
           <title value="Initial Public Health Case Report" />

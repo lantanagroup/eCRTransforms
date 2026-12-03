@@ -14,10 +14,13 @@
         <x:context href="../../../samples/cda/xspec-test-files/XSPEC_CRASH_REGRESSIONS.xml" />
         <x:expect label="a Bundle is produced (the whole transform used to die with XPTY0004)"
             test="count(/fhir:Bundle) = 1" />
-        <x:expect label="Bundle.timestamp carries data-absent-reason instead of the invalid value 'NI' (CDAFHIR-006)"
-            test="count(/fhir:Bundle/fhir:timestamp[not(@value)]/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']/fhir:valueCode[@value = 'unknown']) = 1" />
-        <x:expect label="Composition.date carries data-absent-reason instead of crashing (CDAFHIR-008)"
-            test="count(//fhir:Composition/fhir:date[not(@value)]/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']) = 1" />
+        <!-- 20261203 Claude (SG decision 2026-12-03): the CDA requires a document effectiveTime with a value, so
+             when it has none the two elements are left out with a WARNING comment (they used to carry a
+             data-absent-reason, which for Bundle.timestamp fails invariant bdl-10). -->
+        <x:expect label="no Bundle.timestamp when the document time has no value (was value 'NI', CDAFHIR-006, then data-absent-reason)"
+            test="count(/fhir:Bundle/fhir:timestamp) = 0" />
+        <x:expect label="no Composition.date, and no crash (CDAFHIR-008)"
+            test="count(//fhir:Composition) = 1 and count(//fhir:Composition/fhir:date) = 0" />
         <x:expect label="authoredOn falls back to the NEAREST ancestor author time - the section author, exactly one value (CDAFHIR-022)"
             test="count(//fhir:MedicationRequest/fhir:authoredOn) = count(//fhir:MedicationRequest) and count(//fhir:MedicationRequest/fhir:authoredOn[@value = '2024-01-01']) = count(//fhir:MedicationRequest)" />
         <x:expect label="dispenseInterval computed from the date parts of timed boundaries: 14 days (CDAFHIR-023)"

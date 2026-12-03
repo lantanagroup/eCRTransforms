@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 258-->
+<!--Element count: 260-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -108,8 +108,8 @@
                <valueString value="1"/>
             </extension>
             <identifier>
-               <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID001"/>
+               <system value="urn:oid:2.16.840.1.113883.19.5.99999.19"/>
+               <value value="testMed-set"/>
             </identifier>
             <status value="final"/>
             <type>
@@ -365,7 +365,7 @@
                   </valueCoding>
                </extension>
                <extension url="text">
-                  <valueString value="ASKU, ASKU"/>
+                  <valueString value="Asked but unknown"/>
                </extension>
             </extension>
             <extension url="http://hl7.org/fhir/StructureDefinition/patient-birthPlace">
@@ -507,12 +507,6 @@
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-encounter"/>
                <!--CDA participant: ClinicalDocument[templateId/@root='2.16.840.1.113883.10.20.15.2'][templateId/@extension='2022-05-01']/componentOf/encompassingEncounter-->
             </meta>
-            <text>
-               <status value="generated"/>
-               <div xmlns="http://www.w3.org/1999/xhtml">
-                  <p>...</p>
-               </div>
-            </text>
             <!--INFO: Ids from encompassingEncounter + Encounter Activity / Encounter Diagnosis acts, deduplicated by (system, value)-->
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
@@ -758,6 +752,37 @@
    <entry>
       <fullUrl value="urn:uuid:UUID026"/>
       <resource>
+         <DocumentReference><!--DocumentReference.masterIdentifier = ClinicalDocument/id-->
+            <masterIdentifier>
+               <system value="urn:oid:1.2.3.4"/>
+               <value value="doc1"/>
+            </masterIdentifier>
+            <!--DocumentReference.identifier = ClinicalDocument/setId-->
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5.99999.19"/>
+               <value value="testMed-set:1"/>
+            </identifier>
+            <status value="current"/>
+            <type>
+               <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="55751-2"/>
+               </coding>
+            </type>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <content>
+               <attachment>
+                  <contentType value="text/plain"/>
+               </attachment>
+            </content>
+         </DocumentReference>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID027"/>
+      <resource>
          <Provenance>
             <target>
                <reference value="urn:uuid:UUID001"/>
@@ -778,7 +803,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID027"/>
+      <fullUrl value="urn:uuid:UUID028"/>
       <resource>
          <Provenance>
             <target>
@@ -803,7 +828,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID028"/>
+      <fullUrl value="urn:uuid:UUID029"/>
       <resource>
          <Provenance>
             <target>
@@ -828,7 +853,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID029"/>
+      <fullUrl value="urn:uuid:UUID030"/>
       <resource>
          <Provenance>
             <target>
@@ -840,6 +865,12 @@
                   <display value="cda-to-fhir-transform"/>
                </who>
             </agent>
+            <entity>
+               <role value="derivation"/>
+               <what>
+                  <reference value="urn:uuid:UUID026"/>
+               </what>
+            </entity>
          </Provenance>
       </resource>
    </entry>
@@ -957,7 +988,7 @@
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID030"/>
+               <reference value="urn:uuid:UUID031"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -991,7 +1022,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID030"/>
+      <fullUrl value="urn:uuid:UUID031"/>
       <resource>
          <Medication>
             <meta>
@@ -1005,7 +1036,7 @@
                </coding>
             </code>
             <manufacturer>
-               <reference value="urn:uuid:UUID031"/>
+               <reference value="urn:uuid:UUID032"/>
             </manufacturer>
             <ingredient>
                <itemCodeableConcept>
@@ -1027,7 +1058,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID031"/>
+      <fullUrl value="urn:uuid:UUID032"/>
       <resource>
          <Organization>
             <meta>
@@ -1066,7 +1097,7 @@
             <status value="active"/>
             <intent value="plan"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID032"/>
+               <reference value="urn:uuid:UUID033"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -1104,7 +1135,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID032"/>
+      <fullUrl value="urn:uuid:UUID033"/>
       <resource>
          <Medication>
             <meta>
@@ -1134,7 +1165,7 @@
             <status value="active"/>
             <intent value="order"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID033"/>
+               <reference value="urn:uuid:UUID034"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -1165,7 +1196,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID033"/>
+      <fullUrl value="urn:uuid:UUID034"/>
       <resource>
          <Medication>
             <meta>
@@ -1192,7 +1223,7 @@
             </identifier>
             <status value="completed"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID033"/>
+               <reference value="urn:uuid:UUID034"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -1220,7 +1251,7 @@
             <status value="active"/>
             <intent value="plan"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID034"/>
+               <reference value="urn:uuid:UUID035"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -1248,7 +1279,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID034"/>
+      <fullUrl value="urn:uuid:UUID035"/>
       <resource>
          <Medication>
             <meta>
@@ -1278,7 +1309,7 @@
             <status value="active"/>
             <intent value="proposal"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID035"/>
+               <reference value="urn:uuid:UUID036"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -1306,7 +1337,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID035"/>
+      <fullUrl value="urn:uuid:UUID036"/>
       <resource>
          <Medication>
             <meta>
@@ -1333,7 +1364,7 @@
             </identifier>
             <status value="in-progress"/>
             <medicationReference>
-               <reference value="urn:uuid:UUID036"/>
+               <reference value="urn:uuid:UUID037"/>
             </medicationReference>
             <subject>
                <reference value="urn:uuid:UUID003"/>
@@ -1346,7 +1377,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID036"/>
+      <fullUrl value="urn:uuid:UUID037"/>
       <resource>
          <Medication>
             <meta>

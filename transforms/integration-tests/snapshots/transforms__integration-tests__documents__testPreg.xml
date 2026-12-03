@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 237-->
+<!--Element count: 239-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -120,8 +120,8 @@
                <valueString value="1"/>
             </extension>
             <identifier>
-               <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID001"/>
+               <system value="urn:oid:2.16.840.1.113883.19.5.99999.19"/>
+               <value value="testPreg-set"/>
             </identifier>
             <status value="final"/>
             <type>
@@ -369,7 +369,7 @@
                   </valueCoding>
                </extension>
                <extension url="text">
-                  <valueString value="ASKU, ASKU"/>
+                  <valueString value="Asked but unknown"/>
                </extension>
             </extension>
             <extension url="http://hl7.org/fhir/StructureDefinition/patient-birthPlace">
@@ -511,12 +511,6 @@
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-encounter"/>
                <!--CDA participant: ClinicalDocument[templateId/@root='2.16.840.1.113883.10.20.15.2'][templateId/@extension='2022-05-01']/componentOf/encompassingEncounter-->
             </meta>
-            <text>
-               <status value="generated"/>
-               <div xmlns="http://www.w3.org/1999/xhtml">
-                  <p>...</p>
-               </div>
-            </text>
             <!--INFO: Ids from encompassingEncounter + Encounter Activity / Encounter Diagnosis acts, deduplicated by (system, value)-->
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
@@ -724,6 +718,37 @@
    <entry>
       <fullUrl value="urn:uuid:UUID024"/>
       <resource>
+         <DocumentReference><!--DocumentReference.masterIdentifier = ClinicalDocument/id-->
+            <masterIdentifier>
+               <system value="urn:oid:1.2.3.4"/>
+               <value value="doc1"/>
+            </masterIdentifier>
+            <!--DocumentReference.identifier = ClinicalDocument/setId-->
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5.99999.19"/>
+               <value value="testPreg-set:1"/>
+            </identifier>
+            <status value="current"/>
+            <type>
+               <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="55751-2"/>
+               </coding>
+            </type>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <content>
+               <attachment>
+                  <contentType value="text/plain"/>
+               </attachment>
+            </content>
+         </DocumentReference>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID025"/>
+      <resource>
          <Provenance>
             <target>
                <reference value="urn:uuid:UUID001"/>
@@ -744,7 +769,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID025"/>
+      <fullUrl value="urn:uuid:UUID026"/>
       <resource>
          <Provenance>
             <target>
@@ -756,11 +781,17 @@
                   <display value="cda-to-fhir-transform"/>
                </who>
             </agent>
+            <entity>
+               <role value="derivation"/>
+               <what>
+                  <reference value="urn:uuid:UUID024"/>
+               </what>
+            </entity>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID026"/>
+      <fullUrl value="urn:uuid:UUID027"/>
       <resource>
          <Provenance>
             <target>
@@ -999,7 +1030,7 @@
                <start value="2026-01-01"/>
             </effectivePeriod>
             <performer>
-               <reference value="urn:uuid:UUID027"/>
+               <reference value="urn:uuid:UUID028"/>
             </performer>
             <valueCodeableConcept>
                <coding>
@@ -1033,57 +1064,13 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID028"/>
+      <fullUrl value="urn:uuid:UUID029"/>
       <resource>
          <PractitionerRole>
             <meta>
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
             </meta>
             <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/observation[cda:id[@root="2.16.840.1.113883.19.5"][@extension="PREG-NULL-TIMES"]]/author/assignedAuthor[cda:id[@root="2.16.840.1.113883.4.6"][@extension="1111111111"]]-->
-            <identifier>
-               <system value="http://hl7.org/fhir/sid/us-npi"/>
-               <value value="1111111111"/>
-            </identifier>
-            <practitioner>
-               <reference value="urn:uuid:UUID029"/>
-            </practitioner>
-            <telecom>
-               <system value="other"/>
-               <value>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </value>
-            </telecom>
-         </PractitionerRole>
-      </resource>
-   </entry>
-   <entry>
-      <fullUrl value="urn:uuid:UUID029"/>
-      <resource>
-         <Practitioner>
-            <meta>
-               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
-            </meta>
-            <identifier>
-               <system value="http://hl7.org/fhir/sid/us-npi"/>
-               <value value="1111111111"/>
-            </identifier>
-            <name>
-               <family value="Author"/>
-               <given value="Doc"/>
-            </name>
-         </Practitioner>
-      </resource>
-   </entry>
-   <entry>
-      <fullUrl value="urn:uuid:UUID027"/>
-      <resource>
-         <PractitionerRole>
-            <meta>
-               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
-            </meta>
-            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/observation[cda:id[@root="2.16.840.1.113883.19.5"][@extension="PREG-NULL-TIMES"]]/performer/assignedEntity[cda:id[@root="2.16.840.1.113883.4.6"][@extension="1111111111"]]-->
             <identifier>
                <system value="http://hl7.org/fhir/sid/us-npi"/>
                <value value="1111111111"/>
@@ -1121,7 +1108,51 @@
       </resource>
    </entry>
    <entry>
+      <fullUrl value="urn:uuid:UUID028"/>
+      <resource>
+         <PractitionerRole>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
+            </meta>
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/observation[cda:id[@root="2.16.840.1.113883.19.5"][@extension="PREG-NULL-TIMES"]]/performer/assignedEntity[cda:id[@root="2.16.840.1.113883.4.6"][@extension="1111111111"]]-->
+            <identifier>
+               <system value="http://hl7.org/fhir/sid/us-npi"/>
+               <value value="1111111111"/>
+            </identifier>
+            <practitioner>
+               <reference value="urn:uuid:UUID031"/>
+            </practitioner>
+            <telecom>
+               <system value="other"/>
+               <value>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                     <valueCode value="unknown"/>
+                  </extension>
+               </value>
+            </telecom>
+         </PractitionerRole>
+      </resource>
+   </entry>
+   <entry>
       <fullUrl value="urn:uuid:UUID031"/>
+      <resource>
+         <Practitioner>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
+            </meta>
+            <identifier>
+               <system value="http://hl7.org/fhir/sid/us-npi"/>
+               <value value="1111111111"/>
+            </identifier>
+            <name>
+               <family value="Author"/>
+               <given value="Doc"/>
+            </name>
+         </Practitioner>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID032"/>
       <resource>
          <Provenance>
             <target>
@@ -1136,7 +1167,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID028"/>
+                  <reference value="urn:uuid:UUID029"/>
                </who>
             </agent>
          </Provenance>
@@ -1229,7 +1260,7 @@
                <start value="2026-01-01"/>
             </effectivePeriod>
             <performer>
-               <reference value="urn:uuid:UUID032"/>
+               <reference value="urn:uuid:UUID033"/>
             </performer>
             <valueCodeableConcept>
                <coding>
@@ -1269,57 +1300,13 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID033"/>
+      <fullUrl value="urn:uuid:UUID034"/>
       <resource>
          <PractitionerRole>
             <meta>
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
             </meta>
             <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/observation[cda:id[@root="2.16.840.1.113883.19.5"][@extension="PREG-VALUED-TIMES"]]/author/assignedAuthor[cda:id[@root="2.16.840.1.113883.4.6"][@extension="1111111111"]]-->
-            <identifier>
-               <system value="http://hl7.org/fhir/sid/us-npi"/>
-               <value value="1111111111"/>
-            </identifier>
-            <practitioner>
-               <reference value="urn:uuid:UUID034"/>
-            </practitioner>
-            <telecom>
-               <system value="other"/>
-               <value>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </value>
-            </telecom>
-         </PractitionerRole>
-      </resource>
-   </entry>
-   <entry>
-      <fullUrl value="urn:uuid:UUID034"/>
-      <resource>
-         <Practitioner>
-            <meta>
-               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
-            </meta>
-            <identifier>
-               <system value="http://hl7.org/fhir/sid/us-npi"/>
-               <value value="1111111111"/>
-            </identifier>
-            <name>
-               <family value="Author"/>
-               <given value="Doc"/>
-            </name>
-         </Practitioner>
-      </resource>
-   </entry>
-   <entry>
-      <fullUrl value="urn:uuid:UUID032"/>
-      <resource>
-         <PractitionerRole>
-            <meta>
-               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
-            </meta>
-            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/observation[cda:id[@root="2.16.840.1.113883.19.5"][@extension="PREG-VALUED-TIMES"]]/performer/assignedEntity[cda:id[@root="2.16.840.1.113883.4.6"][@extension="1111111111"]]-->
             <identifier>
                <system value="http://hl7.org/fhir/sid/us-npi"/>
                <value value="1111111111"/>
@@ -1357,7 +1344,51 @@
       </resource>
    </entry>
    <entry>
+      <fullUrl value="urn:uuid:UUID033"/>
+      <resource>
+         <PractitionerRole>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
+            </meta>
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/observation[cda:id[@root="2.16.840.1.113883.19.5"][@extension="PREG-VALUED-TIMES"]]/performer/assignedEntity[cda:id[@root="2.16.840.1.113883.4.6"][@extension="1111111111"]]-->
+            <identifier>
+               <system value="http://hl7.org/fhir/sid/us-npi"/>
+               <value value="1111111111"/>
+            </identifier>
+            <practitioner>
+               <reference value="urn:uuid:UUID036"/>
+            </practitioner>
+            <telecom>
+               <system value="other"/>
+               <value>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                     <valueCode value="unknown"/>
+                  </extension>
+               </value>
+            </telecom>
+         </PractitionerRole>
+      </resource>
+   </entry>
+   <entry>
       <fullUrl value="urn:uuid:UUID036"/>
+      <resource>
+         <Practitioner>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
+            </meta>
+            <identifier>
+               <system value="http://hl7.org/fhir/sid/us-npi"/>
+               <value value="1111111111"/>
+            </identifier>
+            <name>
+               <family value="Author"/>
+               <given value="Doc"/>
+            </name>
+         </Practitioner>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID037"/>
       <resource>
          <Provenance>
             <target>
@@ -1372,7 +1403,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID033"/>
+                  <reference value="urn:uuid:UUID034"/>
                </who>
             </agent>
          </Provenance>

@@ -8,6 +8,8 @@
   <title>Test eICR</title>
   <effectiveTime value="20260727103000+1000"/>
   <confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25"/>
+  <setId root="2.16.840.1.113883.19.5.99999.19" extension="testHdr-set"/>
+  <versionNumber value="1"/>
   <recordTarget>
     <patientRole>
       <id root="2.16.840.1.113883.19.5" extension="12345"/>

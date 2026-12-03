@@ -215,7 +215,11 @@
             </text>
             <!--Version Number-->
             <extension url="http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber">
-               <valueString value="1"/>
+               <valueString>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                     <valueCode value="unknown"/>
+                  </extension>
+               </valueString>
             </extension>
             <!--US Public Health Information Recipient Extension-->
             <extension url="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-information-recipient-extension">
@@ -224,8 +228,11 @@
                </valueReference>
             </extension>
             <identifier>
-               <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID001"/>
+               <value>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                     <valueCode value="unknown"/>
+                  </extension>
+               </value>
             </identifier>
             <status value="final"/>
             <type>

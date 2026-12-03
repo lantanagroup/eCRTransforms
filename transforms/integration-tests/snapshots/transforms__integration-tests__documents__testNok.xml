@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 156-->
+<!--Element count: 208-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -122,7 +122,7 @@
                                style="width: 20%; background-color: #3399ff; padding: 0.1cm 0.2cm; vertical-align: top; background-color: #ffffcc;">
                               <span class="td_label">Contact info</span>
                            </td>
-                           <td class="td_header_role_value">1 Kin St<br/>Boston, MA 02101<br/>Tel:  +1-555-000-3333<br/>Tel (EC):  +1-555-000-2301<br/>Tel (TMP):  +1-555-000-2302<br/>
+                           <td class="td_header_role_value">1 Kin St<br/>Boston, MA 02101<br/> BAD:<br/>8 Kin Bad St<br/>Boston, MA 02101<br/> TMP:<br/>9 Kin Temp St<br/>Boston, MA 02101<br/> PHYS:<br/>10 Kin Phys St<br/>Boston, MA 02101<br/>Tel:  +1-555-000-3333<br/>Tel (EC):  +1-555-000-2301<br/>Tel (TMP):  +1-555-000-2302<br/>
                            </td>
                         </tr>
                      </tbody>
@@ -322,6 +322,11 @@
                   <p>Telecom: tel:+1-617-555-2006</p>
                   <p>Telecom: tel:+1-617-555-2007</p>
                   <p>Address: 1 Test St<br/>Boston<br/>MA<br/>02101</p>
+                  <p>Address: 2 Temp St<br/>Boston<br/>MA<br/>02101</p>
+                  <p>Address: 3 Phys St<br/>Boston<br/>MA<br/>02101</p>
+                  <p>Address: PO Box 4<br/>Boston<br/>MA<br/>02101</p>
+                  <p>Address: 5 Bad St<br/>Boston<br/>MA<br/>02101</p>
+                  <p>Address: 6 Conf St<br/>Boston<br/>MA<br/>02101</p>
                   <p>Gender: F</p>
                   <p>Birthdate: 1980-01-01</p>
                   <p>Language: eng</p>
@@ -426,6 +431,41 @@
                <state value="MA"/>
                <postalCode value="02101"/>
             </address>
+            <address>
+               <use value="temp"/>
+               <line value="2 Temp St"/>
+               <city value="Boston"/>
+               <state value="MA"/>
+               <postalCode value="02101"/>
+            </address>
+            <address>
+               <type value="physical"/>
+               <line value="3 Phys St"/>
+               <city value="Boston"/>
+               <state value="MA"/>
+               <postalCode value="02101"/>
+            </address>
+            <address>
+               <type value="postal"/>
+               <line value="PO Box 4"/>
+               <city value="Boston"/>
+               <state value="MA"/>
+               <postalCode value="02101"/>
+            </address>
+            <address>
+               <use value="home"/>
+               <line value="5 Bad St"/>
+               <city value="Boston"/>
+               <state value="MA"/>
+               <postalCode value="02101"/>
+            </address>
+            <address>
+               <use value="home"/>
+               <line value="6 Conf St"/>
+               <city value="Boston"/>
+               <state value="MA"/>
+               <postalCode value="02101"/>
+            </address>
             <contact>
                <relationship>
                   <coding>
@@ -460,6 +500,31 @@
                <address>
                   <use value="home"/>
                   <line value="1 Main St"/>
+                  <city value="Springfield"/>
+                  <state value="IL"/>
+                  <postalCode value="61707"/>
+                  <country value="US"/>
+               </address>
+            </contact>
+            <contact>
+               <relationship>
+                  <coding>
+                     <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
+                     <code value="GUARD"/>
+                  </coding>
+               </relationship>
+               <name>
+                  <family value="Guardian"/>
+                  <given value="Gus"/>
+               </name>
+               <telecom>
+                  <system value="phone"/>
+                  <value value="+1-555-555-2103"/>
+                  <use value="home"/>
+               </telecom>
+               <address>
+                  <use value="home"/>
+                  <line value="7 Guard St"/>
                   <city value="Springfield"/>
                   <state value="IL"/>
                   <postalCode value="61707"/>
@@ -845,6 +910,27 @@
             </telecom>
             <address>
                <line value="1 Kin St"/>
+               <city value="Boston"/>
+               <state value="MA"/>
+               <postalCode value="02101"/>
+            </address>
+            <address>
+               <use value="work"/>
+               <line value="8 Kin Bad St"/>
+               <city value="Boston"/>
+               <state value="MA"/>
+               <postalCode value="02101"/>
+            </address>
+            <address>
+               <use value="temp"/>
+               <line value="9 Kin Temp St"/>
+               <city value="Boston"/>
+               <state value="MA"/>
+               <postalCode value="02101"/>
+            </address>
+            <address>
+               <type value="physical"/>
+               <line value="10 Kin Phys St"/>
                <city value="Boston"/>
                <state value="MA"/>
                <postalCode value="02101"/>

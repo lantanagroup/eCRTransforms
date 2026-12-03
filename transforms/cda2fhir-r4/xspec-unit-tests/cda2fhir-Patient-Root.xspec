@@ -539,4 +539,44 @@
       <x:expect label="T9. control: patient WP stays work, HP stays home"
         test="//fhir:Patient/fhir:telecom[fhir:value/@value = '+1-617-555-2007']/fhir:use/@value = 'work' and //fhir:Patient/fhir:telecom[fhir:value/@value = '+1-617-5555-1234']/fhir:use/@value = 'home'" />
     </x:scenario>
+    <!-- 20261203 Claude (SG decisions 2026-12-03): addr @use. TMP gives use 'temp'. PHYS and PST say what kind
+         of address it is, so they give type 'physical' / 'postal' and no use. Any other use with no rule
+         of its own (BAD, CONF, several codes together, anything else) gives 'home' on the patient's own
+         address and on a guardian's, and stays 'work' everywhere else. The birthplace address never
+         gets a use or a type (a birthplace is not a contact address). H/HP/HV and WP/DIR/PUB are
+         unchanged. Whole-pipeline test on integration-tests/documents/testNok.xml. -->
+    <x:scenario label="U. address use and type">
+      <x:context href="../../integration-tests/documents/testNok.xml" />
+      <x:expect label="U1. patient TMP: use temp" test="//fhir:Patient/fhir:address[fhir:line/@value = '2 Temp St']/fhir:use/@value = 'temp'" />
+      <x:expect label="U2. patient PHYS: type physical, no use" test="//fhir:Patient/fhir:address[fhir:line/@value = '3 Phys St']/fhir:type/@value = 'physical' and empty(//fhir:Patient/fhir:address[fhir:line/@value = '3 Phys St']/fhir:use)" />
+      <x:expect label="U3. patient PST: type postal, no use" test="//fhir:Patient/fhir:address[fhir:line/@value = 'PO Box 4']/fhir:type/@value = 'postal' and empty(//fhir:Patient/fhir:address[fhir:line/@value = 'PO Box 4']/fhir:use)" />
+      <x:expect label="U4. patient BAD and CONF: use home" test="//fhir:Patient/fhir:address[fhir:line/@value = '5 Bad St']/fhir:use/@value = 'home' and //fhir:Patient/fhir:address[fhir:line/@value = '6 Conf St']/fhir:use/@value = 'home'" />
+      <x:expect label="U5. guardian BAD: use home" test="//fhir:Patient/fhir:contact/fhir:address[fhir:line/@value = '7 Guard St']/fhir:use/@value = 'home'" />
+      <x:expect label="U6. next of kin TMP: use temp; PHYS: type physical, no use" test="//fhir:RelatedPerson/fhir:address[fhir:line/@value = '9 Kin Temp St']/fhir:use/@value = 'temp' and //fhir:RelatedPerson/fhir:address[fhir:line/@value = '10 Kin Phys St']/fhir:type/@value = 'physical' and empty(//fhir:RelatedPerson/fhir:address[fhir:line/@value = '10 Kin Phys St']/fhir:use)" />
+      <x:expect label="U7. control: next of kin BAD stays work" test="//fhir:RelatedPerson/fhir:address[fhir:line/@value = '8 Kin Bad St']/fhir:use/@value = 'work'" />
+      <x:expect label="U8. control: patient H stays home, with no type" test="//fhir:Patient/fhir:address[fhir:line/@value = '1 Test St']/fhir:use/@value = 'home' and empty(//fhir:Patient/fhir:address[fhir:line/@value = '1 Test St']/fhir:type)" />
+      <x:expect label="U9. element order: type precedes line and nothing named use follows it" test="every $x in //fhir:*[fhir:type/@value = ('physical', 'postal')][fhir:line] satisfies exists($x/fhir:type/following-sibling::fhir:line) and empty($x/fhir:type/following-sibling::fhir:use)" />
+    </x:scenario>
+    <x:scenario label="V. birthplace address never gets a use or a type">
+      <x:context select="//cda:recordTarget">
+        <ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc" lcg:uuid="00000000-0000-0000-0000-0000000005e0">
+          <templateId root="2.16.840.1.113883.10.20.15.2" />
+          <recordTarget lcg:uuid="00000000-0000-0000-0000-0000000005e1">
+            <patientRole>
+              <id root="2.16.840.1.113883.19.5" extension="MRN-1" />
+              <addr use="HP"><streetAddressLine>1 Test St</streetAddressLine><city>Boston</city><state>MA</state></addr>
+              <patient>
+                <name use="L"><given>Jane</given><family>Tester</family></name>
+                <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1" />
+                <birthTime value="19800101" />
+                <birthplace><place><addr use="PST"><city>Guadalajara</city><state>Jalisco</state><country>MX</country></addr></place></birthplace>
+              </patient>
+            </patientRole>
+          </recordTarget>
+        </ClinicalDocument>
+      </x:context>
+      <x:expect label="V1. the birthplace address is carried" test="count(fhir:Patient/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/patient-birthPlace']/fhir:valueAddress) = 1 and fhir:Patient/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/patient-birthPlace']/fhir:valueAddress/fhir:city/@value = 'Guadalajara'" />
+      <x:expect label="V2. with no use and no type" test="empty(fhir:Patient/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/patient-birthPlace']/fhir:valueAddress/fhir:use) and empty(fhir:Patient/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/patient-birthPlace']/fhir:valueAddress/fhir:type)" />
+      <x:expect label="V3. control: the patient's own address keeps its use" test="fhir:Patient/fhir:address/fhir:use/@value = 'home'" />
+    </x:scenario>
 </x:description>

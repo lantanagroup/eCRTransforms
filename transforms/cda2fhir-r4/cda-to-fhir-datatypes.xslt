@@ -942,6 +942,41 @@
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
+  <!-- Address.use and Address.type from addr/@use (context: the cda:addr).
+       20261203 Claude (SG decisions 2026-12-03), replacing three copies of one rule whose default was 'work':
+       - the birthplace address (birthplace/place/addr) gets neither: a birthplace is not a contact address;
+       - H, HP, HV give use 'home'; WP, DIR, PUB give use 'work' (unchanged);
+       - TMP gives use 'temp';
+       - PHYS and PST say what kind of address it is, not whose: type 'physical' / 'postal' and no use;
+       - any other use (BAD, CONF, several codes together, anything else) gives use 'home' on the
+         patient's own address (parent patientRole) and on a guardian's, and 'work' everywhere else. -->
+  <xsl:template name="address-use-and-type">
+    <xsl:if test="@use and not(parent::cda:place/parent::cda:birthplace)">
+      <xsl:choose>
+        <xsl:when test="@use = 'H' or @use = 'HP' or @use = 'HV'">
+          <use value="home" />
+        </xsl:when>
+        <xsl:when test="@use = 'WP' or @use = 'DIR' or @use = 'PUB'">
+          <use value="work" />
+        </xsl:when>
+        <xsl:when test="@use = 'TMP'">
+          <use value="temp" />
+        </xsl:when>
+        <xsl:when test="@use = 'PHYS'">
+          <type value="physical" />
+        </xsl:when>
+        <xsl:when test="@use = 'PST'">
+          <type value="postal" />
+        </xsl:when>
+        <xsl:when test="parent::cda:patientRole or parent::cda:guardian">
+          <use value="home" />
+        </xsl:when>
+        <xsl:otherwise>
+          <use value="work" />
+        </xsl:otherwise>
+      </xsl:choose>
+    </xsl:if>
+  </xsl:template>
   <!-- TEMPLATE:addr -->
   <xsl:template match="cda:addr[not(@nullFlavor)]">
     <xsl:param name="pElementName">address</xsl:param>
@@ -954,18 +989,7 @@
     <xsl:choose>
       <xsl:when test="string-length($addr-string) > 0 or string-length($pExtraText) > 0">
         <xsl:element name="{$pElementName}">
-          <xsl:if test="@use">
-            <use>
-              <xsl:attribute name="value">
-                <xsl:choose>
-                  <xsl:when test="@use = 'H' or @use = 'HP' or @use = 'HV'">home</xsl:when>
-                  <xsl:when test="@use = 'WP' or @use = 'DIR' or @use = 'PUB'">work</xsl:when>
-                  <!-- default to work -->
-                  <xsl:otherwise>work</xsl:otherwise>
-                </xsl:choose>
-              </xsl:attribute>
-            </use>
-          </xsl:if>
+          <xsl:call-template name="address-use-and-type" />
           <xsl:if test="string-length($pExtraText)">
             <text value="{normalize-space($pExtraText)}" />
           </xsl:if>
@@ -1035,18 +1059,7 @@
       </xsl:when>
       <xsl:when test="cda:streetAddressLine[@nullFlavor] | cda:city[@nullFlavor] | cda:county[@nullFlavor] | cda:state[@nullFlavor] | cda:postalCode[@nullFlavor] | country[@nullFlavor]">
         <xsl:element name="{$pElementName}">
-          <xsl:if test="@use">
-            <use>
-              <xsl:attribute name="value">
-                <xsl:choose>
-                  <xsl:when test="@use = 'H' or @use = 'HP' or @use = 'HV'">home</xsl:when>
-                  <xsl:when test="@use = 'WP' or @use = 'DIR' or @use = 'PUB'">work</xsl:when>
-                  <!-- default to work -->
-                  <xsl:otherwise>work</xsl:otherwise>
-                </xsl:choose>
-              </xsl:attribute>
-            </use>
-          </xsl:if>
+          <xsl:call-template name="address-use-and-type" />
           <xsl:for-each select="cda:streetAddressLine[@nullFlavor]">
             <line>
               <xsl:apply-templates select="@nullFlavor" mode="data-absent-reason-extension" />
@@ -1088,18 +1101,7 @@
   <xsl:template match="cda:addr[@nullFlavor]">
     <xsl:param name="pElementName">address</xsl:param>
     <xsl:element name="{$pElementName}">
-      <xsl:if test="@use">
-        <use>
-          <xsl:attribute name="value">
-            <xsl:choose>
-              <xsl:when test="@use = 'H' or @use = 'HP' or @use = 'HV'">home</xsl:when>
-              <xsl:when test="@use = 'WP' or @use = 'DIR' or @use = 'PUB'">work</xsl:when>
-              <!-- default to work -->
-              <xsl:otherwise>work</xsl:otherwise>
-            </xsl:choose>
-          </xsl:attribute>
-        </use>
-      </xsl:if>
+      <xsl:call-template name="address-use-and-type" />
       <xsl:choose>
         <xsl:when test="@nullFlavor">
           <!-- 20260804 Claude (CDAFHIR-046): was select="." - the ELEMENT - but the only template in this

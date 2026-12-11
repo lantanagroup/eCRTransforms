@@ -4659,12 +4659,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="http://nucc.org/provider-taxonomy"/>
                   <code value="208D00000X"/>
                   <display value="General Practice Physician"/>
@@ -4813,12 +4807,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID102"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="http://nucc.org/provider-taxonomy"/>
@@ -4972,12 +4960,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="http://nucc.org/provider-taxonomy"/>
                   <code value="208D00000X"/>
                   <display value="General Practice Physician"/>
@@ -5119,12 +5101,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID108"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="http://nucc.org/provider-taxonomy"/>

@@ -169,7 +169,11 @@
                     <xsl:apply-templates select="." mode="reference" />
                 </organization>
             </xsl:for-each>
-            <xsl:if test="@classCode">
+            <!-- 20261211 Claude (SG decision 2026-12-11, option 1): the classCode ASSIGNED is not written. It is
+                 the fixed class of an assignedEntity or assignedAuthor, so it says nothing about the role, and as
+                 the only PractitionerRole.code it drew a validator warning (not a provider role). Any other
+                 class code a source states (for example PROV on an associatedEntity) is still written. -->
+            <xsl:if test="@classCode and not(@classCode = 'ASSIGNED')">
                 <code>
                     <coding>
                         <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass" />

@@ -107,4 +107,20 @@
         <x:expect label="4. control: fielded names get no text" test="empty(//fhir:name[fhir:family/@value or fhir:given/@value]/fhir:text)" />
         <x:expect label="5. no name element anywhere is empty" test="empty(//fhir:name[not(@*)][not(fhir:*)])" />
     </x:scenario>
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): the fixed classCode ASSIGNED is not written to
+         PractitionerRole.code; any other class code a source states still is. -->
+    <x:scenario label="role class code on PractitionerRole.code">
+        <x:context href="../../integration-tests/documents/testHdr.xml" />
+        <x:expect label="1. classCode ASSIGNED gives no code"
+            test="count(//fhir:PractitionerRole[fhir:identifier/fhir:value/@value = 'ROLE-ASSIGNED']) = 1 and empty(//fhir:PractitionerRole[fhir:identifier/fhir:value/@value = 'ROLE-ASSIGNED']/fhir:code)" />
+        <x:expect label="2. OLD SHAPE IS GONE: no PractitionerRole in the bundle has the code ASSIGNED"
+            test="count(//fhir:PractitionerRole/fhir:code/fhir:coding[fhir:code/@value = 'ASSIGNED']) = 0" />
+    </x:scenario>
+    <x:scenario label="role class code on PractitionerRole.code: control, another class code is still written">
+        <x:context>
+            <associatedEntity classCode="PROV" xmlns="urn:hl7-org:v3"><id root="2.16.840.1.113883.19.5" extension="ROLE-PROV"/><associatedPerson><name><given>Pat</given><family>Provider</family></name></associatedPerson></associatedEntity>
+        </x:context>
+        <x:expect label="classCode PROV is written as a v3-RoleClass coding"
+            test="fhir:PractitionerRole/fhir:code/fhir:coding[fhir:system/@value = 'http://terminology.hl7.org/CodeSystem/v3-RoleClass']/fhir:code/@value = 'PROV'" />
+    </x:scenario>
 </x:description>

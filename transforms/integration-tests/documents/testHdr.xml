@@ -41,6 +41,8 @@
   <custodian><assignedCustodian><representedCustodianOrganization><id root="2.16.840.1.113883.4.6" extension="222"/><name>Custodian Org</name></representedCustodianOrganization></assignedCustodian></custodian>
   <legalAuthenticator><time value="20260727"/><signatureCode code="S"/><assignedEntity><id root="2.16.840.1.113883.19.5" extension="LAROLE-1"/><representedOrganization><id root="2.16.840.1.113883.19.5" extension="HDRORG-3"/><name>Legal Authenticating Org</name><telecom value="tel:+1-617-555-0203"/><addr><streetAddressLine>3 Org St</streetAddressLine><city>Boston</city><state>MA</state><postalCode>02101</postalCode></addr></representedOrganization></assignedEntity></legalAuthenticator>
   <authenticator><time value="20260727"/><signatureCode code="S"/><sdtc:signatureText mediaType="text/xml" representation="B64">U2lnbmVk</sdtc:signatureText><assignedEntity><id root="2.16.840.1.113883.19.77" extension="HDR-IDONLY"/></assignedEntity></authenticator>
+  <!-- 20261211 Claude: an authenticator whose assignedEntity states the fixed classCode ASSIGNED (not written to PractitionerRole.code) -->
+  <authenticator><time value="20260727"/><signatureCode code="S"/><assignedEntity classCode="ASSIGNED"><id root="2.16.840.1.113883.19.5" extension="ROLE-ASSIGNED"/><assignedPerson><name><given>Ada</given><family>Assigned</family></name></assignedPerson></assignedEntity></authenticator>
   <componentOf>
     <encompassingEncounter>
       <id root="e9000000-0000-0000-0000-000000000001"/>

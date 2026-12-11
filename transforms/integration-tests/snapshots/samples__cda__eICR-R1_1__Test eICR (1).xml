@@ -4128,12 +4128,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -4403,12 +4397,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -4615,12 +4603,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID138"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -4835,12 +4817,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -5043,12 +5019,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID146"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -5263,12 +5233,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -5471,12 +5435,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID154"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -5691,12 +5649,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -5903,12 +5855,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID162"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -6129,12 +6075,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID166"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -6394,12 +6334,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -6598,12 +6532,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID174"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -6818,12 +6746,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -7034,12 +6956,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID181"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -7254,12 +7170,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -7472,12 +7382,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -7657,12 +7561,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID192"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -7987,12 +7885,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID198"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -8363,12 +8255,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -8549,12 +8435,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID207"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -8887,12 +8767,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -9103,12 +8977,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID218"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -9323,12 +9191,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -9539,12 +9401,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID226"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -9759,12 +9615,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -9944,12 +9794,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID233"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -10224,12 +10068,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -10500,12 +10338,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID245"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
@@ -17557,12 +17389,6 @@
             </practitioner>
             <code>
                <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
-            <code>
-               <coding>
                   <system value="http://nucc.org/provider-taxonomy"/>
                   <code value="208D00000X"/>
                   <display value="General Practice Physician"/>
@@ -17641,12 +17467,6 @@
             <practitioner>
                <reference value="urn:uuid:UUID405"/>
             </practitioner>
-            <code>
-               <coding>
-                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
-                  <code value="ASSIGNED"/>
-               </coding>
-            </code>
             <code>
                <coding>
                   <system value="http://nucc.org/provider-taxonomy"/>

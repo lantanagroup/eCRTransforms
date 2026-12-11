@@ -38,4 +38,21 @@
             test="count(fhir:MedicationRequest//fhir:unit[@value = '']) = 0" />
     </x:scenario>
 
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): Medication Free Text Sig (C-CDA 22.4.147, code 76662-6).
+         It was listed under supportingInformation although no resource is built for it (a dangling reference),
+         and its text was not carried. C-CDA on FHIR maps the sig text to dosageInstruction.text. The medication's
+         own text is now also read when it names a table cell (it was read only when it named a row); when both
+         are present the sig wins. Whole-pipeline test on integration-tests/documents/testMed.xml. -->
+    <x:scenario label="Medication Free Text Sig">
+        <x:context href="../../integration-tests/documents/testMed.xml" />
+        <x:expect label="1. the sig text is dosageInstruction.text" test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-SIG-INT']/fhir:dosageInstruction/fhir:text/@value = 'Take 1 tablet by mouth daily.'" />
+        <x:expect label="2. the sig is not a supportingInformation reference" test="count(//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-SIG-INT']) = 1 and empty(//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-SIG-INT']/fhir:supportingInformation)" />
+        <x:expect label="3. when the medication's own text differs, the sig wins and there is one text" test="string-join(//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-SIG-BOTH']/fhir:dosageInstruction/fhir:text/@value, '|') = 'Inject 15 Units under the skin 2 (two) times daily.'" />
+        <x:expect label="4. with no sig, own text naming a table cell is carried" test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-CELL-ONLY']/fhir:dosageInstruction/fhir:text/@value = 'Apply to the affected area at night.'" />
+        <x:expect label="5. text is the first element of dosageInstruction" test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-SIG-INT']/fhir:dosageInstruction/fhir:*[1]/local-name() = 'text'" />
+        <x:expect label="6. an administration with a dose carries the sig in dosage.text, with no supportingInformation for it" test="//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MED-SIG-EVN']/fhir:dosage/fhir:text/@value = 'Given once in clinic.' and empty(//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MED-SIG-EVN']/fhir:supportingInformation)" />
+        <x:expect label="6b. an administration with no dose or rate gets no dosage (mad-1), and still no supportingInformation for the sig" test="count(//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MED-SIG-EVN-NODOSE']) = 1 and empty(//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MED-SIG-EVN-NODOSE']/fhir:dosage) and empty(//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MED-SIG-EVN-NODOSE']/fhir:supportingInformation)" />
+        <x:expect label="7. every urn:uuid reference in the bundle resolves to an entry" test="every $r in //fhir:reference/@value[starts-with(., 'urn:uuid:')] satisfies $r = //fhir:entry/fhir:fullUrl/@value" />
+        <x:expect label="8. no dosage text is empty" test="empty(//fhir:text[@value = ''])" />
+    </x:scenario>
 </x:description>

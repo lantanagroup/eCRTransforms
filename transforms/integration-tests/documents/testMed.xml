@@ -90,7 +90,7 @@
         <section>
           <code code="8648-8" codeSystem="2.16.840.1.113883.6.1"/>
           <title>Hospital Course</title>
-          <text><table><tbody><tr ID="med1"><td>Aspirin sig text</td></tr></tbody></table></text>
+          <text><table><tbody><tr ID="med1"><td>Aspirin sig text</td></tr><tr ID="medrow2"><td>Row text</td><td ID="sig1">Take 1 tablet by mouth daily.</td></tr><tr><td ID="sig2">Inject 15 Units under the skin 2 (two) times daily.</td><td ID="cell3">Apply to the affected area at night.</td><td ID="sig4">Given once in clinic.</td></tr></tbody></table></text>
           <!-- 20261125 Claude (RT-A12): a section author that is an organization only, with no time -->
           <author><time nullFlavor="UNK"/><assignedAuthor><id nullFlavor="NA"/><representedOrganization><id root="2.16.840.1.113883.19.5" extension="AUGMENT"/><name>Augmenting Org</name></representedOrganization></assignedAuthor></author>
           <entry>
@@ -106,6 +106,95 @@
               <!-- 20261125 Claude (RT-C5): two Drug Vehicle participants (C-CDA 22.4.24); each becomes a Medication.ingredient -->
               <participant typeCode="CSM"><participantRole classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.24"/><code code="412307009" codeSystem="2.16.840.1.113883.6.96" displayName="Drug vehicle"/><playingEntity classCode="MMAT"><code code="9863" codeSystem="2.16.840.1.113883.6.88"/><name>Sodium chloride</name></playingEntity></participantRole></participant>
               <participant typeCode="CSM"><participantRole classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.24"/><code code="412307009" codeSystem="2.16.840.1.113883.6.96" displayName="Drug vehicle"/><playingEntity classCode="MMAT"><code nullFlavor="UNK"/><name>House diluent</name></playingEntity></participantRole></participant>
+            </substanceAdministration>
+          </entry>
+          <!-- 20261211 Claude (SG decision 2026-12-11, option 1): Medication Free Text Sig (C-CDA 22.4.147). Its text is
+               the dosage text; it is not a supportingInformation reference. MED-SIG-INT: sig and the medication's own
+               text name the same cell. MED-SIG-BOTH: own text names a row, the sig another cell (the sig wins).
+               MED-CELL-ONLY: no sig, own text names a cell. MED-SIG-EVN: an administration with a dose and a sig. MED-SIG-EVN-NODOSE: an
+               administration with a sig and no dose or rate (FHIR allows no dosage, so the text is not carried). -->
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="INT">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="MED-SIG-INT"/>
+              <text><reference value="#sig1"/></text>
+              <statusCode code="active"/>
+              <effectiveTime xsi:type="IVL_TS"><low value="20260726"/></effectiveTime>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/><manufacturedMaterial><code code="161" codeSystem="2.16.840.1.113883.6.88" displayName="acetaminophen"/></manufacturedMaterial></manufacturedProduct></consumable>
+              <entryRelationship typeCode="COMP">
+                <substanceAdministration classCode="SBADM" moodCode="INT">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.147"/>
+                  <code code="76662-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Medication Instructions"/>
+                  <text><reference value="#sig1"/></text>
+                  <consumable><manufacturedProduct><manufacturedLabeledDrug nullFlavor="NA"/></manufacturedProduct></consumable>
+                </substanceAdministration>
+              </entryRelationship>
+            </substanceAdministration>
+          </entry>
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="INT">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="MED-SIG-BOTH"/>
+              <text><reference value="#medrow2"/></text>
+              <statusCode code="active"/>
+              <effectiveTime xsi:type="IVL_TS"><low value="20260726"/></effectiveTime>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/><manufacturedMaterial><code code="161" codeSystem="2.16.840.1.113883.6.88" displayName="acetaminophen"/></manufacturedMaterial></manufacturedProduct></consumable>
+              <entryRelationship typeCode="COMP">
+                <substanceAdministration classCode="SBADM" moodCode="INT">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.147"/>
+                  <code code="76662-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Medication Instructions"/>
+                  <text><reference value="#sig2"/></text>
+                  <consumable><manufacturedProduct><manufacturedLabeledDrug nullFlavor="NA"/></manufacturedProduct></consumable>
+                </substanceAdministration>
+              </entryRelationship>
+            </substanceAdministration>
+          </entry>
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="INT">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="MED-CELL-ONLY"/>
+              <text><reference value="#cell3"/></text>
+              <statusCode code="active"/>
+              <effectiveTime xsi:type="IVL_TS"><low value="20260726"/></effectiveTime>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/><manufacturedMaterial><code code="161" codeSystem="2.16.840.1.113883.6.88" displayName="acetaminophen"/></manufacturedMaterial></manufacturedProduct></consumable>
+              
+            </substanceAdministration>
+          </entry>
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="MED-SIG-EVN"/>
+              
+              <statusCode code="completed"/>
+              <effectiveTime xsi:type="IVL_TS"><low value="20260726"/></effectiveTime>
+              <doseQuantity value="1" unit="mg"/>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/><manufacturedMaterial><code code="161" codeSystem="2.16.840.1.113883.6.88" displayName="acetaminophen"/></manufacturedMaterial></manufacturedProduct></consumable>
+              <entryRelationship typeCode="COMP">
+                <substanceAdministration classCode="SBADM" moodCode="EVN">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.147"/>
+                  <code code="76662-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Medication Instructions"/>
+                  <text><reference value="#sig4"/></text>
+                  <consumable><manufacturedProduct><manufacturedLabeledDrug nullFlavor="NA"/></manufacturedProduct></consumable>
+                </substanceAdministration>
+              </entryRelationship>
+            </substanceAdministration>
+          </entry>
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="MED-SIG-EVN-NODOSE"/>
+              
+              <statusCode code="completed"/>
+              <effectiveTime xsi:type="IVL_TS"><low value="20260726"/></effectiveTime>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/><manufacturedMaterial><code code="161" codeSystem="2.16.840.1.113883.6.88" displayName="acetaminophen"/></manufacturedMaterial></manufacturedProduct></consumable>
+              <entryRelationship typeCode="COMP">
+                <substanceAdministration classCode="SBADM" moodCode="EVN">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.147"/>
+                  <code code="76662-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Medication Instructions"/>
+                  <text><reference value="#sig4"/></text>
+                  <consumable><manufacturedProduct><manufacturedLabeledDrug nullFlavor="NA"/></manufacturedProduct></consumable>
+                </substanceAdministration>
+              </entryRelationship>
             </substanceAdministration>
           </entry>
           <entry>

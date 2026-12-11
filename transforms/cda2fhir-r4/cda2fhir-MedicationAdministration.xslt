@@ -180,7 +180,7 @@
       <!-- 20260803 Claude (item 45/CDAFHIR-020): also skip null-flavored and suppressed children -
            the bundle-entry side drops both, so referencing them dangles (same rule as item 40/41). -->
       <xsl:for-each
-        select="cda:entryRelationship/cda:*[not(@nullFlavor)][not(cda:templateId[key('templates-to-suppress-key', @root)])][not(cda:templateId/@root = '2.16.840.1.113883.10.20.15.2.3.37') and not(cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.19') and not(cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.118')]">
+        select="cda:entryRelationship/cda:*[not(@nullFlavor)][not(cda:templateId[key('templates-to-suppress-key', @root)])][not(cda:templateId/@root = '2.16.840.1.113883.10.20.15.2.3.37') and not(cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.19') and not(cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.118') and not(cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.147')]">
         <supportingInformation>
           <reference value="urn:uuid:{@lcg:uuid}" />
         </supportingInformation>
@@ -314,6 +314,18 @@
       </xsl:variable>
       <xsl:if test="$vDosage/*">
         <dosage>
+          <!-- 20261211 Claude (SG decision 2026-12-11, option 1): the Medication Free Text Sig (C-CDA 22.4.147) is
+               the dosage text. It was listed under supportingInformation with no resource behind it. FHIR
+               requires a dose or rate in MedicationAdministration.dosage (mad-1), so the text is written only
+               when one of them is there; text alone cannot open a dosage. -->
+          <xsl:variable name="vSigText">
+            <xsl:call-template name="get-reference-text">
+              <xsl:with-param name="pTextElement" select="(cda:entryRelationship/cda:substanceAdministration[cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.147']/cda:text)[1]" />
+            </xsl:call-template>
+          </xsl:variable>
+          <xsl:if test="normalize-space($vSigText) and $vDosage/fhir:*[local-name() = 'dose' or starts-with(local-name(), 'rate')]">
+            <text value="{normalize-space($vSigText)}" />
+          </xsl:if>
           <xsl:copy-of select="$vDosage/node()" />
         </dosage>
       </xsl:if>

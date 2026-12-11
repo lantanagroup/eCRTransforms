@@ -58,7 +58,9 @@
            the bundle-entry side drops both (nullFlavor swallow + suppression no-op in
            c-to-fhir-utility.xslt), so referencing them dangles. Same rule as section entries,
            hasMember (item 40) and the wrapper unwraps (item 41). -->
-      <xsl:for-each select="cda:entryRelationship/cda:*[not(@nullFlavor)][not(cda:templateId[key('templates-to-suppress-key', @root)])][not(cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.19']) and not(cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.118']) and not(cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.17'])]">
+      <!-- 20261211 Claude (SG decision 2026-12-11, option 1): also skip the Medication Free Text Sig (22.4.147). No
+           resource is built for it, so the reference dangled; its text is dosageInstruction.text below. -->
+      <xsl:for-each select="cda:entryRelationship/cda:*[not(@nullFlavor)][not(cda:templateId[key('templates-to-suppress-key', @root)])][not(cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.19']) and not(cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.118']) and not(cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.17']) and not(cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.147'])]">
         <supportingInformation>
           <reference value="urn:uuid:{@lcg:uuid}" />
         </supportingInformation>
@@ -99,35 +101,44 @@
            opened dosageInstruction although the timing logic inside handles it) and cda:maxDoseQuantity (a med with
            only a max dose lost its maxDosePerPeriod) -->
       <xsl:if
-        test="cda:text or cda:approachSiteCode or cda:routeCode or (not(cda:doseQuantity/@nullFlavor) and cda:doseQuantity) or cda:rateQuantity[@value or cda:low/@value or cda:high/@value] or cda:effectiveTime[@xsi:type = 'IVL_TS'] or cda:effectiveTime[@operator = 'A'] or cda:effectiveTime[@value] or cda:maxDoseQuantity">
+        test="cda:text or cda:entryRelationship/cda:substanceAdministration[cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.147']/cda:text or cda:approachSiteCode or cda:routeCode or (not(cda:doseQuantity/@nullFlavor) and cda:doseQuantity) or cda:rateQuantity[@value or cda:low/@value or cda:high/@value] or cda:effectiveTime[@xsi:type = 'IVL_TS'] or cda:effectiveTime[@operator = 'A'] or cda:effectiveTime[@value] or cda:maxDoseQuantity">
         <dosageInstruction>
-          <xsl:choose>
-            <xsl:when test="cda:text">
-              <xsl:choose>
-                <xsl:when test="cda:text/cda:reference/@value">
-                  <!-- 20260729 Claude: removed unused $vTest variable -->
-                  <xsl:variable name="vRefValue" select="substring-after(cda:text/cda:reference/@value, '#')" />
-                  <xsl:choose>
-                    <xsl:when test="../../cda:text/cda:table/cda:tbody/cda:tr[@ID = $vRefValue]">
-                      <xsl:variable name="vTextValue">
-                        <xsl:apply-templates select="../../cda:text/cda:table/cda:tbody/cda:tr[@ID = $vRefValue]/cda:td" mode="textRefValue" />
-                      </xsl:variable>
-                      <text>
-                        <xsl:attribute name="value" select="$vTextValue" />
-                      </text>
-                    </xsl:when>
-                  </xsl:choose>
-                </xsl:when>
-                <xsl:otherwise>
-                  <text>
-                    <xsl:attribute name="value">
-                      <xsl:value-of select="cda:text" />
-                    </xsl:attribute>
-                  </text>
-                </xsl:otherwise>
-              </xsl:choose>
-            </xsl:when>
-          </xsl:choose>
+          <!-- text
+               20261211 Claude (SG decision 2026-12-11, option 1): the Medication Free Text Sig (C-CDA 22.4.147, code
+               76662-6) is the dosage text (C-CDA on FHIR: .dosageInstruction.text). It was not read at all. When
+               there is no sig, or it resolves to nothing, the medication's own text is used as before, and a
+               reference that names something other than a table row (for example a cell) is now resolved too
+               (get-reference-text); a row is still read cell by cell as before. No text element when empty. -->
+          <xsl:variable name="vSigText">
+            <xsl:call-template name="get-reference-text">
+              <xsl:with-param name="pTextElement" select="(cda:entryRelationship/cda:substanceAdministration[cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.147']/cda:text)[1]" />
+            </xsl:call-template>
+          </xsl:variable>
+          <xsl:variable name="vOwnText">
+            <xsl:choose>
+              <xsl:when test="cda:text/cda:reference/@value">
+                <!-- 20260729 Claude: removed unused $vTest variable -->
+                <xsl:variable name="vRefValue" select="substring-after(cda:text/cda:reference/@value, '#')" />
+                <xsl:choose>
+                  <xsl:when test="../../cda:text/cda:table/cda:tbody/cda:tr[@ID = $vRefValue]">
+                    <xsl:apply-templates select="../../cda:text/cda:table/cda:tbody/cda:tr[@ID = $vRefValue]/cda:td" mode="textRefValue" />
+                  </xsl:when>
+                  <xsl:otherwise>
+                    <xsl:call-template name="get-reference-text">
+                      <xsl:with-param name="pTextElement" select="cda:text" />
+                    </xsl:call-template>
+                  </xsl:otherwise>
+                </xsl:choose>
+              </xsl:when>
+              <xsl:when test="cda:text">
+                <xsl:value-of select="cda:text" />
+              </xsl:when>
+            </xsl:choose>
+          </xsl:variable>
+          <xsl:variable name="vDosageText" select="if (normalize-space($vSigText)) then normalize-space($vSigText) else string($vOwnText)" />
+          <xsl:if test="normalize-space($vDosageText)">
+            <text value="{$vDosageText}" />
+          </xsl:if>
           <xsl:if test="cda:effectiveTime[@xsi:type = 'IVL_TS'] or cda:effectiveTime[@operator = 'A'] or cda:effectiveTime[@value]">
             <timing>
               <xsl:if test="cda:effectiveTime[@value][not(@operator = 'A')]">

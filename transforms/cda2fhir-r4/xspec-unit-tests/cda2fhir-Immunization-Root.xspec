@@ -50,4 +50,15 @@
         <x:expect label="C3. control: with no translation the data-absent-reason coding stays"
             test="count(//fhir:Immunization[fhir:identifier/fhir:value/@value = 'IMM-CODE-UNK']/fhir:vaccineCode/fhir:coding/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']) = 1" />
     </x:scenario>
+
+    <!-- 20261211 Claude (SG decision 2026-12-11): a null-flavored translation is not carried. -->
+    <x:scenario label="D. a null-flavored translation gives no coding">
+        <x:context href="../../integration-tests/documents/testPerf.xml" />
+        <x:expect label="D1. coded vaccine with a null-flavored translation: the code is the only coding"
+            test="count(//fhir:Immunization[fhir:identifier/fhir:value/@value = 'IMM-TRANSLATION-OTH']/fhir:vaccineCode/fhir:coding) = 1 and //fhir:Immunization[fhir:identifier/fhir:value/@value = 'IMM-TRANSLATION-OTH']/fhir:vaccineCode/fhir:coding/fhir:code/@value = '140'" />
+        <x:expect label="D2. code and translation both null-flavored: one data-absent-reason coding, from the code"
+            test="count(//fhir:Immunization[fhir:identifier/fhir:value/@value = 'IMM-BOTH-NULL']/fhir:vaccineCode/fhir:coding) = 1 and count(//fhir:Immunization[fhir:identifier/fhir:value/@value = 'IMM-BOTH-NULL']/fhir:vaccineCode/fhir:coding/fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']/fhir:valueCode[@value = 'unknown']) = 1" />
+        <x:expect label="D3. no CodeableConcept in the bundle has a coding without a code beside a coding with one"
+            test="count(//fhir:coding[not(fhir:code)][../fhir:coding/fhir:code]) = 0" />
+    </x:scenario>
 </x:description>

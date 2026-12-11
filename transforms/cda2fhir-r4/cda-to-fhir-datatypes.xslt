@@ -1374,7 +1374,12 @@
             <xsl:with-param name="pRequireDataAbsentReason" />
           </xsl:call-template>
         </xsl:variable>
+        <!-- 20261211 Claude (SG decision 2026-12-11): a translation that gives only a data-absent-reason
+             (a null-flavored translation with no code, such as <translation nullFlavor="OTH"/>) is not
+             carried. It says nothing about the concept, and as a coding beside a coded one it made
+             tx.fhir.org fail the CodeableConcept, like the null-flavored code handled below. -->
         <xsl:choose>
+          <xsl:when test="exists($this-translation/fhir:extension) and empty($this-translation/*[not(self::fhir:extension)])" />
           <xsl:when test="$pIncludeCoding = true()">
             <coding>
               <xsl:copy-of select="$this-translation" />

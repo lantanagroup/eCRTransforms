@@ -152,6 +152,27 @@
               <performer><assignedEntity><id root="2.16.840.1.113883.19.80" extension="PERSON-1"/><assignedPerson><name><given>Nora</given><family>Nurse</family></name></assignedPerson></assignedEntity></performer>
             </substanceAdministration>
           </entry>
+          <!-- 20261211 Claude: a coded vaccine with a null-flavored translation, and one where code and translation are both null-flavored -->
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="EVN" negationInd="false">
+              <templateId root="2.16.840.1.113883.10.20.22.4.52" extension="2015-08-01"/>
+              <id root="2.16.840.1.113883.19.5" extension="IMM-TRANSLATION-OTH"/>
+              <statusCode code="completed"/>
+              <effectiveTime value="20260726"/>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.54" extension="2014-06-09"/><manufacturedMaterial><code code="140" codeSystem="2.16.840.1.113883.12.292" displayName="Influenza, seasonal, injectable, preservative free"><translation codeSystem="2.16.840.1.113883.6.88" nullFlavor="OTH"/></code></manufacturedMaterial></manufacturedProduct></consumable>
+              <performer><assignedEntity><id root="2.16.840.1.113883.19.80" extension="PERSON-1"/><assignedPerson><name><given>Nora</given><family>Nurse</family></name></assignedPerson></assignedEntity></performer>
+            </substanceAdministration>
+          </entry>
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="EVN" negationInd="false">
+              <templateId root="2.16.840.1.113883.10.20.22.4.52" extension="2015-08-01"/>
+              <id root="2.16.840.1.113883.19.5" extension="IMM-BOTH-NULL"/>
+              <statusCode code="completed"/>
+              <effectiveTime value="20260726"/>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.54" extension="2014-06-09"/><manufacturedMaterial><code nullFlavor="UNK"><translation nullFlavor="OTH"/></code></manufacturedMaterial></manufacturedProduct></consumable>
+              <performer><assignedEntity><id root="2.16.840.1.113883.19.80" extension="PERSON-1"/><assignedPerson><name><given>Nora</given><family>Nurse</family></name></assignedPerson></assignedEntity></performer>
+            </substanceAdministration>
+          </entry>
         </section>
       </component>
       <component>

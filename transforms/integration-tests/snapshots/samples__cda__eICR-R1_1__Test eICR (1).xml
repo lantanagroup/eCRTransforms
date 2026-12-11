@@ -17457,11 +17457,6 @@
                   <code value="840546002"/>
                   <display value="Exposure to SARS-CoV-2 (event)"/>
                </coding>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
             </code>
             <subject>
                <reference value="urn:uuid:UUID002"/>

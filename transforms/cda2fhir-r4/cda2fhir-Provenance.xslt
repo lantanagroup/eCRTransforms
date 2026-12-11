@@ -235,9 +235,13 @@
                   <reference value="urn:uuid:{cda:assignedEntity/@lcg:uuid}" />
                 </xsl:when>
                 <xsl:when test="self::cda:informant">
+                  <!-- 20261211 Claude (SG decision 2026-12-11, option 1): was get-informant-uuid, which returns
+                       nothing for an assignedEntity with only ids, so who was the empty "urn:uuid:". Same
+                       routing as the document-level informant (RT-A10): person, organization only, ids only
+                       (the identifier-only Practitioner) or relatedEntity. -->
                   <xsl:variable name="vInformantUUID">
-                    <xsl:call-template name="get-informant-uuid">
-                      <xsl:with-param name="pInformant" select="." />
+                    <xsl:call-template name="get-participation-uuid">
+                      <xsl:with-param name="pParticipation" select="." />
                     </xsl:call-template>
                   </xsl:variable>
                   <reference value="urn:uuid:{$vInformantUUID}" />

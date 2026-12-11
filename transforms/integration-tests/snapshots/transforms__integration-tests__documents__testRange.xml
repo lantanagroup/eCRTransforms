@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 227-->
+<!--Element count: 239-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -857,6 +857,28 @@
       </resource>
    </entry>
    <entry>
+      <fullUrl value="urn:uuid:UUID028"/>
+      <resource>
+         <Provenance>
+            <target>
+               <reference value="urn:uuid:UUID019"/>
+            </target>
+            <recorded value="2026-07-27T10:30:00+10:00"/>
+            <agent>
+               <type>
+                  <coding>
+                     <system value="http://terminology.hl7.org/CodeSystem/provenance-participant-type"/>
+                     <code value="informant"/>
+                  </coding>
+               </type>
+               <who>
+                  <reference value="urn:uuid:UUID029"/>
+               </who>
+            </agent>
+         </Provenance>
+      </resource>
+   </entry>
+   <entry>
       <fullUrl value="urn:uuid:UUID020"/>
       <resource>
          <Observation>
@@ -900,6 +922,28 @@
       </resource>
    </entry>
    <entry>
+      <fullUrl value="urn:uuid:UUID030"/>
+      <resource>
+         <Provenance>
+            <target>
+               <reference value="urn:uuid:UUID020"/>
+            </target>
+            <recorded value="2026-07-27T10:30:00+10:00"/>
+            <agent>
+               <type>
+                  <coding>
+                     <system value="http://terminology.hl7.org/CodeSystem/provenance-participant-type"/>
+                     <code value="informant"/>
+                  </coding>
+               </type>
+               <who>
+                  <reference value="urn:uuid:UUID029"/>
+               </who>
+            </agent>
+         </Provenance>
+      </resource>
+   </entry>
+   <entry>
       <fullUrl value="urn:uuid:UUID021"/>
       <resource>
          <Observation>
@@ -940,6 +984,28 @@
                </high>
             </referenceRange>
          </Observation>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID031"/>
+      <resource>
+         <Provenance>
+            <target>
+               <reference value="urn:uuid:UUID021"/>
+            </target>
+            <recorded value="2026-07-27T10:30:00+10:00"/>
+            <agent>
+               <type>
+                  <coding>
+                     <system value="http://terminology.hl7.org/CodeSystem/provenance-participant-type"/>
+                     <code value="informant"/>
+                  </coding>
+               </type>
+               <who>
+                  <reference value="urn:uuid:UUID032"/>
+               </who>
+            </agent>
+         </Provenance>
       </resource>
    </entry>
    <entry>
@@ -1171,6 +1237,50 @@
                <text value="No reference range supplied"/>
             </referenceRange>
          </Observation>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID029"/>
+      <resource>
+         <Practitioner>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
+            </meta>
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/organizer[cda:id[@root="2.16.840.1.113883.19.5"][@extension="RR-PANEL"]]/component/observation[cda:id[@root="2.16.840.1.113883.19.5"][@extension="RR-IVL-PQ"]]/informant/assignedEntity[cda:id[@root="2.16.840.1.113883.19.5"][@extension="INF-IDONLY-1"]]-->
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="INF-IDONLY-1"/>
+            </identifier>
+            <name>
+               <family>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                     <valueCode value="unknown"/>
+                  </extension>
+               </family>
+            </name>
+         </Practitioner>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID032"/>
+      <resource>
+         <Practitioner>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
+            </meta>
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/organizer[cda:id[@root="2.16.840.1.113883.19.5"][@extension="RR-PANEL"]]/component/observation[cda:id[@root="2.16.840.1.113883.19.5"][@extension="RR-IVL-INT"]]/informant/assignedEntity[cda:id[@root="2.16.840.1.113883.19.5"][@extension="INF-IDONLY-2"]]-->
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="INF-IDONLY-2"/>
+            </identifier>
+            <name>
+               <family>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                     <valueCode value="unknown"/>
+                  </extension>
+               </family>
+            </name>
+         </Practitioner>
       </resource>
    </entry>
 </Bundle>

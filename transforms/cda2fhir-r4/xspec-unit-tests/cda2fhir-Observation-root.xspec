@@ -1322,4 +1322,22 @@
             <x:expect label="AD2a. dataAbsentReason, no value[x]" test="exists(fhir:Observation/fhir:dataAbsentReason) and empty(fhir:Observation/fhir:valueQuantity) and empty(fhir:Observation/fhir:valueInteger)" />
         </x:scenario>
     </x:scenario>
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): an informant on an entry whose assignedEntity has only
+         an id (and a code) got a Provenance whose agent.who was the empty reference "urn:uuid:". The ids-only
+         rule that document-level informants, authors and performers already had now applies: an identifier-only
+         Practitioner, shared by informants with the same id. Whole-pipeline test on testRange.xml. -->
+    <x:scenario label="an informant on a result with only an id gets an identifier-only Practitioner">
+        <x:context href="../../integration-tests/documents/testRange.xml" />
+        <x:expect label="1. no reference in the bundle is the empty urn:uuid:" test="empty(//fhir:reference[@value = 'urn:uuid:'])" />
+        <x:expect label="2. the informant Provenance points at the Practitioner with the informant's id"
+            test="count(//fhir:Provenance[fhir:agent/fhir:type/fhir:coding/fhir:code/@value = 'informant'][fhir:target/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Observation/fhir:identifier/fhir:value/@value = 'RR-IVL-PQ']/fhir:fullUrl/@value]) = 1 and //fhir:Provenance[fhir:agent/fhir:type/fhir:coding/fhir:code/@value = 'informant'][fhir:target/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Observation/fhir:identifier/fhir:value/@value = 'RR-IVL-PQ']/fhir:fullUrl/@value]/fhir:agent/fhir:who/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Practitioner/fhir:identifier/fhir:value/@value = 'INF-IDONLY-1']/fhir:fullUrl/@value" />
+        <x:expect label="3. two informants with the same id share one Practitioner"
+            test="count(//fhir:Practitioner[fhir:identifier/fhir:value/@value = 'INF-IDONLY-1']) = 1 and //fhir:Provenance[fhir:agent/fhir:type/fhir:coding/fhir:code/@value = 'informant'][fhir:target/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Observation/fhir:identifier/fhir:value/@value = 'RR-IVL-REAL']/fhir:fullUrl/@value]/fhir:agent/fhir:who/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Practitioner/fhir:identifier/fhir:value/@value = 'INF-IDONLY-1']/fhir:fullUrl/@value" />
+        <x:expect label="4. a different id gets its own Practitioner"
+            test="count(//fhir:Practitioner[fhir:identifier/fhir:value/@value = 'INF-IDONLY-2']) = 1 and //fhir:Provenance[fhir:agent/fhir:type/fhir:coding/fhir:code/@value = 'informant'][fhir:target/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Observation/fhir:identifier/fhir:value/@value = 'RR-IVL-INT']/fhir:fullUrl/@value]/fhir:agent/fhir:who/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Practitioner/fhir:identifier/fhir:value/@value = 'INF-IDONLY-2']/fhir:fullUrl/@value" />
+        <x:expect label="5. the Practitioner has the identifier and a data-absent family name, nothing else"
+            test="string-join(//fhir:Practitioner[fhir:identifier/fhir:value/@value = 'INF-IDONLY-1']/fhir:*/local-name(), ' ') = 'meta identifier name' and //fhir:Practitioner[fhir:identifier/fhir:value/@value = 'INF-IDONLY-1']/fhir:name/fhir:family/fhir:extension/fhir:valueCode/@value = 'unknown'" />
+        <x:expect label="6. every urn:uuid reference in the bundle resolves to an entry"
+            test="every $r in //fhir:reference/@value[starts-with(., 'urn:uuid:')] satisfies $r = //fhir:entry/fhir:fullUrl/@value" />
+    </x:scenario>
 </x:description>

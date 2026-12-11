@@ -107,6 +107,9 @@
                   <statusCode code="completed"/>
                   <effectiveTime value="20260726"/>
                   <value xsi:type="PQ" value="4.1" unit="mmol/L"/>
+                  <!-- 20261211 Claude (SG decision 2026-12-11, option 1): an informant on a result with only an id and a code. It gets an
+                       identifier-only Practitioner, shared by informants with the same id; Provenance.agent.who resolves. -->
+                  <informant><assignedEntity><id root="2.16.840.1.113883.19.5" extension="INF-IDONLY-1"/><code code="13" codeSystem="2.16.840.1.113883.19.5.99"/></assignedEntity></informant>
                   <referenceRange><observationRange><text>normal adult</text><value xsi:type="IVL_PQ"><low value="3.5" unit="mmol/L"/><high value="5.0" unit="mmol/L"/></value></observationRange></referenceRange>
                 </observation>
               </component>
@@ -118,6 +121,7 @@
                   <statusCode code="completed"/>
                   <effectiveTime value="20260726"/>
                   <value xsi:type="REAL" value="4.1"/>
+                  <informant><assignedEntity><id root="2.16.840.1.113883.19.5" extension="INF-IDONLY-1"/><code code="13" codeSystem="2.16.840.1.113883.19.5.99"/></assignedEntity></informant>
                   <referenceRange><observationRange><value xsi:type="IVL_REAL"><low value="3.5"/><high value="5.0"/></value></observationRange></referenceRange>
                 </observation>
               </component>
@@ -129,6 +133,7 @@
                   <statusCode code="completed"/>
                   <effectiveTime value="20260726"/>
                   <value xsi:type="REAL" value="4.1"/>
+                  <informant><assignedEntity><id root="2.16.840.1.113883.19.5" extension="INF-IDONLY-2"/><code code="13" codeSystem="2.16.840.1.113883.19.5.99"/></assignedEntity></informant>
                   <referenceRange><observationRange><value xsi:type="IVL_INT"><low value="1"/><high value="5"/></value></observationRange></referenceRange>
                 </observation>
               </component>

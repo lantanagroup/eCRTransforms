@@ -64,8 +64,11 @@ limitations under the License.
          They share the performers' rule that participants with the same id get one Practitioner.
          20261211 Claude (SG decision 2026-12-11, option 2): the performers' rule now holds for authors too. An
          assignedAuthor whose ids are ALL null-flavored is left alone (it used to get a Practitioner made only
-         of data-absent-reasons); nothing references it (lcg:participation-is-empty). -->
-    <xsl:template match="cda:assignedAuthor[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())]/@lcg:uuid | cda:performer/cda:assignedEntity[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())]/@lcg:uuid | /cda:ClinicalDocument/cda:*[self::cda:legalAuthenticator or self::cda:authenticator or self::cda:dataEnterer or self::cda:informant]/cda:assignedEntity[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())]/@lcg:uuid" mode="update-referenced-actor-uuids">
+         of data-absent-reasons); nothing references it (lcg:participation-is-empty).
+         20261211 Claude (SG decision 2026-12-11, option 1): and to a hollow assignedEntity of an informant on an
+         entry (for example a Result Observation informant with only an id and a code), whose Provenance
+         agent.who was the empty reference "urn:uuid:". Same rule: one Practitioner per id. -->
+    <xsl:template match="cda:assignedAuthor[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())]/@lcg:uuid | cda:performer/cda:assignedEntity[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())]/@lcg:uuid | /cda:ClinicalDocument/cda:*[self::cda:legalAuthenticator or self::cda:authenticator or self::cda:dataEnterer or self::cda:informant]/cda:assignedEntity[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())]/@lcg:uuid | cda:informant[not(parent::cda:ClinicalDocument)]/cda:assignedEntity[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())]/@lcg:uuid" mode="update-referenced-actor-uuids">
         <!-- get author id we need to match -->
         <xsl:variable name="vAuthorIdRoot">
             <!-- can only match one -->
@@ -127,7 +130,7 @@ limitations under the License.
                 <xsl:variable name="vSelf" select="parent::*" />
                 <xsl:variable name="vFirstSameId" select="
                         if ($vSelf/self::cda:assignedEntity) then
-                            ((//cda:performer/cda:assignedEntity | /cda:ClinicalDocument/cda:*[self::cda:legalAuthenticator or self::cda:authenticator or self::cda:dataEnterer or self::cda:informant]/cda:assignedEntity)[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())][string(cda:id[1]/@root) = string($vAuthorIdRoot)][string(cda:id[1]/@extension) = string($vAuthorIdExtension)])[1]
+                            ((//cda:performer/cda:assignedEntity | //cda:informant/cda:assignedEntity | /cda:ClinicalDocument/cda:*[self::cda:legalAuthenticator or self::cda:authenticator or self::cda:dataEnterer or self::cda:informant]/cda:assignedEntity)[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())][string(cda:id[1]/@root) = string($vAuthorIdRoot)][string(cda:id[1]/@extension) = string($vAuthorIdExtension)])[1]
                         else
                             $vSelf" />
                 <xsl:choose>

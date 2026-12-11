@@ -14,6 +14,8 @@
   <templateToSuppress templateIdRoot="2.16.840.1.113883.10.20.22.4.53" />
   <templateToSuppress templateIdRoot="2.16.840.1.113883.10.20.22.4.418" />
   <templateToSuppress templateIdRoot="2.16.840.1.113883.10.20.22.4.419" />
+  <!-- 20261212 Claude (SG decision 2026-12-12): Rank (QRDA). On an encounter diagnosis it is Encounter.diagnosis.rank; no Observation. -->
+  <templateToSuppress templateIdRoot="2.16.840.1.113883.10.20.24.3.166" />
   <templateToSuppress templateIdRoot="2.16.840.1.113883.10.20.22.4.219" />
   <templateToSuppress templateIdRoot="2.16.840.1.113883.10.20.22.4.216" />
   <templateToSuppress templateIdRoot="2.16.840.1.113883.10.20.22.4.215" />

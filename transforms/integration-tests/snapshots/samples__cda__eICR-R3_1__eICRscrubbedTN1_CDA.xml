@@ -2571,11 +2571,14 @@
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01-->
                <reference value="urn:uuid:UUID046"/>
             </hasMember>
+            <hasMember><!--1.2.840.114350.1.72.3.4-->
+               <reference value="urn:uuid:UUID047"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID047"/>
+      <fullUrl value="urn:uuid:UUID048"/>
       <resource>
          <Organization>
             <meta>
@@ -2613,7 +2616,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID048"/>
+      <fullUrl value="urn:uuid:UUID049"/>
       <resource>
          <Organization>
             <meta>
@@ -2669,7 +2672,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID049"/>
+      <fullUrl value="urn:uuid:UUID050"/>
       <resource>
          <Provenance>
             <target>
@@ -2684,14 +2687,14 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID047"/>
+                  <reference value="urn:uuid:UUID048"/>
                </who>
             </agent>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID050"/>
+      <fullUrl value="urn:uuid:UUID051"/>
       <resource>
          <Provenance>
             <target>
@@ -2706,7 +2709,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID048"/>
+                  <reference value="urn:uuid:UUID049"/>
                </who>
             </agent>
          </Provenance>
@@ -2786,7 +2789,7 @@
             </subject>
             <effectiveDateTime value="2023-07-25T17:54:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID051"/>
+               <reference value="urn:uuid:UUID052"/>
             </performer>
             <valueString value="See specific Titer order"/>
             <note>
@@ -2796,7 +2799,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID051"/>
+      <fullUrl value="urn:uuid:UUID052"/>
       <resource>
          <Organization>
             <meta>
@@ -2823,7 +2826,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID052"/>
+      <fullUrl value="urn:uuid:UUID047"/>
       <resource><!--Processing as generic observation: 1.2.840.114350.1.72.3.4:-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:1.2.840.114350.1.72.3.4-->
@@ -2909,11 +2912,14 @@
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01-->
                <reference value="urn:uuid:UUID056"/>
             </hasMember>
+            <hasMember><!--1.2.840.114350.1.72.3.4-->
+               <reference value="urn:uuid:UUID057"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID057"/>
+      <fullUrl value="urn:uuid:UUID058"/>
       <resource>
          <Organization>
             <meta>
@@ -2951,7 +2957,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID058"/>
+      <fullUrl value="urn:uuid:UUID059"/>
       <resource>
          <Organization>
             <meta>
@@ -3007,7 +3013,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID059"/>
+      <fullUrl value="urn:uuid:UUID060"/>
       <resource>
          <Provenance>
             <target>
@@ -3022,14 +3028,14 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID057"/>
+                  <reference value="urn:uuid:UUID058"/>
                </who>
             </agent>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID060"/>
+      <fullUrl value="urn:uuid:UUID061"/>
       <resource>
          <Provenance>
             <target>
@@ -3044,7 +3050,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID058"/>
+                  <reference value="urn:uuid:UUID059"/>
                </who>
             </agent>
          </Provenance>
@@ -3125,7 +3131,7 @@
             </subject>
             <effectiveDateTime value="2023-07-25T17:55:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID061"/>
+               <reference value="urn:uuid:UUID062"/>
             </performer>
             <valueString value="Current Titer &gt;1024"/>
             <note>
@@ -3135,7 +3141,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID061"/>
+      <fullUrl value="urn:uuid:UUID062"/>
       <resource>
          <Organization>
             <meta>
@@ -3193,7 +3199,7 @@
             </subject>
             <effectiveDateTime value="2023-07-25T17:55:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID062"/>
+               <reference value="urn:uuid:UUID063"/>
             </performer>
             <valueString value="Previous Titer 1024"/>
             <note>
@@ -3203,7 +3209,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID062"/>
+      <fullUrl value="urn:uuid:UUID063"/>
       <resource>
          <Organization>
             <meta>
@@ -3230,7 +3236,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID063"/>
+      <fullUrl value="urn:uuid:UUID057"/>
       <resource><!--Processing as generic observation: 1.2.840.114350.1.72.3.4:-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:1.2.840.114350.1.72.3.4-->
@@ -3313,11 +3319,14 @@
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01-->
                <reference value="urn:uuid:UUID066"/>
             </hasMember>
+            <hasMember><!--1.2.840.114350.1.72.3.4-->
+               <reference value="urn:uuid:UUID067"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID067"/>
+      <fullUrl value="urn:uuid:UUID068"/>
       <resource>
          <Organization>
             <meta>
@@ -3355,7 +3364,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID068"/>
+      <fullUrl value="urn:uuid:UUID069"/>
       <resource>
          <Organization>
             <meta>
@@ -3411,7 +3420,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID069"/>
+      <fullUrl value="urn:uuid:UUID070"/>
       <resource>
          <Provenance>
             <target>
@@ -3426,14 +3435,14 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID067"/>
+                  <reference value="urn:uuid:UUID068"/>
                </who>
             </agent>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID070"/>
+      <fullUrl value="urn:uuid:UUID071"/>
       <resource>
          <Provenance>
             <target>
@@ -3448,7 +3457,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID068"/>
+                  <reference value="urn:uuid:UUID069"/>
                </who>
             </agent>
          </Provenance>
@@ -3528,7 +3537,7 @@
             </subject>
             <effectiveDateTime value="2023-10-13T14:31:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID071"/>
+               <reference value="urn:uuid:UUID072"/>
             </performer>
             <valueString value="Negative"/>
             <note>
@@ -3538,7 +3547,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID071"/>
+      <fullUrl value="urn:uuid:UUID072"/>
       <resource>
          <Organization>
             <meta>
@@ -3565,7 +3574,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID072"/>
+      <fullUrl value="urn:uuid:UUID067"/>
       <resource><!--Processing as generic observation: 1.2.840.114350.1.72.3.4:-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:1.2.840.114350.1.72.3.4-->
@@ -3651,11 +3660,14 @@
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--1.2.840.114350.1.72.3.3-->
                <reference value="urn:uuid:UUID075"/>
             </hasMember>
+            <hasMember><!--1.2.840.114350.1.72.3.4-->
+               <reference value="urn:uuid:UUID076"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID076"/>
+      <fullUrl value="urn:uuid:UUID077"/>
       <resource>
          <Organization>
             <meta>
@@ -3701,7 +3713,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID077"/>
+      <fullUrl value="urn:uuid:UUID078"/>
       <resource>
          <Organization>
             <meta>
@@ -3733,16 +3745,16 @@
             <meta>
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
             </meta>
-            <!--/ClinicalDocument[cda:id[@root="2.16.840.1.113883.19.9914.93"]]/component/structuredBody/component/section[cda:id[@root="UUID078"]]/entry/organizer[cda:id[@root="2.16.840.1.113883.19.4489.14"][@extension="6530651"]]/performer/assignedEntity[cda:id[@root="2.16.840.1.113883.4.7"][@extension="28D5549257"]]-->
+            <!--/ClinicalDocument[cda:id[@root="2.16.840.1.113883.19.9914.93"]]/component/structuredBody/component/section[cda:id[@root="UUID079"]]/entry/organizer[cda:id[@root="2.16.840.1.113883.19.4489.14"][@extension="6530651"]]/performer/assignedEntity[cda:id[@root="2.16.840.1.113883.4.7"][@extension="28D5549257"]]-->
             <identifier>
                <system value="urn:oid:2.16.840.1.113883.4.7"/>
                <value value="28D5549257"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID079"/>
+               <reference value="urn:uuid:UUID080"/>
             </practitioner>
             <organization>
-               <reference value="urn:uuid:UUID080"/>
+               <reference value="urn:uuid:UUID081"/>
             </organization>
             <telecom>
                <system value="other"/>
@@ -3756,7 +3768,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID079"/>
+      <fullUrl value="urn:uuid:UUID080"/>
       <resource>
          <Practitioner>
             <meta>
@@ -3786,7 +3798,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID080"/>
+      <fullUrl value="urn:uuid:UUID081"/>
       <resource>
          <Organization>
             <meta>
@@ -3808,7 +3820,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID081"/>
+      <fullUrl value="urn:uuid:UUID082"/>
       <resource>
          <Provenance>
             <target>
@@ -3823,14 +3835,14 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID076"/>
+                  <reference value="urn:uuid:UUID077"/>
                </who>
             </agent>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID082"/>
+      <fullUrl value="urn:uuid:UUID083"/>
       <resource>
          <Provenance>
             <target>
@@ -3845,7 +3857,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID077"/>
+                  <reference value="urn:uuid:UUID078"/>
                </who>
             </agent>
          </Provenance>
@@ -3920,7 +3932,7 @@
             </subject>
             <effectiveDateTime value="2024-06-19T14:00:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID083"/>
+               <reference value="urn:uuid:UUID084"/>
             </performer>
             <valueCodeableConcept>
                <coding>
@@ -3949,7 +3961,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID083"/>
+      <fullUrl value="urn:uuid:UUID084"/>
       <resource>
          <Organization>
             <meta>
@@ -4009,7 +4021,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID084"/>
+      <fullUrl value="urn:uuid:UUID076"/>
       <resource><!--Processing as generic observation: 1.2.840.114350.1.72.3.4:-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:1.2.840.114350.1.72.3.4-->

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 248-->
+<!--Element count: 264-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -169,11 +169,11 @@
                   <status value="additional"/>
                   <div xmlns="http://www.w3.org/1999/xhtml">Exposures</div>
                </text>
-               <!--2.16.840.1.113883.10.20.15.2.3.52:2021-01-01-->
+               <!--2.16.840.1.113883.10.20.22.4.109-->
                <entry>
                   <reference value="urn:uuid:UUID008"/>
                </entry>
-               <!--2.16.840.1.113883.10.20.15.2.3.52:2021-01-01-->
+               <!--2.16.840.1.113883.10.20.22.4.109-->
                <entry>
                   <reference value="urn:uuid:UUID009"/>
                </entry>
@@ -193,29 +193,37 @@
                <entry>
                   <reference value="urn:uuid:UUID013"/>
                </entry>
-               <!--2.16.840.1.113883.10.20.15.2.3.1:2022-05-01-->
+               <!--2.16.840.1.113883.10.20.15.2.3.52:2021-01-01-->
                <entry>
                   <reference value="urn:uuid:UUID014"/>
                </entry>
-               <!--2.16.840.1.113883.10.20.15.2.3.1:2022-05-01-->
+               <!--2.16.840.1.113883.10.20.15.2.3.52:2021-01-01-->
                <entry>
                   <reference value="urn:uuid:UUID015"/>
                </entry>
-               <!--2.16.840.1.113883.10.20.22.4.72-->
+               <!--2.16.840.1.113883.10.20.15.2.3.1:2022-05-01-->
                <entry>
                   <reference value="urn:uuid:UUID016"/>
                </entry>
-               <!--2.16.840.1.113883.10.20.22.4.72-->
+               <!--2.16.840.1.113883.10.20.15.2.3.1:2022-05-01-->
                <entry>
                   <reference value="urn:uuid:UUID017"/>
                </entry>
-               <!--2.16.840.1.113883.10.20.15.2.3.52:2021-01-01-->
+               <!--2.16.840.1.113883.10.20.22.4.72-->
                <entry>
                   <reference value="urn:uuid:UUID018"/>
                </entry>
-               <!--2.16.840.1.113883.10.20.15.2.3.52:2021-01-01-->
+               <!--2.16.840.1.113883.10.20.22.4.72-->
                <entry>
                   <reference value="urn:uuid:UUID019"/>
+               </entry>
+               <!--2.16.840.1.113883.10.20.15.2.3.52:2021-01-01-->
+               <entry>
+                  <reference value="urn:uuid:UUID020"/>
+               </entry>
+               <!--2.16.840.1.113883.10.20.15.2.3.52:2021-01-01-->
+               <entry>
+                  <reference value="urn:uuid:UUID021"/>
                </entry>
             </section>
             <section>
@@ -274,7 +282,7 @@
                   <div xmlns="http://www.w3.org/1999/xhtml">No information</div>
                </text>
                <entry>
-                  <reference value="urn:uuid:UUID020"/>
+                  <reference value="urn:uuid:UUID022"/>
                </entry>
             </section>
             <section>
@@ -291,7 +299,7 @@
                   <div xmlns="http://www.w3.org/1999/xhtml">No information</div>
                </text>
                <entry>
-                  <reference value="urn:uuid:UUID021"/>
+                  <reference value="urn:uuid:UUID023"/>
                </entry>
             </section>
             <section>
@@ -402,13 +410,13 @@
                </language>
             </communication>
             <managingOrganization>
-               <reference value="urn:uuid:UUID022"/>
+               <reference value="urn:uuid:UUID024"/>
             </managingOrganization>
          </Patient>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID022"/>
+      <fullUrl value="urn:uuid:UUID024"/>
       <resource>
          <Organization>
             <meta>
@@ -434,7 +442,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID023"/>
+      <fullUrl value="urn:uuid:UUID025"/>
       <resource>
          <Patient>
             <text>
@@ -457,7 +465,7 @@
             <birthDate value="1955-03-15"/>
             <link>
                <other>
-                  <reference value="urn:uuid:UUID024"/>
+                  <reference value="urn:uuid:UUID026"/>
                </other>
                <type value="seealso"/>
             </link>
@@ -465,7 +473,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID024"/>
+      <fullUrl value="urn:uuid:UUID026"/>
       <resource>
          <RelatedPerson>
             <identifier>
@@ -525,17 +533,17 @@
             </period>
             <location>
                <location>
-                  <reference value="urn:uuid:UUID025"/>
+                  <reference value="urn:uuid:UUID027"/>
                </location>
             </location>
             <serviceProvider>
-               <reference value="urn:uuid:UUID026"/>
+               <reference value="urn:uuid:UUID028"/>
             </serviceProvider>
          </Encounter>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID025"/>
+      <fullUrl value="urn:uuid:UUID027"/>
       <resource>
          <Location>
             <meta>
@@ -561,13 +569,13 @@
                <postalCode value="02101"/>
             </address>
             <managingOrganization>
-               <reference value="urn:uuid:UUID026"/>
+               <reference value="urn:uuid:UUID028"/>
             </managingOrganization>
          </Location>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID026"/>
+      <fullUrl value="urn:uuid:UUID028"/>
       <resource>
          <Organization>
             <meta>
@@ -602,7 +610,7 @@
                <value value="1111111111"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID027"/>
+               <reference value="urn:uuid:UUID029"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -616,7 +624,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID027"/>
+      <fullUrl value="urn:uuid:UUID029"/>
       <resource>
          <Practitioner>
             <meta>
@@ -660,7 +668,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID028"/>
+      <fullUrl value="urn:uuid:UUID030"/>
       <resource>
          <DocumentReference><!--DocumentReference.masterIdentifier = ClinicalDocument/id-->
             <masterIdentifier>
@@ -691,7 +699,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID029"/>
+      <fullUrl value="urn:uuid:UUID031"/>
       <resource>
          <Provenance>
             <target>
@@ -713,7 +721,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID030"/>
+      <fullUrl value="urn:uuid:UUID032"/>
       <resource>
          <Provenance>
             <target>
@@ -728,14 +736,14 @@
             <entity>
                <role value="derivation"/>
                <what>
-                  <reference value="urn:uuid:UUID028"/>
+                  <reference value="urn:uuid:UUID030"/>
                </what>
             </entity>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID020"/>
+      <fullUrl value="urn:uuid:UUID022"/>
       <resource>
          <Condition>
             <meta>
@@ -759,7 +767,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID021"/>
+      <fullUrl value="urn:uuid:UUID023"/>
       <resource>
          <Observation>
             <meta>
@@ -836,6 +844,74 @@
    </entry>
    <entry>
       <fullUrl value="urn:uuid:UUID008"/>
+      <resource><!--Characteristics of Home Environment-->
+         <Observation>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-characteristics-of-home-environment"/>
+               <!--CDA templateId: urn:hl7ii:2.16.840.1.113883.10.20.22.4.109-->
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="HOME-NODISPLAY"/>
+            </identifier>
+            <status value="final"/>
+            <code>
+               <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="75274-1"/>
+                  <display value="Characteristics of residence"/>
+               </coding>
+            </code>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <effectiveDateTime value="2026-07-20"/>
+            <valueCodeableConcept>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <code value="32911000"/>
+                  <display value="Homeless"/>
+               </coding>
+            </valueCodeableConcept>
+         </Observation>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID009"/>
+      <resource><!--Characteristics of Home Environment-->
+         <Observation>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-characteristics-of-home-environment"/>
+               <!--CDA templateId: urn:hl7ii:2.16.840.1.113883.10.20.22.4.109-->
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="HOME-OTHERDISPLAY"/>
+            </identifier>
+            <status value="final"/>
+            <code>
+               <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="75274-1"/>
+                  <display value="Characteristics of residence"/>
+               </coding>
+            </code>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <effectiveDateTime value="2026-07-20"/>
+            <valueCodeableConcept>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <code value="32911000"/>
+                  <display value="Homeless"/>
+               </coding>
+            </valueCodeableConcept>
+         </Observation>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID010"/>
       <resource><!--Exposure/Contact Information Observation-->
          <Observation>
             <meta>
@@ -880,7 +956,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID009"/>
+      <fullUrl value="urn:uuid:UUID011"/>
       <resource><!--Exposure/Contact Information Observation-->
          <Observation>
             <meta>
@@ -922,7 +998,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID010"/>
+      <fullUrl value="urn:uuid:UUID012"/>
       <resource><!--Exposure/Contact Information Observation-->
          <Observation>
             <meta>
@@ -976,7 +1052,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID011"/>
+      <fullUrl value="urn:uuid:UUID013"/>
       <resource><!--Exposure/Contact Information Observation-->
          <Observation>
             <meta>
@@ -1020,7 +1096,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID012"/>
+      <fullUrl value="urn:uuid:UUID014"/>
       <resource><!--Exposure/Contact Information Observation-->
          <Observation>
             <meta>
@@ -1057,7 +1133,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID013"/>
+      <fullUrl value="urn:uuid:UUID015"/>
       <resource><!--Exposure/Contact Information Observation-->
          <Observation>
             <meta>
@@ -1095,7 +1171,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID014"/>
+      <fullUrl value="urn:uuid:UUID016"/>
       <resource><!--Travel History-->
          <Observation>
             <meta>
@@ -1122,7 +1198,7 @@
                <end value="2026-07-10"/>
             </effectivePeriod>
             <hasMember>
-               <reference value="urn:uuid:UUID018"/>
+               <reference value="urn:uuid:UUID020"/>
             </hasMember>
             <component><!--Travel History Address Extension-->
                <extension url="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-address-extension">
@@ -1144,7 +1220,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID018"/>
+      <fullUrl value="urn:uuid:UUID020"/>
       <resource><!--Exposure/Contact Information Observation-->
          <Observation>
             <meta>
@@ -1182,7 +1258,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID015"/>
+      <fullUrl value="urn:uuid:UUID017"/>
       <resource><!--Travel History-->
          <Observation>
             <meta>
@@ -1209,7 +1285,7 @@
                <end value="2026-07-10"/>
             </effectivePeriod>
             <hasMember>
-               <reference value="urn:uuid:UUID019"/>
+               <reference value="urn:uuid:UUID021"/>
             </hasMember>
             <component><!--Travel History Address Extension-->
                <extension url="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-address-extension">
@@ -1231,7 +1307,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID019"/>
+      <fullUrl value="urn:uuid:UUID021"/>
       <resource><!--Exposure/Contact Information Observation-->
          <Observation>
             <meta>
@@ -1269,7 +1345,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID016"/>
+      <fullUrl value="urn:uuid:UUID018"/>
       <resource><!--C-CDACaregiver Characteristics-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:2.16.840.1.113883.10.20.22.4.72-->
@@ -1288,7 +1364,7 @@
                <reference value="urn:uuid:UUID003"/>
             </subject>
             <focus>
-               <reference value="urn:uuid:UUID031"/>
+               <reference value="urn:uuid:UUID033"/>
             </focus>
             <effectiveDateTime value="2026-07-20"/>
             <valueCodeableConcept>
@@ -1302,7 +1378,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID031"/>
+      <fullUrl value="urn:uuid:UUID033"/>
       <resource>
          <RelatedPerson><!--cda:participant (CAREGIVER)-->
             <patient>
@@ -1338,7 +1414,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID017"/>
+      <fullUrl value="urn:uuid:UUID019"/>
       <resource><!--C-CDACaregiver Characteristics-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:2.16.840.1.113883.10.20.22.4.72-->
@@ -1357,7 +1433,7 @@
                <reference value="urn:uuid:UUID003"/>
             </subject>
             <focus>
-               <reference value="urn:uuid:UUID032"/>
+               <reference value="urn:uuid:UUID034"/>
             </focus>
             <effectiveDateTime value="2026-07-20"/>
             <valueCodeableConcept>
@@ -1371,7 +1447,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID032"/>
+      <fullUrl value="urn:uuid:UUID034"/>
       <resource>
          <RelatedPerson><!--cda:participant (CAREGIVER)-->
             <patient>

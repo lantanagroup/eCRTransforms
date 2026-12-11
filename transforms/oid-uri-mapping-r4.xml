@@ -12,15 +12,25 @@
     <map oid="2.16.840.1.113883.5.2" uri="http://hl7.org/fhir/ValueSet/marital-status" />
     -->
 
+    <!-- 20261212 Claude (SG decision 2026-12-12): cda2fhir writes the FIRST row for an OID, so the current THO url goes first.
+         The retired url stays as a later row only so the reverse transform still recognises it. -->
+    <map oid="2.16.840.1.113883.5.1008" uri="http://terminology.hl7.org/CodeSystem/v3-NullFlavor" />
     <map oid="2.16.840.1.113883.5.1008" uri="http://hl7.org/fhir/v3/NullFlavor" />
     <map oid="2.16.840.1.113883.5.111" uri="http://terminology.hl7.org/CodeSystem/v3-RoleCode" />
     <map oid="2.16.840.1.113883.6.101" uri="http://nucc.org/provider-taxonomy" />
     <map oid="2.16.840.1.113883.11.11555" uri="http://terminology.hl7.org/RoleClass" />
+    <!-- 20261212 Claude (SG decision 2026-12-12): cda2fhir writes the FIRST row for an OID, so the current THO url goes first.
+         The malformed url stays as a later row only so the reverse transform still recognises it. -->
+    <map oid="2.16.840.1.113883.5.90" uri="http://terminology.hl7.org/CodeSystem/v3-ParticipationType" />
     <map oid="2.16.840.1.113883.5.90" uri="http://terminology.hl7.org/ParticipationType" />
     <map oid="2.16.840.1.113883.6.12" uri="http://www.ama-assn.org/go/cpt" />
     <map oid="2.16.840.1.113883.18.5" uri="http://terminology.hl7.org/CodeSystem/v2-0004" />
 
     <map oid="2.16.840.1.113883.6.90" uri="http://hl7.org/fhir/sid/icd-10-cm" />
+    <!-- 20261212 Claude (SG decision 2026-12-12): ICD-9-CM. HL7 Terminology gives one url for the diagnosis and the procedure
+         OID. The diagnosis row is first, so the reverse transform gives an icd-9-cm coding the diagnosis OID. -->
+    <map oid="2.16.840.1.113883.6.103" uri="http://hl7.org/fhir/sid/icd-9-cm" />
+    <map oid="2.16.840.1.113883.6.104" uri="http://hl7.org/fhir/sid/icd-9-cm" />
     <map oid="2.16.840.1.113883.6.4" uri="http://www.cms.gov/Medicare/Coding/ICD10" />
 
 
@@ -368,7 +378,6 @@
     <map oid="2.16.840.1.113883.5.2" uri="http://terminology.hl7.org/CodeSystem/v3-MaritalStatus" />
     <map oid="2.16.840.1.113883.5.1083" uri="http://terminology.hl7.org/CodeSystem/v3-MessageWaitingPriority" />
     <map oid="2.16.840.1.113883.5.81" uri="http://terminology.hl7.org/CodeSystem/v3-ModifyIndicator" />
-    <map oid="2.16.840.1.113883.5.1008" uri="http://terminology.hl7.org/CodeSystem/v3-NullFlavor" />
     <map oid="2.16.840.1.113883.4.642.1.222" uri="http://terminology.hl7.org/CodeSystem/v3-ObservationCategory" />
     <map oid="2.16.840.1.113883.5.83" uri="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
     <map oid="2.16.840.1.113883.5.84" uri="http://terminology.hl7.org/CodeSystem/v3-ObservationMethod" />
@@ -376,7 +385,6 @@
     <map oid="2.16.840.1.113883.5.88" uri="http://terminology.hl7.org/CodeSystem/v3-ParticipationFunction" />
     <map oid="2.16.840.1.113883.5.1064" uri="http://terminology.hl7.org/CodeSystem/v3-ParticipationMode" />
     <map oid="2.16.840.1.113883.5.89" uri="http://terminology.hl7.org/CodeSystem/v3-ParticipationSignature" />
-    <map oid="2.16.840.1.113883.5.90" uri="http://terminology.hl7.org/CodeSystem/v3-ParticipationType" />
     <map oid="2.16.840.1.113883.5.1075" uri="http://terminology.hl7.org/CodeSystem/v3-PatientImportance" />
     <map oid="2.16.840.1.113883.5.91" uri="http://terminology.hl7.org/CodeSystem/v3-PaymentTerms" />
     <map oid="2.16.840.1.113883.5.93" uri="http://terminology.hl7.org/CodeSystem/v3-PersonDisabilityType" />

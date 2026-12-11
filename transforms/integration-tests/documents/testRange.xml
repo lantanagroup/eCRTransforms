@@ -145,6 +145,9 @@
                   <statusCode code="completed"/>
                   <effectiveTime value="20260726"/>
                   <value xsi:type="REAL" value="4.1"/>
+                  <!-- 20261211 Claude (SG decision 2026-12-11, option 1): two methodCode elements (C-CDA allows 0..*); FHIR Observation.method is 0..1 -->
+                  <methodCode code="4" codeSystem="2.16.840.1.113883.19.5.41" codeSystemName="Local Modality"><originalText>Ultrasound</originalText></methodCode>
+                  <methodCode code="56300" codeSystem="2.16.840.1.113883.19.5.42" codeSystemName="Local Report Type"><originalText>Echocardiography</originalText></methodCode>
                   <referenceRange><observationRange><value xsi:type="IVL_REAL"><low value="3.5"/></value></observationRange></referenceRange>
                 </observation>
               </component>
@@ -156,6 +159,9 @@
                   <statusCode code="completed"/>
                   <effectiveTime value="20260726"/>
                   <value xsi:type="REAL" value="4.1"/>
+                  <methodCode code="4" codeSystem="2.16.840.1.113883.19.5.41" codeSystemName="Local Modality"><originalText>Ultrasound</originalText></methodCode>
+                  <!-- 20261212 Claude: an observation nested in a Result Observation (here its units, as one sender does) -->
+                  <entryRelationship typeCode="COMP"><observation classCode="OBS" moodCode="EVN"><id root="2.16.840.1.113883.19.5" extension="RR-UNITS"/><code code="246514001" codeSystem="2.16.840.1.113883.6.96" displayName="Units"/><value xsi:type="ST">copies/mL</value></observation></entryRelationship>
                   <referenceRange><observationRange><value xsi:type="CD" code="260385009" codeSystem="2.16.840.1.113883.6.96" displayName="Negative"/></observationRange></referenceRange>
                 </observation>
               </component>
@@ -202,6 +208,37 @@
                   <value xsi:type="REAL" value="4.1"/>
                   <referenceRange><observationRange><value xsi:type="TS" value="20260101"/></observationRange></referenceRange>
                 </observation>
+              </component>
+              <!-- 20261212 Claude (SG decision 2026-12-12, option 1): members a result panel did not reference. RR-NONRESULT is a
+                   component observation that is not a Result Observation; RR-NESTED-PANEL is a Result Organizer inside this one. -->
+              <component>
+                <observation classCode="OBS" moodCode="EVN">
+                  <templateId root="2.16.840.1.113883.19.5.77"/>
+                  <id root="2.16.840.1.113883.19.5" extension="RR-NONRESULT"/>
+                  <code code="56850-1" codeSystem="2.16.840.1.113883.6.1"/>
+                  <statusCode code="completed"/>
+                  <effectiveTime value="20260726"/>
+                  <value xsi:type="ST">Abnormal</value>
+                </observation>
+              </component>
+              <component>
+                <organizer classCode="BATTERY" moodCode="EVN">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.1" extension="2015-08-01"/>
+                  <id root="2.16.840.1.113883.19.5" extension="RR-NESTED-PANEL"/>
+                  <code code="24326-1" codeSystem="2.16.840.1.113883.6.1"/>
+                  <statusCode code="completed"/>
+                  <effectiveTime value="20260726"/>
+                  <component>
+                    <observation classCode="OBS" moodCode="EVN">
+                      <templateId root="2.16.840.1.113883.10.20.22.4.2" extension="2015-08-01"/>
+                      <id root="2.16.840.1.113883.19.5" extension="RR-NESTED-OBS"/>
+                      <code code="2823-3" codeSystem="2.16.840.1.113883.6.1"/>
+                      <statusCode code="completed"/>
+                      <effectiveTime value="20260726"/>
+                      <value xsi:type="REAL" value="4.2"/>
+                    </observation>
+                  </component>
+                </organizer>
               </component>
             </organizer>
           </entry>

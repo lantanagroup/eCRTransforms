@@ -2089,7 +2089,6 @@
                <use value="work"/>
             </telecom>
             <address>
-               <use value="home"/>
                <line value="200 Corusca Street"/>
                <city value="Senate District"/>
                <district value="Administrative Core"/>
@@ -2132,7 +2131,6 @@
                <use value="work"/>
             </telecom>
             <address>
-               <use value="home"/>
                <line value="200 Corusca Street"/>
                <city value="Senate District"/>
                <district value="Administrative Core"/>

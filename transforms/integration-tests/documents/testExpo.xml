@@ -98,6 +98,29 @@
           <code code="29762-2" codeSystem="2.16.840.1.113883.6.1"/>
           <title>Social History</title>
           <text>Exposures</text>
+          <!-- 20261212 Claude (SG decision 2026-12-12, option 2): Characteristics of Home Environment. The eCR profile fixes
+               Observation.code with the display "Characteristics of residence". HOME-NODISPLAY sends no displayName
+               (C-CDA allows that); HOME-OTHERDISPLAY sends a different one. -->
+          <entry>
+            <observation classCode="OBS" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.109"/>
+              <id root="2.16.840.1.113883.19.5" extension="HOME-NODISPLAY"/>
+              <code code="75274-1" codeSystem="2.16.840.1.113883.6.1"/>
+              <statusCode code="completed"/>
+              <effectiveTime value="20260720"/>
+              <value xsi:type="CD" code="32911000" codeSystem="2.16.840.1.113883.6.96" displayName="Homeless"/>
+            </observation>
+          </entry>
+          <entry>
+            <observation classCode="OBS" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.109"/>
+              <id root="2.16.840.1.113883.19.5" extension="HOME-OTHERDISPLAY"/>
+              <code code="75274-1" codeSystem="2.16.840.1.113883.6.1" displayName="Residence characteristics"/>
+              <statusCode code="completed"/>
+              <effectiveTime value="20260720"/>
+              <value xsi:type="CD" code="32911000" codeSystem="2.16.840.1.113883.6.96" displayName="Homeless"/>
+            </observation>
+          </entry>
           <entry>
             <observation classCode="OBS" moodCode="EVN">
               <templateId root="2.16.840.1.113883.10.20.15.2.3.52" extension="2021-01-01"/>

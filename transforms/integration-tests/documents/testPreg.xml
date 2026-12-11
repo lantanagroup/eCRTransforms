@@ -214,6 +214,29 @@
                   <value xsi:type="CD" code="21243004" codeSystem="2.16.840.1.113883.6.96" displayName="Term birth of newborn"/>
                 </observation>
               </entryRelationship>
+              <!-- 20261212 Claude (SG decision 2026-12-12, option 2): an outcome whose code has no displayName; the profile fixes the display -->
+              <entryRelationship typeCode="COMP">
+                <sequenceNumber value="2"/>
+                <observation classCode="OBS" moodCode="EVN">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.284" extension="2018-04-01"/>
+                  <id root="2.16.840.1.113883.19.5" extension="OUT-NODISPLAY"/>
+                  <code code="63893-2" codeSystem="2.16.840.1.113883.6.1"/>
+                  <statusCode code="completed"/>
+                  <effectiveTime value="20261001"/>
+                  <value xsi:type="CD" code="21243004" codeSystem="2.16.840.1.113883.6.96" displayName="Term birth of newborn"/>
+                </observation>
+              </entryRelationship>
+            </observation>
+          </entry>
+          <!-- 20261212 Claude (SG decision 2026-12-12, option 2): Postpartum Status whose code has no displayName; the profile fixes the display -->
+          <entry typeCode="DRIV">
+            <observation classCode="OBS" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.285" extension="2020-04-01"/>
+              <id root="2.16.840.1.113883.19.5" extension="PP-NODISPLAY"/>
+              <code code="249197004" codeSystem="2.16.840.1.113883.6.96"/>
+              <statusCode code="completed"/>
+              <effectiveTime value="20261005"/>
+              <value xsi:type="CD" code="42814007" codeSystem="2.16.840.1.113883.6.96" displayName="Mid postpartum state (finding)"/>
             </observation>
           </entry>
         </section>

@@ -130,4 +130,66 @@
         <x:expect label="MSK still translates to masked, under the corrected system"
             test="count(fhir:dataAbsentReason/fhir:coding[fhir:system/@value = 'http://terminology.hl7.org/CodeSystem/data-absent-reason'][fhir:code/@value = 'masked']) = 1" />
     </x:scenario>
+    <!-- 20261212 Claude (SG decision 2026-12-12, option 1): oid-uri-mapping-r4.xml may hold several rows for one OID.
+         cda2fhir writes the uri of the FIRST row; later rows only let the reverse transform recognise other
+         URLs. For NullFlavor and ParticipationType the first row was a retired or malformed URL, so a code sent
+         with that code system got a system the validator cannot resolve. These scenarios pin the first-row uri
+         of every OID that has more than one row, so reordering the file cannot change the output unnoticed. -->
+    <x:scenario label="code system OID 2.16.840.1.113883.5.1008 (NullFlavor) is written as its first-row uri">
+        <x:context>
+            <cda:code code="NI" codeSystem="2.16.840.1.113883.5.1008" />
+        </x:context>
+        <x:expect label="system is http://terminology.hl7.org/CodeSystem/v3-NullFlavor" test="string-join(distinct-values(.//fhir:coding/fhir:system/@value), ' ') = 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor'" />
+    </x:scenario>
+    <x:scenario label="code system OID 2.16.840.1.113883.5.90 (ParticipationType) is written as its first-row uri">
+        <x:context>
+            <cda:code code="ATND" codeSystem="2.16.840.1.113883.5.90" />
+        </x:context>
+        <x:expect label="system is http://terminology.hl7.org/CodeSystem/v3-ParticipationType" test="string-join(distinct-values(.//fhir:coding/fhir:system/@value), ' ') = 'http://terminology.hl7.org/CodeSystem/v3-ParticipationType'" />
+    </x:scenario>
+    <x:scenario label="code system OID 2.16.840.1.113883.3.26.1.1 (NCI Thesaurus) is written as its first-row uri">
+        <x:context>
+            <cda:code code="C38299" codeSystem="2.16.840.1.113883.3.26.1.1" />
+        </x:context>
+        <x:expect label="system is http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl" test="string-join(distinct-values(.//fhir:coding/fhir:system/@value), ' ') = 'http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl'" />
+    </x:scenario>
+    <x:scenario label="code system OID 2.16.840.1.113883.4.6 (NPI) is written as its first-row uri">
+        <x:context>
+            <cda:code code="x" codeSystem="2.16.840.1.113883.4.6" />
+        </x:context>
+        <x:expect label="system is http://hl7.org/fhir/sid/us-npi" test="string-join(distinct-values(.//fhir:coding/fhir:system/@value), ' ') = 'http://hl7.org/fhir/sid/us-npi'" />
+    </x:scenario>
+    <x:scenario label="code system OID 2.16.840.1.114222.4.5.314 (Occupation CDC Census 2010) is written as its first-row uri">
+        <x:context>
+            <cda:code code="1200" codeSystem="2.16.840.1.114222.4.5.314" />
+        </x:context>
+        <x:expect label="system is urn:oid:2.16.840.1.114222.4.5.314" test="string-join(distinct-values(.//fhir:coding/fhir:system/@value), ' ') = 'urn:oid:2.16.840.1.114222.4.5.314'" />
+    </x:scenario>
+    <x:scenario label="code system OID 2.16.840.1.114222.4.5.315 (Industry CDC Census 2010) is written as its first-row uri">
+        <x:context>
+            <cda:code code="7280" codeSystem="2.16.840.1.114222.4.5.315" />
+        </x:context>
+        <x:expect label="system is urn:oid:2.16.840.1.114222.4.5.315" test="string-join(distinct-values(.//fhir:coding/fhir:system/@value), ' ') = 'urn:oid:2.16.840.1.114222.4.5.315'" />
+    </x:scenario>
+    <x:scenario label="code system OID 2.16.840.1.114222.4.5.327 (Occupational Data for Health) is written as its first-row uri">
+        <x:context>
+            <cda:code code="x" codeSystem="2.16.840.1.114222.4.5.327" />
+        </x:context>
+        <x:expect label="system is urn:oid:2.16.840.1.114222.4.5.327" test="string-join(distinct-values(.//fhir:coding/fhir:system/@value), ' ') = 'urn:oid:2.16.840.1.114222.4.5.327'" />
+    </x:scenario>
+    <!-- 20261212 Claude (SG decision 2026-12-12, option 1): ICD-9-CM had no row in oid-uri-mapping-r4.xml, so its codes
+         were written with system urn:oid:2.16.840.1.113883.6.103, which a validator cannot check. HL7 Terminology
+         (NamingSystem ICD-9CM-diagnosiscodes and ICD-9CM-procedurecodes) gives one url for both OIDs. -->
+    <x:scenario label="code system OID 2.16.840.1.113883.6.103 (ICD-9-CM diagnosis codes) is written as the icd-9-cm url">
+        <x:context>
+            <cda:code code="427.31" codeSystem="2.16.840.1.113883.6.103" />
+        </x:context>
+        <x:expect label="system is http://hl7.org/fhir/sid/icd-9-cm" test="string-join(distinct-values(.//fhir:coding/fhir:system/@value), ' ') = 'http://hl7.org/fhir/sid/icd-9-cm'" />
+    </x:scenario>
+    <x:scenario label="code system OID 2.16.840.1.113883.6.104 (ICD-9-CM procedure codes) is written as the icd-9-cm url">
+        <x:context>
+            <cda:code code="37.22" codeSystem="2.16.840.1.113883.6.104" />
+        </x:context>
+        <x:expect label="system is http://hl7.org/fhir/sid/icd-9-cm" test="string-join(distinct-values(.//fhir:coding/fhir:system/@value), ' ') = 'http://hl7.org/fhir/sid/icd-9-cm'" />
+    </x:scenario>
 </x:description>

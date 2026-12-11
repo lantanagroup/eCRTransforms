@@ -429,4 +429,17 @@
       <x:expect label="P1. no telecom has the literal value Unknown" test="empty(fhir:Organization/fhir:telecom/fhir:value[@value = 'Unknown'])" />
       <x:expect label="P2. exactly one telecom, carrying data-absent-reason unknown" test="count(fhir:Organization/fhir:telecom) = 1 and fhir:Organization/fhir:telecom//fhir:extension[@url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason']/fhir:valueCode/@value = 'unknown'" />
   </x:scenario>
+    <!-- 20261212 Claude (SG decision 2026-12-12, option 1): an organization address or telecom sent with a home use
+         (addr use="H", telecom use="HP") was written with use 'home', which FHIR forbids on an Organization
+         (org-2 for address, org-3 for telecom). The address and telecom are still written, without the use;
+         nothing is guessed in its place. Everyone else's home use is unchanged.
+         Whole-pipeline test on integration-tests/documents/testHdr.xml. -->
+    <x:scenario label="an organization's address or telecom is never written with use home">
+        <x:context href="../../integration-tests/documents/testHdr.xml" />
+        <x:expect label="1. no Organization in the bundle has an address or telecom with use home" test="empty(//fhir:Organization/(fhir:address | fhir:telecom)/fhir:use[@value = 'home'])" />
+        <x:expect label="2. the address sent with use H is still written, with no use" test="count(//fhir:Organization[fhir:identifier/fhir:value/@value = 'HDRORG-3']/fhir:address[fhir:line/@value = '3 Org St']) = 1 and empty(//fhir:Organization[fhir:identifier/fhir:value/@value = 'HDRORG-3']/fhir:address[fhir:line/@value = '3 Org St']/fhir:use)" />
+        <x:expect label="3. the telecom sent with use HP is still written, with no use" test="count(//fhir:Organization[fhir:identifier/fhir:value/@value = 'HDRORG-3']/fhir:telecom[fhir:value/@value = '+1-617-555-0204']) = 1 and empty(//fhir:Organization[fhir:identifier/fhir:value/@value = 'HDRORG-3']/fhir:telecom[fhir:value/@value = '+1-617-555-0204']/fhir:use)" />
+        <x:expect label="4. control: use WP is still work on both" test="//fhir:Organization[fhir:name/@value = 'Custodian Org']/fhir:address[fhir:line/@value = '5 Org St']/fhir:use/@value = 'work' and //fhir:Organization[fhir:identifier/fhir:value/@value = 'HDRORG-3']/fhir:telecom[fhir:value/@value = '+1-617-555-0205']/fhir:use/@value = 'work'" />
+        <x:expect label="5. control: a patient's home address is still home" test="exists(//fhir:Patient/fhir:address/fhir:use[@value = 'home'])" />
+    </x:scenario>
 </x:description>

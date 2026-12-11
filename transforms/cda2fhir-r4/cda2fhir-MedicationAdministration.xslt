@@ -275,7 +275,41 @@
           </note>
         </xsl:if>
       </xsl:for-each>
-      <xsl:call-template name="get-dosage" />
+      <!-- 20261212 Claude (SG decision 2026-12-12, option 1): the Medication Free Text Sig (C-CDA 22.4.147) when the
+           dosage cannot hold it. dosage.text is written only with a dose or rate (mad-1, see get-dosage); with
+           neither, the sig text used not to be carried. It is now a note, unless the medication's own text
+           (the notes just above) already says the same thing. -->
+      <xsl:variable name="vDosageOut">
+        <xsl:call-template name="get-dosage" />
+      </xsl:variable>
+      <xsl:variable name="vSigNoteText">
+        <xsl:call-template name="get-reference-text">
+          <xsl:with-param name="pTextElement" select="(cda:entryRelationship/cda:substanceAdministration[cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.147']/cda:text)[1]" />
+        </xsl:call-template>
+      </xsl:variable>
+      <xsl:variable name="vOwnTexts" as="xs:string*">
+        <xsl:for-each select="cda:text">
+          <xsl:variable name="vOwn">
+            <xsl:choose>
+              <xsl:when test="cda:reference">
+                <xsl:call-template name="get-reference-text">
+                  <xsl:with-param name="pTextElement" select="." />
+                </xsl:call-template>
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="." />
+              </xsl:otherwise>
+            </xsl:choose>
+          </xsl:variable>
+          <xsl:sequence select="normalize-space($vOwn)" />
+        </xsl:for-each>
+      </xsl:variable>
+      <xsl:if test="normalize-space($vSigNoteText) and not($vDosageOut/fhir:dosage/fhir:text) and not(normalize-space($vSigNoteText) = $vOwnTexts)">
+        <note>
+          <text value="{normalize-space($vSigNoteText)}" />
+        </note>
+      </xsl:if>
+      <xsl:copy-of select="$vDosageOut/node()" />
     </MedicationAdministration>
   </xsl:template>
 

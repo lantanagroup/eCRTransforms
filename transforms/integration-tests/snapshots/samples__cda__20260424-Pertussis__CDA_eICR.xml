@@ -1729,7 +1729,7 @@
                   <display value="Opioid abuse"/>
                </coding>
                <coding>
-                  <system value="urn:oid:2.16.840.1.113883.6.103"/>
+                  <system value="http://hl7.org/fhir/sid/icd-9-cm"/>
                   <code value="305.50"/>
                   <display value="Opioid abuse"/>
                </coding>
@@ -1792,7 +1792,7 @@
                   <display value="Human immunodeficiency virus (HIV) disease"/>
                </coding>
                <coding>
-                  <system value="urn:oid:2.16.840.1.113883.6.103"/>
+                  <system value="http://hl7.org/fhir/sid/icd-9-cm"/>
                   <code value="042"/>
                   <display value="Human immunodeficiency virus (HIV) disease"/>
                </coding>
@@ -2241,6 +2241,9 @@
             </hasMember>
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01-->
                <reference value="urn:uuid:UUID064"/>
+            </hasMember>
+            <hasMember><!--1.2.840.114350.1.72.3.4-->
+               <reference value="urn:uuid:UUID065"/>
             </hasMember>
          </Observation>
       </resource>
@@ -2840,11 +2843,14 @@
             <referenceRange>
                <text value="Years; &#xA;                        Years"/>
             </referenceRange>
+            <hasMember>
+               <reference value="urn:uuid:UUID066"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID065"/>
+      <fullUrl value="urn:uuid:UUID066"/>
       <resource><!--Processing as generic observation: :-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         -->
@@ -2869,7 +2875,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID066"/>
+      <fullUrl value="urn:uuid:UUID065"/>
       <resource><!--Processing as generic observation: 1.2.840.114350.1.72.3.4:-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:1.2.840.114350.1.72.3.4-->

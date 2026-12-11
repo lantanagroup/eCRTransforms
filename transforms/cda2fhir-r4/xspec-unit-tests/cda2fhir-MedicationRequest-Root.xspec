@@ -55,4 +55,45 @@
         <x:expect label="7. every urn:uuid reference in the bundle resolves to an entry" test="every $r in //fhir:reference/@value[starts-with(., 'urn:uuid:')] satisfies $r = //fhir:entry/fhir:fullUrl/@value" />
         <x:expect label="8. no dosage text is empty" test="empty(//fhir:text[@value = ''])" />
     </x:scenario>
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): CDA allows a number with no digit before the decimal
+         point (".5") or with a plus sign; FHIR decimal does not. Dose, rate, PQ, REAL, range and ratio values
+         already got the leading zero; dosing periods, maximum dose and supply quantity were copied as sent, and
+         a sign was not handled anywhere. All now go through lcg:fhirDecimal (cda-to-fhir-datatypes.xslt). The
+         number itself is never changed. Whole-pipeline test on integration-tests/documents/testMed.xml. -->
+    <x:scenario label="numbers are written as valid FHIR decimals">
+        <x:context href="../../integration-tests/documents/testMed.xml" />
+        <x:expect label="1. dosing period .5 is written 0.5" test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-DECIMAL']/fhir:dosageInstruction/fhir:timing/fhir:repeat/fhir:period/@value = '0.5'" />
+        <x:expect label="2. dose +.5 is written 0.5" test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-DECIMAL']/fhir:dosageInstruction/fhir:doseAndRate/fhir:doseQuantity/fhir:value/@value = '0.5'" />
+        <x:expect label="3. maximum dose numerator .5 is written 0.5" test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-DECIMAL']/fhir:dosageInstruction/fhir:maxDosePerPeriod/fhir:numerator/fhir:value/@value = '0.5'" />
+        <x:expect label="4. supply quantity .5 is written 0.5 (dispenseRequest.quantity)" test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-DECIMAL']/fhir:dispenseRequest/fhir:quantity/fhir:value/@value = '0.5'" />
+        <x:expect label="5. a period range .25 to .5 is written 0.25 and 0.5" test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-DECIMAL-RANGE']/fhir:dosageInstruction/fhir:timing/fhir:repeat/fhir:period/@value = '0.25' and //fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-DECIMAL-RANGE']/fhir:dosageInstruction/fhir:timing/fhir:repeat/fhir:periodMax/@value = '0.5'" />
+        <x:expect label="6. no value in the bundle starts with a decimal point or a plus sign before a number" test="empty(//fhir:*[matches(@value, '^(\+[0-9.]|-?\.[0-9])')][not(self::fhir:div)][not(ancestor::fhir:telecom)])" />
+        <x:expect label="7. control: an ordinary number is unchanged" test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value[ends-with(., 'm2000000-0000-0000-0000-000000000001')]]/fhir:dispenseRequest/fhir:quantity/fhir:value/@value = '30'" />
+    </x:scenario>
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): a medication time of only a null-flavored low
+         (effectiveTime IVL_TS with low nullFlavor="UNK") gave an empty boundsPeriod element, which is invalid.
+         boundsPeriod is now written only when it has a start or an end; the rest of the timing is kept. Its end
+         also follows the mixed-precision rule of the other periods (lcg:periodEnd).
+         Whole-pipeline test on integration-tests/documents/testMed.xml. -->
+    <x:scenario label="boundsPeriod is written only with a start or an end">
+        <x:context href="../../integration-tests/documents/testMed.xml" />
+        <x:expect label="1. a null-flavored low and no high gives no boundsPeriod" test="count(//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-BOUNDS-UNK']/fhir:dosageInstruction/fhir:timing/fhir:repeat) = 1 and empty(//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-BOUNDS-UNK']/fhir:dosageInstruction/fhir:timing/fhir:repeat/fhir:boundsPeriod)" />
+        <x:expect label="2. the frequency is still carried" test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-BOUNDS-UNK']/fhir:dosageInstruction/fhir:timing/fhir:repeat/fhir:period/@value = '1' and //fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-BOUNDS-UNK']/fhir:dosageInstruction/fhir:timing/fhir:repeat/fhir:periodUnit/@value = 'd'" />
+        <x:expect label="3. no boundsPeriod in the bundle is empty" test="empty(//fhir:boundsPeriod[not(fhir:*)])" />
+        <x:expect label="3b. with no frequency either, there is no dosageInstruction" test="count(//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-BOUNDS-UNK-ONLY']) = 1 and empty(//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-BOUNDS-UNK-ONLY']/fhir:dosageInstruction)" />
+        <x:expect label="3c. no dosageInstruction in the bundle holds an element with no attribute and no content" test="empty(//fhir:dosageInstruction/descendant-or-self::fhir:*[not(@*)][not(fhir:*)])" />
+        <x:expect label="4. a date start with a same-day end that has a time: the end is written as the date" test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-BOUNDS-MIXED']/fhir:dosageInstruction/fhir:timing/fhir:repeat/fhir:boundsPeriod/fhir:start/@value = '2026-07-26' and //fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-BOUNDS-MIXED']/fhir:dosageInstruction/fhir:timing/fhir:repeat/fhir:boundsPeriod/fhir:end/@value = '2026-07-26'" />
+        <x:expect label="5. control: a start alone is still written" test="//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-DECIMAL']/fhir:dosageInstruction/fhir:timing/fhir:repeat/fhir:boundsPeriod/fhir:start/@value = '2026-07-26' and empty(//fhir:MedicationRequest[fhir:identifier/fhir:value/@value = 'MED-DECIMAL']/fhir:dosageInstruction/fhir:timing/fhir:repeat/fhir:boundsPeriod/fhir:end)" />
+    </x:scenario>
+    <!-- 20261212 Claude (SG decision 2026-12-12, option 1): the sig of an administered medication with no dose or
+         rate. MedicationAdministration.dosage needs a dose or rate (mad-1), so the sig text could not go to
+         dosage.text and was not carried. It now goes to note, unless note already holds the same text (the
+         medication's own text naming the same narrative). With a dose or rate it stays in dosage.text only. -->
+    <x:scenario label="sig of an administration with no dose or rate goes to note">
+        <x:context href="../../integration-tests/documents/testMed.xml" />
+        <x:expect label="1. sig only, no dose: the sig text is the note, and there is no dosage" test="string-join(//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MED-SIG-EVN-NODOSE']/fhir:note/fhir:text/@value, '|') = 'Given once in clinic.' and empty(//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MED-SIG-EVN-NODOSE']/fhir:dosage)" />
+        <x:expect label="2. sig and own text name the same narrative: one note, not two" test="string-join(//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MED-SIG-EVN-SAMETEXT']/fhir:note/fhir:text/@value, '|') = 'Given once in clinic.'" />
+        <x:expect label="3. with a dose the sig is dosage.text and is not repeated in note" test="//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MED-SIG-EVN']/fhir:dosage/fhir:text/@value = 'Given once in clinic.' and empty(//fhir:MedicationAdministration[fhir:identifier/fhir:value/@value = 'MED-SIG-EVN']/fhir:note)" />
+        <x:expect label="4. note comes before dosage" test="every $n in //fhir:MedicationAdministration/fhir:note satisfies empty($n/preceding-sibling::fhir:dosage)" />
+    </x:scenario>
 </x:description>

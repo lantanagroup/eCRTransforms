@@ -164,7 +164,7 @@
         </xsl:when>
         <xsl:otherwise>
           <xsl:if test="@value">
-            <value value="{@value}" />
+            <value value="{lcg:fhirDecimal(@value)}" />
           </xsl:if>
           <xsl:if test="@unit">
             <unit value="{@unit}" />

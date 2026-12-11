@@ -213,6 +213,7 @@
             <condition>
               <xsl:apply-templates select="." mode="reference" />
             </condition>
+            <xsl:call-template name="encounter-diagnosis-rank" />
           </diagnosis>
         </xsl:for-each>
       </xsl:for-each>
@@ -619,6 +620,7 @@
                 <condition>
                   <xsl:apply-templates select="." mode="reference" />
                 </condition>
+                <xsl:call-template name="encounter-diagnosis-rank" />
               </diagnosis>
             </xsl:for-each>
           </xsl:for-each>
@@ -630,6 +632,7 @@
                 <condition>
                   <xsl:apply-templates select="." mode="reference" />
                 </condition>
+                <xsl:call-template name="encounter-diagnosis-rank" />
               </diagnosis>
             </xsl:for-each>
           </xsl:for-each>
@@ -641,6 +644,7 @@
                 <condition>
                   <xsl:apply-templates select="." mode="reference" />
                 </condition>
+                <xsl:call-template name="encounter-diagnosis-rank" />
               </diagnosis>
             </xsl:for-each>
           </xsl:for-each>
@@ -704,4 +708,15 @@
   <!-- 20260729 Claude: removed dead template match="cda:code" mode="encounter" - a repo-wide search confirms nothing
        invokes mode="encounter"; Encounter.type is built inline in the main template above -->
 
+  <!-- 20261212 Claude (SG decision 2026-12-12, option 1): Encounter.diagnosis.rank. Context: the Problem Observation
+       of an Encounter Diagnosis. A sender may nest a Rank observation (QRDA template 24.3.166, SNOMED 263486008,
+       value INT) under it; it used to become an Observation that nothing referenced. The template is now on the
+       suppress list (no Observation), and its value is written here when it is a whole number of 1 or more:
+       rank is a FHIR positiveInt, so a 0 is not carried. -->
+  <xsl:template name="encounter-diagnosis-rank">
+    <xsl:variable name="vRank" select="normalize-space((cda:entryRelationship/cda:observation[cda:templateId/@root = '2.16.840.1.113883.10.20.24.3.166']/cda:value/@value)[1])" />
+    <xsl:if test="matches($vRank, '^[0-9]+$') and xs:integer($vRank) ge 1">
+      <rank value="{xs:integer($vRank)}" />
+    </xsl:if>
+  </xsl:template>
 </xsl:stylesheet>

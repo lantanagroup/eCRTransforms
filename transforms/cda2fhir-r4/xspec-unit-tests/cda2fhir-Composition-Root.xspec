@@ -463,5 +463,31 @@
         <x:context href="../../../samples/cda/xspec-test-files/XSPEC_eICR-CDA-001_R3_1.xml" />
         <x:expect label="1. identifier holds a source value" test="count(//fhir:Composition/fhir:identifier) = 1 and string-length(//fhir:Composition/fhir:identifier/fhir:value/@value) gt 0" />
     </x:scenario>
+    <!-- 20261212 Claude (SG decision 2026-12-12, option 2, emptyReason code "unavailable"): a Plan of Treatment
+         section with narrative and no entries. The eICR CDA guide makes every entry of that section optional
+         (CONF:1098-7726 and following, CONF:4527-1092, CONF:4527-1094), so the section is valid and is carried;
+         it now gets an emptyReason, as the entry comment in eicr-composition advises. eicr-composition 2.1.2
+         still requires an entry in the slice (entry 1..*), so the validator error stays until the IG changes
+         (noted in the "Ballot Updates" document). Decided in the final pass of cda2fhir-Bundle.xslt, on the
+         entries that survive it, so a section whose entries all produce no resource is covered too. Plan of Treatment only: other narrative-only sections
+         are not empty lists. -->
+    <x:scenario label="O. Plan of Treatment section with no entries gets an emptyReason">
+        <x:scenario label="O1. narrative only">
+            <x:context href="../../../samples/cda/xspec-test-files/XSPEC_PLAN_NO_ENTRIES.xml" />
+            <x:expect label="O1a. the section is carried, with its narrative" test="count(//fhir:Composition/fhir:section[fhir:code/fhir:coding/fhir:code/@value = '18776-5']) = 1 and contains(string(//fhir:Composition/fhir:section[fhir:code/fhir:coding/fhir:code/@value = '18776-5']/fhir:text), 'No Plan of Treatment indicated')" />
+            <x:expect label="O1b. it has no entry" test="empty(//fhir:Composition/fhir:section[fhir:code/fhir:coding/fhir:code/@value = '18776-5']/fhir:entry)" />
+            <x:expect label="O1c. emptyReason is unavailable from list-empty-reason" test="//fhir:Composition/fhir:section[fhir:code/fhir:coding/fhir:code/@value = '18776-5']/fhir:emptyReason/fhir:coding[fhir:system/@value = 'http://terminology.hl7.org/CodeSystem/list-empty-reason']/fhir:code/@value = 'unavailable'" />
+            <x:expect label="O1d. emptyReason follows text and is the last element of the section" test="//fhir:Composition/fhir:section[fhir:code/fhir:coding/fhir:code/@value = '18776-5']/fhir:*[last()]/local-name() = 'emptyReason'" />
+            <x:expect label="O1e. control: no other section gets an emptyReason" test="count(//fhir:Composition//fhir:emptyReason) = 1" />
+        </x:scenario>
+        <x:scenario label="O2. control: a Plan of Treatment section with entries has no emptyReason">
+            <x:context href="../../integration-tests/documents/testPlan.xml" />
+            <x:expect label="O2a. entry present, no emptyReason" test="exists(//fhir:Composition/fhir:section[fhir:code/fhir:coding/fhir:code/@value = '18776-5']/fhir:entry) and empty(//fhir:Composition//fhir:emptyReason)" />
+        </x:scenario>
+        <x:scenario label="O3. control: no section anywhere has both an entry and an emptyReason (cmp-2)">
+            <x:context href="../../../samples/cda/xspec-test-files/XSPEC_eICR-CDA-001_R3_1.xml" />
+            <x:expect label="O3a. cmp-2 holds" test="empty(//fhir:Composition//fhir:section[fhir:entry][fhir:emptyReason])" />
+        </x:scenario>
+    </x:scenario>
 
 </x:description>

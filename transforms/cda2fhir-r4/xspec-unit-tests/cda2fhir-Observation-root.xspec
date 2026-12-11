@@ -1340,4 +1340,49 @@
         <x:expect label="6. every urn:uuid reference in the bundle resolves to an entry"
             test="every $r in //fhir:reference/@value[starts-with(., 'urn:uuid:')] satisfies $r = //fhir:entry/fhir:fullUrl/@value" />
     </x:scenario>
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): C-CDA allows more than one methodCode on an observation;
+         FHIR Observation.method is 0..1. Each methodCode became its own method (a validator error). Now one method
+         holds a coding for each methodCode, and its text is their texts joined by "; ". One methodCode is
+         written as before. Whole-pipeline test on integration-tests/documents/testRange.xml. -->
+    <x:scenario label="more than one methodCode gives one Observation.method">
+        <x:context href="../../integration-tests/documents/testRange.xml" />
+        <x:expect label="1. no Observation has more than one method" test="empty(//fhir:Observation[count(fhir:method) gt 1])" />
+        <x:expect label="2. the one method has a coding for each methodCode, in document order" test="string-join(//fhir:Observation[fhir:identifier/fhir:value/@value = 'RR-IVL-REAL-LOW-ONLY']/fhir:method/fhir:coding/fhir:code/@value, ' ') = '4 56300'" />
+        <x:expect label="3. each coding keeps its own system" test="string-join(//fhir:Observation[fhir:identifier/fhir:value/@value = 'RR-IVL-REAL-LOW-ONLY']/fhir:method/fhir:coding/fhir:system/@value, ' ') = 'urn:oid:2.16.840.1.113883.19.5.41 urn:oid:2.16.840.1.113883.19.5.42'" />
+        <x:expect label="4. text is the texts joined, and there is one text, after the codings" test="string-join(//fhir:Observation[fhir:identifier/fhir:value/@value = 'RR-IVL-REAL-LOW-ONLY']/fhir:method/fhir:text/@value, '|') = 'Ultrasound; Echocardiography' and //fhir:Observation[fhir:identifier/fhir:value/@value = 'RR-IVL-REAL-LOW-ONLY']/fhir:method/fhir:*[last()]/local-name() = 'text'" />
+        <x:expect label="5. control: one methodCode is written as before" test="string-join(//fhir:Observation[fhir:identifier/fhir:value/@value = 'RR-CD']/fhir:method/fhir:*/local-name(), ' ') = 'coding text' and //fhir:Observation[fhir:identifier/fhir:value/@value = 'RR-CD']/fhir:method/fhir:coding/fhir:code/@value = '4' and //fhir:Observation[fhir:identifier/fhir:value/@value = 'RR-CD']/fhir:method/fhir:text/@value = 'Ultrasound'" />
+    </x:scenario>
+    <!-- 20261212 Claude (SG decision 2026-12-12, option 2): three eCR profiles fix Observation.code by a pattern
+         that includes the display (Characteristics of Home Environment, Postpartum Status, Pregnancy Outcome).
+         The display mapping (code-display-mapping.xml) was applied only when the source sent a displayName,
+         so a code sent without one (C-CDA allows that) got no display and failed the pattern. Rows marked
+         profileFixed are now written whether or not a displayName was sent, and replace a different one.
+         The other two fixed displays (Birth order, Location) are written by the stylesheet already. -->
+    <x:scenario label="profile-fixed display: Characteristics of Home Environment">
+        <x:context href="../../integration-tests/documents/testExpo.xml" />
+        <x:expect label="1. no displayName sent: the profile's display is written" test="string-join(//fhir:Observation[fhir:identifier/fhir:value/@value = 'HOME-NODISPLAY']/fhir:code/fhir:coding/fhir:display/@value, '|') = 'Characteristics of residence'" />
+        <x:expect label="2. a different displayName sent: the profile's display is written" test="string-join(//fhir:Observation[fhir:identifier/fhir:value/@value = 'HOME-OTHERDISPLAY']/fhir:code/fhir:coding/fhir:display/@value, '|') = 'Characteristics of residence'" />
+        <x:expect label="3. control: a code with no fixed display and no displayName still has no display" test="exists(//fhir:coding[fhir:code/@value = '264379009']) and empty(//fhir:coding[fhir:code/@value = '264379009']/fhir:display)" />
+    </x:scenario>
+    <x:scenario label="profile-fixed display: Postpartum Status and Pregnancy Outcome">
+        <x:context href="../../integration-tests/documents/testPreg.xml" />
+        <x:expect label="1. Postpartum Status with no displayName" test="string-join(//fhir:Observation[fhir:identifier/fhir:value/@value = 'PP-NODISPLAY']/fhir:code/fhir:coding/fhir:display/@value, '|') = 'Maternal condition during puerperium (observable entity)'" />
+        <x:expect label="2. Pregnancy Outcome with no displayName" test="string-join(//fhir:Observation[fhir:identifier/fhir:value/@value = 'OUT-NODISPLAY']/fhir:code/fhir:coding/fhir:display/@value, '|') = 'Outcome of pregnancy'" />
+        <x:expect label="3. control: Pregnancy Outcome with the displayName is unchanged" test="string-join(//fhir:Observation[fhir:identifier/fhir:value/@value = 'OUT-OF-VALUED-TIMES']/fhir:code/fhir:coding/fhir:display/@value, '|') = 'Outcome of pregnancy'" />
+    </x:scenario>
+    <!-- 20261212 Claude (SG decision 2026-12-12, option 1): observations nested in a result panel or a result that
+         got a bundle entry but that their parent did not reference, so nothing reached them from the Composition:
+         a panel component that is not a Result Observation, a Result Organizer inside a Result Organizer, and an
+         observation nested in a Result Observation. Each is now a hasMember of its parent.
+         Whole-pipeline test on integration-tests/documents/testRange.xml. -->
+    <x:scenario label="nested observations are members of their parent">
+        <x:context href="../../integration-tests/documents/testRange.xml" />
+        <x:expect label="1. a panel component that is not a Result Observation is a member of the panel" test="count(//fhir:entry[fhir:resource/fhir:Observation/fhir:identifier/fhir:value/@value = 'RR-NONRESULT']/fhir:fullUrl/@value) = 1 and //fhir:entry[fhir:resource/fhir:Observation/fhir:identifier/fhir:value/@value = 'RR-NONRESULT']/fhir:fullUrl/@value = //fhir:Observation[fhir:identifier/fhir:value/@value = 'RR-PANEL']/fhir:hasMember/fhir:reference/@value" />
+        <x:expect label="2. a Result Organizer inside the panel is a member of the panel" test="count(//fhir:entry[fhir:resource/fhir:Observation/fhir:identifier/fhir:value/@value = 'RR-NESTED-PANEL']/fhir:fullUrl/@value) = 1 and //fhir:entry[fhir:resource/fhir:Observation/fhir:identifier/fhir:value/@value = 'RR-NESTED-PANEL']/fhir:fullUrl/@value = //fhir:Observation[fhir:identifier/fhir:value/@value = 'RR-PANEL']/fhir:hasMember/fhir:reference/@value" />
+        <x:expect label="3. the nested panel still lists its own result" test="//fhir:entry[fhir:resource/fhir:Observation/fhir:identifier/fhir:value/@value = 'RR-NESTED-OBS']/fhir:fullUrl/@value = //fhir:Observation[fhir:identifier/fhir:value/@value = 'RR-NESTED-PANEL']/fhir:hasMember/fhir:reference/@value" />
+        <x:expect label="4. an observation nested in a Result Observation is a member of it" test="count(//fhir:entry[fhir:resource/fhir:Observation/fhir:identifier/fhir:value/@value = 'RR-UNITS']/fhir:fullUrl/@value) = 1 and //fhir:entry[fhir:resource/fhir:Observation/fhir:identifier/fhir:value/@value = 'RR-UNITS']/fhir:fullUrl/@value = //fhir:Observation[fhir:identifier/fhir:value/@value = 'RR-CD']/fhir:hasMember/fhir:reference/@value" />
+        <x:expect label="5. no member is listed twice" test="every $o in //fhir:Observation satisfies count($o/fhir:hasMember/fhir:reference/@value) = count(distinct-values($o/fhir:hasMember/fhir:reference/@value))" />
+        <x:expect label="6. hasMember comes after referenceRange and before derivedFrom and component" test="every $h in //fhir:Observation/fhir:hasMember satisfies empty($h/following-sibling::fhir:*[local-name() = ('referenceRange', 'method', 'bodySite', 'note', 'interpretation')])" />
+        <x:expect label="7. every urn:uuid reference in the bundle resolves to an entry" test="every $r in //fhir:reference/@value[starts-with(., 'urn:uuid:')] satisfies $r = //fhir:entry/fhir:fullUrl/@value" />
+    </x:scenario>
 </x:description>

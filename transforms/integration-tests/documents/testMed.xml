@@ -197,6 +197,94 @@
               </entryRelationship>
             </substanceAdministration>
           </entry>
+          <!-- 20261212 Claude (SG decision 2026-12-12, option 1): an administration with a sig and no dose or rate. FHIR allows no
+               dosage, so the sig text goes to note. MED-SIG-EVN-NODOSE has only the sig; MED-SIG-EVN-SAMETEXT also has its own
+               text naming the same cell, which is already the note, so the text is written once. -->
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="MED-SIG-EVN-SAMETEXT"/>
+              <text><reference value="#sig4"/></text>
+              
+              <statusCode code="completed"/>
+              <effectiveTime xsi:type="IVL_TS"><low value="20260726"/></effectiveTime>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/><manufacturedMaterial><code code="161" codeSystem="2.16.840.1.113883.6.88" displayName="acetaminophen"/></manufacturedMaterial></manufacturedProduct></consumable>
+              <entryRelationship typeCode="COMP">
+                <substanceAdministration classCode="SBADM" moodCode="EVN">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.147"/>
+                  <code code="76662-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Medication Instructions"/>
+                  <text><reference value="#sig4"/></text>
+                  <consumable><manufacturedProduct><manufacturedLabeledDrug nullFlavor="NA"/></manufacturedProduct></consumable>
+                </substanceAdministration>
+              </entryRelationship>
+            </substanceAdministration>
+          </entry>
+          <!-- 20261211 Claude (SG decision 2026-12-11, option 1): numbers CDA allows and FHIR does not (no digit before
+               the decimal point, a leading plus sign). MED-DECIMAL: period, dose, max dose and supply quantity.
+               MED-DECIMAL-RANGE: a period given as low and high. -->
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="INT">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="MED-DECIMAL"/>
+              <statusCode code="active"/>
+              <effectiveTime xsi:type="IVL_TS"><low value="20260726"/></effectiveTime>
+              <effectiveTime xsi:type="PIVL_TS" institutionSpecified="true" operator="A"><period unit="d" value=".5"/></effectiveTime>
+              <doseQuantity value="+.5" unit="mg"/>
+              <maxDoseQuantity><numerator value=".5" unit="g"/><denominator value="1" unit="d"/></maxDoseQuantity>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/><manufacturedMaterial><code code="161" codeSystem="2.16.840.1.113883.6.88" displayName="acetaminophen"/></manufacturedMaterial></manufacturedProduct></consumable>
+              <entryRelationship typeCode="REFR">
+                <supply classCode="SPLY" moodCode="RQO">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.17" extension="2014-06-09"/>
+                  <id root="2.16.840.1.113883.19.5" extension="MED-DECIMAL-SUPPLY"/>
+                  <statusCode code="active"/>
+                  <quantity value=".5"/>
+                </supply>
+              </entryRelationship>
+            </substanceAdministration>
+          </entry>
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="INT">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="MED-DECIMAL-RANGE"/>
+              <statusCode code="active"/>
+              <effectiveTime xsi:type="IVL_TS"><low value="20260726"/></effectiveTime>
+              <effectiveTime xsi:type="PIVL_TS" institutionSpecified="true" operator="A"><period><low value=".25" unit="d"/><high value=".5" unit="d"/></period></effectiveTime>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/><manufacturedMaterial><code code="161" codeSystem="2.16.840.1.113883.6.88" displayName="acetaminophen"/></manufacturedMaterial></manufacturedProduct></consumable>
+            </substanceAdministration>
+          </entry>
+          <!-- 20261211 Claude (SG decision 2026-12-11, option 1): medication time with no usable date. MED-BOUNDS-UNK: only a
+               null-flavored low (no boundsPeriod; the frequency is kept). MED-BOUNDS-UNK-ONLY: the same with
+               no frequency (no dosageInstruction at all). MED-BOUNDS-MIXED: a date start and an end
+               with a time on the same day (the end is written to the start's precision, as for other periods). -->
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="INT">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="MED-BOUNDS-UNK"/>
+              <statusCode code="active"/>
+              <effectiveTime xsi:type="IVL_TS"><low nullFlavor="UNK"/></effectiveTime>
+              <effectiveTime xsi:type="PIVL_TS" institutionSpecified="true" operator="A"><period unit="d" value="1"/></effectiveTime>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/><manufacturedMaterial><code code="161" codeSystem="2.16.840.1.113883.6.88" displayName="acetaminophen"/></manufacturedMaterial></manufacturedProduct></consumable>
+            </substanceAdministration>
+          </entry>
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="INT">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="MED-BOUNDS-UNK-ONLY"/>
+              <statusCode code="active"/>
+              <effectiveTime xsi:type="IVL_TS"><low nullFlavor="UNK"/></effectiveTime>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/><manufacturedMaterial><code code="161" codeSystem="2.16.840.1.113883.6.88" displayName="acetaminophen"/></manufacturedMaterial></manufacturedProduct></consumable>
+            </substanceAdministration>
+          </entry>
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="INT">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="MED-BOUNDS-MIXED"/>
+              <statusCode code="active"/>
+              <effectiveTime xsi:type="IVL_TS"><low value="20260726"/><high value="20260726103000+0000"/></effectiveTime>
+              <effectiveTime xsi:type="PIVL_TS" institutionSpecified="true" operator="A"><period unit="d" value="1"/></effectiveTime>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/><manufacturedMaterial><code code="161" codeSystem="2.16.840.1.113883.6.88" displayName="acetaminophen"/></manufacturedMaterial></manufacturedProduct></consumable>
+            </substanceAdministration>
+          </entry>
           <entry>
             <substanceAdministration classCode="SBADM" moodCode="INT">
               <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09"/>

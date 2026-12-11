@@ -10838,7 +10838,7 @@
                   <display value="21 weeks gestation of pregnancy"/>
                </coding>
                <coding>
-                  <system value="urn:oid:2.16.840.1.113883.6.103"/>
+                  <system value="http://hl7.org/fhir/sid/icd-9-cm"/>
                   <code value="V22.2"/>
                   <display value="21 weeks gestation of pregnancy"/>
                </coding>
@@ -10972,7 +10972,7 @@
                   <display value="Blunt abdominal trauma"/>
                </coding>
                <coding>
-                  <system value="urn:oid:2.16.840.1.113883.6.103"/>
+                  <system value="http://hl7.org/fhir/sid/icd-9-cm"/>
                   <code value="959.12"/>
                   <display value="Blunt abdominal trauma"/>
                </coding>
@@ -11061,7 +11061,7 @@
                   <display value="At risk for domestic violence"/>
                </coding>
                <coding>
-                  <system value="urn:oid:2.16.840.1.113883.6.103"/>
+                  <system value="http://hl7.org/fhir/sid/icd-9-cm"/>
                   <code value="V15.89"/>
                   <display value="At risk for domestic violence"/>
                </coding>
@@ -11191,11 +11191,14 @@
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01-->
                <reference value="urn:uuid:UUID264"/>
             </hasMember>
+            <hasMember><!--1.2.840.114350.1.72.3.4-->
+               <reference value="urn:uuid:UUID265"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID265"/>
+      <fullUrl value="urn:uuid:UUID266"/>
       <resource>
          <Organization>
             <meta>
@@ -11231,7 +11234,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID266"/>
+      <fullUrl value="urn:uuid:UUID267"/>
       <resource>
          <Organization>
             <meta>
@@ -11294,7 +11297,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID267"/>
+      <fullUrl value="urn:uuid:UUID268"/>
       <resource>
          <Provenance>
             <target>
@@ -11309,14 +11312,14 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID265"/>
+                  <reference value="urn:uuid:UUID266"/>
                </who>
             </agent>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID268"/>
+      <fullUrl value="urn:uuid:UUID269"/>
       <resource>
          <Provenance>
             <target>
@@ -11331,7 +11334,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID266"/>
+                  <reference value="urn:uuid:UUID267"/>
                </who>
             </agent>
          </Provenance>
@@ -11411,7 +11414,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T01:54:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID269"/>
+               <reference value="urn:uuid:UUID270"/>
             </performer>
             <valueString value="Negative"/>
             <note>
@@ -11420,11 +11423,14 @@
             <referenceRange>
                <text value="Negative mg/dL"/>
             </referenceRange>
+            <hasMember>
+               <reference value="urn:uuid:UUID271"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID269"/>
+      <fullUrl value="urn:uuid:UUID270"/>
       <resource>
          <Organization>
             <meta>
@@ -11459,7 +11465,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID270"/>
+      <fullUrl value="urn:uuid:UUID271"/>
       <resource><!--Processing as generic observation: :-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         -->
@@ -11489,7 +11495,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID271"/>
+      <fullUrl value="urn:uuid:UUID265"/>
       <resource><!--Processing as generic observation: 1.2.840.114350.1.72.3.4:-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:1.2.840.114350.1.72.3.4-->
@@ -11571,11 +11577,14 @@
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01-->
                <reference value="urn:uuid:UUID274"/>
             </hasMember>
+            <hasMember><!--1.2.840.114350.1.72.3.4-->
+               <reference value="urn:uuid:UUID275"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID275"/>
+      <fullUrl value="urn:uuid:UUID276"/>
       <resource>
          <Organization>
             <meta>
@@ -11611,7 +11620,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID276"/>
+      <fullUrl value="urn:uuid:UUID277"/>
       <resource>
          <Organization>
             <meta>
@@ -11674,7 +11683,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID277"/>
+      <fullUrl value="urn:uuid:UUID278"/>
       <resource>
          <Provenance>
             <target>
@@ -11689,14 +11698,14 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID275"/>
+                  <reference value="urn:uuid:UUID276"/>
                </who>
             </agent>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID278"/>
+      <fullUrl value="urn:uuid:UUID279"/>
       <resource>
          <Provenance>
             <target>
@@ -11711,7 +11720,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID276"/>
+                  <reference value="urn:uuid:UUID277"/>
                </who>
             </agent>
          </Provenance>
@@ -11791,7 +11800,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T05:06:30+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID279"/>
+               <reference value="urn:uuid:UUID280"/>
             </performer>
             <valueString value="Negative Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â Reference Range: Negative All Negative intrapartum Group B Strep by PCR results will be followed up by broth enhanced PCR."/>
             <note>
@@ -11804,7 +11813,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID279"/>
+      <fullUrl value="urn:uuid:UUID280"/>
       <resource>
          <Organization>
             <meta>
@@ -11839,7 +11848,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID280"/>
+      <fullUrl value="urn:uuid:UUID275"/>
       <resource><!--Processing as generic observation: 1.2.840.114350.1.72.3.4:-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:1.2.840.114350.1.72.3.4-->
@@ -11924,11 +11933,14 @@
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--1.2.840.114350.1.72.3.1-->
                <reference value="urn:uuid:UUID284"/>
             </hasMember>
+            <hasMember><!--1.2.840.114350.1.72.3.4-->
+               <reference value="urn:uuid:UUID285"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID285"/>
+      <fullUrl value="urn:uuid:UUID286"/>
       <resource>
          <Organization>
             <meta>
@@ -11964,7 +11976,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID286"/>
+      <fullUrl value="urn:uuid:UUID287"/>
       <resource>
          <Organization>
             <meta>
@@ -12027,7 +12039,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID287"/>
+      <fullUrl value="urn:uuid:UUID288"/>
       <resource>
          <Provenance>
             <target>
@@ -12042,14 +12054,14 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID285"/>
+                  <reference value="urn:uuid:UUID286"/>
                </who>
             </agent>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID288"/>
+      <fullUrl value="urn:uuid:UUID289"/>
       <resource>
          <Provenance>
             <target>
@@ -12064,7 +12076,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID286"/>
+                  <reference value="urn:uuid:UUID287"/>
                </who>
             </agent>
          </Provenance>
@@ -12144,7 +12156,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T05:09:49+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID289"/>
+               <reference value="urn:uuid:UUID290"/>
             </performer>
             <valueString value="Non-react"/>
             <note>
@@ -12160,7 +12172,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID289"/>
+      <fullUrl value="urn:uuid:UUID290"/>
       <resource>
          <Organization>
             <meta>
@@ -12224,7 +12236,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T05:09:49+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID290"/>
+               <reference value="urn:uuid:UUID291"/>
             </performer>
             <valueString value="Release to patient-&gt;Immediate"/>
             <note>
@@ -12234,7 +12246,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID290"/>
+      <fullUrl value="urn:uuid:UUID291"/>
       <resource>
          <Organization>
             <meta>
@@ -12268,7 +12280,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID291"/>
+      <fullUrl value="urn:uuid:UUID285"/>
       <resource><!--Processing as generic observation: 1.2.840.114350.1.72.3.4:-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:1.2.840.114350.1.72.3.4-->
@@ -12359,11 +12371,14 @@
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--1.2.840.114350.1.72.3.1-->
                <reference value="urn:uuid:UUID297"/>
             </hasMember>
+            <hasMember><!--1.2.840.114350.1.72.3.4-->
+               <reference value="urn:uuid:UUID298"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID298"/>
+      <fullUrl value="urn:uuid:UUID299"/>
       <resource>
          <Organization>
             <meta>
@@ -12399,7 +12414,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID299"/>
+      <fullUrl value="urn:uuid:UUID300"/>
       <resource>
          <Organization>
             <meta>
@@ -12462,7 +12477,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID300"/>
+      <fullUrl value="urn:uuid:UUID301"/>
       <resource>
          <Provenance>
             <target>
@@ -12477,14 +12492,14 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID298"/>
+                  <reference value="urn:uuid:UUID299"/>
                </who>
             </agent>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID301"/>
+      <fullUrl value="urn:uuid:UUID302"/>
       <resource>
          <Provenance>
             <target>
@@ -12499,7 +12514,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID299"/>
+                  <reference value="urn:uuid:UUID300"/>
                </who>
             </agent>
          </Provenance>
@@ -12579,7 +12594,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T04:13:31+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID302"/>
+               <reference value="urn:uuid:UUID303"/>
             </performer>
             <valueString value="O"/>
             <note>
@@ -12589,7 +12604,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID302"/>
+      <fullUrl value="urn:uuid:UUID303"/>
       <resource>
          <Organization>
             <meta>
@@ -12654,7 +12669,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T04:13:31+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID303"/>
+               <reference value="urn:uuid:UUID304"/>
             </performer>
             <valueString value="POS"/>
             <note>
@@ -12664,7 +12679,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID303"/>
+      <fullUrl value="urn:uuid:UUID304"/>
       <resource>
          <Organization>
             <meta>
@@ -12729,7 +12744,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T04:13:31+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID304"/>
+               <reference value="urn:uuid:UUID305"/>
             </performer>
             <valueString value="NEG"/>
             <note>
@@ -12739,7 +12754,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID304"/>
+      <fullUrl value="urn:uuid:UUID305"/>
       <resource>
          <Organization>
             <meta>
@@ -12803,7 +12818,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T04:13:31+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID305"/>
+               <reference value="urn:uuid:UUID306"/>
             </performer>
             <valueString value="Intended Date of Use:-&gt;1/3 Quantity (Units)-&gt;2"/>
             <note>
@@ -12813,7 +12828,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID305"/>
+      <fullUrl value="urn:uuid:UUID306"/>
       <resource>
          <Organization>
             <meta>
@@ -12847,7 +12862,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID306"/>
+      <fullUrl value="urn:uuid:UUID298"/>
       <resource><!--Processing as generic observation: 1.2.840.114350.1.72.3.4:-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:1.2.840.114350.1.72.3.4-->
@@ -12971,11 +12986,14 @@
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--1.2.840.114350.1.72.3.3-->
                <reference value="urn:uuid:UUID322"/>
             </hasMember>
+            <hasMember><!--1.2.840.114350.1.72.3.4-->
+               <reference value="urn:uuid:UUID323"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID323"/>
+      <fullUrl value="urn:uuid:UUID324"/>
       <resource>
          <Organization>
             <meta>
@@ -13011,7 +13029,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID324"/>
+      <fullUrl value="urn:uuid:UUID325"/>
       <resource>
          <Organization>
             <meta>
@@ -13074,7 +13092,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID325"/>
+      <fullUrl value="urn:uuid:UUID326"/>
       <resource>
          <Provenance>
             <target>
@@ -13089,14 +13107,14 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID323"/>
+                  <reference value="urn:uuid:UUID324"/>
                </who>
             </agent>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID326"/>
+      <fullUrl value="urn:uuid:UUID327"/>
       <resource>
          <Provenance>
             <target>
@@ -13111,7 +13129,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID324"/>
+                  <reference value="urn:uuid:UUID325"/>
                </who>
             </agent>
          </Provenance>
@@ -13191,7 +13209,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID327"/>
+               <reference value="urn:uuid:UUID328"/>
             </performer>
             <valueString value="Detected"/>
             <interpretation>
@@ -13214,7 +13232,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID327"/>
+      <fullUrl value="urn:uuid:UUID328"/>
       <resource>
          <Organization>
             <meta>
@@ -13280,7 +13298,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID328"/>
+               <reference value="urn:uuid:UUID329"/>
             </performer>
             <valueString value="see below"/>
             <note>
@@ -13293,7 +13311,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID328"/>
+      <fullUrl value="urn:uuid:UUID329"/>
       <resource>
          <Organization>
             <meta>
@@ -13359,7 +13377,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID329"/>
+               <reference value="urn:uuid:UUID330"/>
             </performer>
             <valueString value="Nasopharyngeal"/>
             <note>
@@ -13369,7 +13387,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID329"/>
+      <fullUrl value="urn:uuid:UUID330"/>
       <resource>
          <Organization>
             <meta>
@@ -13435,7 +13453,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID330"/>
+               <reference value="urn:uuid:UUID331"/>
             </performer>
             <valueString value="Not Given"/>
             <note>
@@ -13445,7 +13463,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID330"/>
+      <fullUrl value="urn:uuid:UUID331"/>
       <resource>
          <Organization>
             <meta>
@@ -13511,7 +13529,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID331"/>
+               <reference value="urn:uuid:UUID332"/>
             </performer>
             <valueString value="Not Given"/>
             <note>
@@ -13521,7 +13539,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID331"/>
+      <fullUrl value="urn:uuid:UUID332"/>
       <resource>
          <Organization>
             <meta>
@@ -13587,7 +13605,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID332"/>
+               <reference value="urn:uuid:UUID333"/>
             </performer>
             <valueString value="Not Given"/>
             <note>
@@ -13597,7 +13615,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID332"/>
+      <fullUrl value="urn:uuid:UUID333"/>
       <resource>
          <Organization>
             <meta>
@@ -13663,7 +13681,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID333"/>
+               <reference value="urn:uuid:UUID334"/>
             </performer>
             <valueString value="Not Given"/>
             <note>
@@ -13673,7 +13691,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID333"/>
+      <fullUrl value="urn:uuid:UUID334"/>
       <resource>
          <Organization>
             <meta>
@@ -13739,7 +13757,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID334"/>
+               <reference value="urn:uuid:UUID335"/>
             </performer>
             <valueString value="Not Given"/>
             <note>
@@ -13749,7 +13767,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID334"/>
+      <fullUrl value="urn:uuid:UUID335"/>
       <resource>
          <Organization>
             <meta>
@@ -13815,7 +13833,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID335"/>
+               <reference value="urn:uuid:UUID336"/>
             </performer>
             <valueString value="Not Given"/>
             <note>
@@ -13825,7 +13843,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID335"/>
+      <fullUrl value="urn:uuid:UUID336"/>
       <resource>
          <Organization>
             <meta>
@@ -13891,7 +13909,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID336"/>
+               <reference value="urn:uuid:UUID337"/>
             </performer>
             <valueString value="Not Given"/>
             <note>
@@ -13901,7 +13919,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID336"/>
+      <fullUrl value="urn:uuid:UUID337"/>
       <resource>
          <Organization>
             <meta>
@@ -13967,7 +13985,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID337"/>
+               <reference value="urn:uuid:UUID338"/>
             </performer>
             <valueString value="Not Given"/>
             <note>
@@ -13977,7 +13995,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID337"/>
+      <fullUrl value="urn:uuid:UUID338"/>
       <resource>
          <Organization>
             <meta>
@@ -14043,7 +14061,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID338"/>
+               <reference value="urn:uuid:UUID339"/>
             </performer>
             <valueString value="Not Given"/>
             <note>
@@ -14053,7 +14071,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID338"/>
+      <fullUrl value="urn:uuid:UUID339"/>
       <resource>
          <Organization>
             <meta>
@@ -14119,7 +14137,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID339"/>
+               <reference value="urn:uuid:UUID340"/>
             </performer>
             <valueString value="Not Given"/>
             <note>
@@ -14129,7 +14147,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID339"/>
+      <fullUrl value="urn:uuid:UUID340"/>
       <resource>
          <Organization>
             <meta>
@@ -14193,7 +14211,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:34:00+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID340"/>
+               <reference value="urn:uuid:UUID341"/>
             </performer>
             <valueString value="This COVID screening order is for patients WITHOUT ACTIVE COVID symptoms (i.e. screening or retesting after previous positive lab result). I acknowledge this screening order is for the following reason:-&gt;Labor \T\ Delivery"/>
             <note>
@@ -14203,7 +14221,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID340"/>
+      <fullUrl value="urn:uuid:UUID341"/>
       <resource>
          <Organization>
             <meta>
@@ -14271,7 +14289,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID341"/>
+      <fullUrl value="urn:uuid:UUID323"/>
       <resource><!--Processing as generic observation: 1.2.840.114350.1.72.3.4:-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:1.2.840.114350.1.72.3.4-->
@@ -14419,11 +14437,14 @@
             <hasMember><!--2.16.840.1.113883.10.20.22.4.2--><!--2.16.840.1.113883.10.20.22.4.2:2015-08-01--><!--1.2.840.114350.1.72.3.3-->
                <reference value="urn:uuid:UUID366"/>
             </hasMember>
+            <hasMember><!--1.2.840.114350.1.72.3.4-->
+               <reference value="urn:uuid:UUID367"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID367"/>
+      <fullUrl value="urn:uuid:UUID368"/>
       <resource>
          <Organization>
             <meta>
@@ -14459,7 +14480,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID368"/>
+      <fullUrl value="urn:uuid:UUID369"/>
       <resource>
          <Organization>
             <meta>
@@ -14522,7 +14543,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID369"/>
+      <fullUrl value="urn:uuid:UUID370"/>
       <resource>
          <Provenance>
             <target>
@@ -14537,14 +14558,14 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID367"/>
+                  <reference value="urn:uuid:UUID368"/>
                </who>
             </agent>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID370"/>
+      <fullUrl value="urn:uuid:UUID371"/>
       <resource>
          <Provenance>
             <target>
@@ -14559,7 +14580,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID368"/>
+                  <reference value="urn:uuid:UUID369"/>
                </who>
             </agent>
          </Provenance>
@@ -14639,7 +14660,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID371"/>
+               <reference value="urn:uuid:UUID372"/>
             </performer>
             <valueQuantity>
                <value value="9.5"/>
@@ -14663,7 +14684,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID371"/>
+      <fullUrl value="urn:uuid:UUID372"/>
       <resource>
          <Organization>
             <meta>
@@ -14728,7 +14749,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID372"/>
+               <reference value="urn:uuid:UUID373"/>
             </performer>
             <valueQuantity>
                <value value="4.31"/>
@@ -14752,7 +14773,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID372"/>
+      <fullUrl value="urn:uuid:UUID373"/>
       <resource>
          <Organization>
             <meta>
@@ -14817,7 +14838,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID373"/>
+               <reference value="urn:uuid:UUID374"/>
             </performer>
             <valueQuantity>
                <value value="12.0"/>
@@ -14841,7 +14862,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID373"/>
+      <fullUrl value="urn:uuid:UUID374"/>
       <resource>
          <Organization>
             <meta>
@@ -14906,7 +14927,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID374"/>
+               <reference value="urn:uuid:UUID375"/>
             </performer>
             <valueQuantity>
                <value value="36.0"/>
@@ -14937,7 +14958,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID374"/>
+      <fullUrl value="urn:uuid:UUID375"/>
       <resource>
          <Organization>
             <meta>
@@ -15002,7 +15023,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID375"/>
+               <reference value="urn:uuid:UUID376"/>
             </performer>
             <valueQuantity>
                <value value="83.5"/>
@@ -15026,7 +15047,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID375"/>
+      <fullUrl value="urn:uuid:UUID376"/>
       <resource>
          <Organization>
             <meta>
@@ -15091,7 +15112,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID376"/>
+               <reference value="urn:uuid:UUID377"/>
             </performer>
             <valueQuantity>
                <value value="27.8"/>
@@ -15115,7 +15136,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID376"/>
+      <fullUrl value="urn:uuid:UUID377"/>
       <resource>
          <Organization>
             <meta>
@@ -15180,7 +15201,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID377"/>
+               <reference value="urn:uuid:UUID378"/>
             </performer>
             <valueQuantity>
                <value value="33.3"/>
@@ -15204,7 +15225,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID377"/>
+      <fullUrl value="urn:uuid:UUID378"/>
       <resource>
          <Organization>
             <meta>
@@ -15269,7 +15290,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID378"/>
+               <reference value="urn:uuid:UUID379"/>
             </performer>
             <valueQuantity>
                <value value="13.2"/>
@@ -15293,7 +15314,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID378"/>
+      <fullUrl value="urn:uuid:UUID379"/>
       <resource>
          <Organization>
             <meta>
@@ -15358,7 +15379,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID379"/>
+               <reference value="urn:uuid:UUID380"/>
             </performer>
             <valueQuantity>
                <value value="294.0"/>
@@ -15382,7 +15403,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID379"/>
+      <fullUrl value="urn:uuid:UUID380"/>
       <resource>
          <Organization>
             <meta>
@@ -15447,7 +15468,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID380"/>
+               <reference value="urn:uuid:UUID381"/>
             </performer>
             <valueQuantity>
                <value value="0.0"/>
@@ -15458,11 +15479,14 @@
             <referenceRange>
                <text value="0.0 - 0.1 /100(WBCs)"/>
             </referenceRange>
+            <hasMember>
+               <reference value="urn:uuid:UUID382"/>
+            </hasMember>
          </Observation>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID380"/>
+      <fullUrl value="urn:uuid:UUID381"/>
       <resource>
          <Organization>
             <meta>
@@ -15497,7 +15521,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID381"/>
+      <fullUrl value="urn:uuid:UUID382"/>
       <resource><!--Processing as generic observation: :-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         -->
@@ -15552,7 +15576,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID382"/>
+               <reference value="urn:uuid:UUID383"/>
             </performer>
             <valueQuantity>
                <value value="84.5"/>
@@ -15565,7 +15589,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID382"/>
+      <fullUrl value="urn:uuid:UUID383"/>
       <resource>
          <Organization>
             <meta>
@@ -15630,7 +15654,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID383"/>
+               <reference value="urn:uuid:UUID384"/>
             </performer>
             <valueQuantity>
                <value value="13.1"/>
@@ -15643,7 +15667,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID383"/>
+      <fullUrl value="urn:uuid:UUID384"/>
       <resource>
          <Organization>
             <meta>
@@ -15708,7 +15732,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID384"/>
+               <reference value="urn:uuid:UUID385"/>
             </performer>
             <valueQuantity>
                <value value="1.7"/>
@@ -15721,7 +15745,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID384"/>
+      <fullUrl value="urn:uuid:UUID385"/>
       <resource>
          <Organization>
             <meta>
@@ -15786,7 +15810,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID385"/>
+               <reference value="urn:uuid:UUID386"/>
             </performer>
             <valueQuantity>
                <value value="0.1"/>
@@ -15799,7 +15823,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID385"/>
+      <fullUrl value="urn:uuid:UUID386"/>
       <resource>
          <Organization>
             <meta>
@@ -15864,7 +15888,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID386"/>
+               <reference value="urn:uuid:UUID387"/>
             </performer>
             <valueQuantity>
                <value value="0.3"/>
@@ -15877,7 +15901,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID386"/>
+      <fullUrl value="urn:uuid:UUID387"/>
       <resource>
          <Organization>
             <meta>
@@ -15942,7 +15966,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID387"/>
+               <reference value="urn:uuid:UUID388"/>
             </performer>
             <valueQuantity>
                <value value="0.3"/>
@@ -15955,7 +15979,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID387"/>
+      <fullUrl value="urn:uuid:UUID388"/>
       <resource>
          <Organization>
             <meta>
@@ -16020,7 +16044,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID388"/>
+               <reference value="urn:uuid:UUID389"/>
             </performer>
             <valueQuantity>
                <value value="8.1"/>
@@ -16051,7 +16075,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID388"/>
+      <fullUrl value="urn:uuid:UUID389"/>
       <resource>
          <Organization>
             <meta>
@@ -16116,7 +16140,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID389"/>
+               <reference value="urn:uuid:UUID390"/>
             </performer>
             <valueQuantity>
                <value value="1.3"/>
@@ -16140,7 +16164,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID389"/>
+      <fullUrl value="urn:uuid:UUID390"/>
       <resource>
          <Organization>
             <meta>
@@ -16205,7 +16229,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID390"/>
+               <reference value="urn:uuid:UUID391"/>
             </performer>
             <valueQuantity>
                <value value="0.2"/>
@@ -16229,7 +16253,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID390"/>
+      <fullUrl value="urn:uuid:UUID391"/>
       <resource>
          <Organization>
             <meta>
@@ -16294,7 +16318,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID391"/>
+               <reference value="urn:uuid:UUID392"/>
             </performer>
             <valueQuantity>
                <value value="0.0"/>
@@ -16318,7 +16342,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID391"/>
+      <fullUrl value="urn:uuid:UUID392"/>
       <resource>
          <Organization>
             <meta>
@@ -16383,7 +16407,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID392"/>
+               <reference value="urn:uuid:UUID393"/>
             </performer>
             <valueQuantity>
                <value value="0.0"/>
@@ -16407,7 +16431,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID392"/>
+      <fullUrl value="urn:uuid:UUID393"/>
       <resource>
          <Organization>
             <meta>
@@ -16472,7 +16496,7 @@
             </subject>
             <effectiveDateTime value="2023-01-04T07:21:45+00:00"/>
             <performer>
-               <reference value="urn:uuid:UUID393"/>
+               <reference value="urn:uuid:UUID394"/>
             </performer>
             <valueQuantity>
                <value value="0.0"/>
@@ -16496,7 +16520,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID393"/>
+      <fullUrl value="urn:uuid:UUID394"/>
       <resource>
          <Organization>
             <meta>
@@ -16565,7 +16589,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID394"/>
+      <fullUrl value="urn:uuid:UUID367"/>
       <resource><!--Processing as generic observation: 1.2.840.114350.1.72.3.4:-->
          <Observation><!--WARNING: No profiles found for any of the following templates:
                         urn:hl7ii:1.2.840.114350.1.72.3.4-->

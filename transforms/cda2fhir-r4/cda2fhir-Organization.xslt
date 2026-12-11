@@ -111,8 +111,8 @@
       <xsl:if test="cda:participantRole/cda:playingEntity/cda:name/text()">
         <name value="{cda:participantRole/cda:playingEntity/cda:name}" />
       </xsl:if>
-      <xsl:apply-templates select="cda:participantRole/cda:telecom" />
-      <xsl:apply-templates select="cda:participantRole/cda:addr" />
+      <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="cda:participantRole/cda:telecom" /></xsl:call-template>
+      <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="cda:participantRole/cda:addr" /></xsl:call-template>
     </Organization>
   </xsl:template>
 
@@ -154,8 +154,8 @@
       <xsl:if test="cda:participantRole/cda:playingEntity/cda:name/text()">
         <name value="{cda:participantRole/cda:playingEntity/cda:name}" />
       </xsl:if>
-      <xsl:apply-templates select="cda:participantRole/cda:telecom" />
-      <xsl:apply-templates select="cda:participantRole/cda:addr" />
+      <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="cda:participantRole/cda:telecom" /></xsl:call-template>
+      <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="cda:participantRole/cda:addr" /></xsl:call-template>
     </Organization>
   </xsl:template>
 
@@ -272,18 +272,18 @@
              otherwise such a telecom would switch off the fallback and leave the resource with none. -->
         <!-- If the organization has a telecom, use it -->
         <xsl:when test="cda:telecom[normalize-space(@value) or @nullFlavor]">
-          <xsl:apply-templates select="cda:telecom" />
+          <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="cda:telecom" /></xsl:call-template>
         </xsl:when>
         <!-- If the parent role has a telcom, use that -->
         <xsl:when test="$vInheritRoleContact and parent::*/cda:telecom[normalize-space(@value) or @nullFlavor]">
-          <xsl:apply-templates select="parent::*/cda:telecom" />
+          <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="parent::*/cda:telecom" /></xsl:call-template>
         </xsl:when>
         <!-- else if a sibling has a telecom, use that -->
         <xsl:when test="$vInheritRoleContact and preceding-sibling::*/cda:telecom[normalize-space(@value) or @nullFlavor]">
-          <xsl:apply-templates select="preceding-sibling::*/cda:telecom" />
+          <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="preceding-sibling::*/cda:telecom" /></xsl:call-template>
         </xsl:when>
         <xsl:when test="$vInheritRoleContact and following-sibling::*/cda:telecom[normalize-space(@value) or @nullFlavor]">
-          <xsl:apply-templates select="following-sibling::*/cda:telecom" />
+          <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="following-sibling::*/cda:telecom" /></xsl:call-template>
         </xsl:when>
         <xsl:otherwise>
           <telecom>
@@ -301,18 +301,18 @@
       <xsl:choose>
         <!-- If the organization has an address, use it -->
         <xsl:when test="cda:addr">
-          <xsl:apply-templates select="cda:addr" />
+          <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="cda:addr" /></xsl:call-template>
         </xsl:when>
         <!-- else if the parent role has an address, use that -->
         <xsl:when test="$vInheritRoleContact and parent::*/cda:addr">
-          <xsl:apply-templates select="parent::*/cda:addr" />
+          <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="parent::*/cda:addr" /></xsl:call-template>
         </xsl:when>
         <!-- else if a sibling has an address, use that -->
         <xsl:when test="$vInheritRoleContact and preceding-sibling::*/cda:addr">
-          <xsl:apply-templates select="preceding-sibling::*/cda:addr" />
+          <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="preceding-sibling::*/cda:addr" /></xsl:call-template>
         </xsl:when>
         <xsl:when test="$vInheritRoleContact and following-sibling::*/cda:addr">
-          <xsl:apply-templates select="following-sibling::*/cda:addr" />
+          <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="following-sibling::*/cda:addr" /></xsl:call-template>
         </xsl:when>
         <xsl:otherwise>
           <address>
@@ -350,5 +350,23 @@
       </xsl:otherwise>
     </xsl:choose>
     <xsl:apply-templates select="$vPossibleOtherOrgIdentifiers" />
+  </xsl:template>
+  <!-- 20261212 Claude (SG decision 2026-12-12, option 1): telecom and address of an Organization.
+       FHIR forbids use 'home' on an organization's address (org-2) and telecom (org-3). A source that sends
+       one with a home use (addr use="H", telecom use="HP") is wrong data, but the transform must not write
+       invalid FHIR: the telecom or address is written as usual and the use is left out. Nothing is put in
+       its place. Every Organization in this file writes its telecom and address through this template. -->
+  <xsl:template name="organization-contact">
+    <xsl:param name="pNodes" as="node()*" />
+    <xsl:variable name="vContact">
+      <xsl:apply-templates select="$pNodes" />
+    </xsl:variable>
+    <xsl:apply-templates select="$vContact/node()" mode="organization-contact" />
+  </xsl:template>
+  <xsl:template match="fhir:telecom/fhir:use[@value = 'home'] | fhir:address/fhir:use[@value = 'home']" mode="organization-contact" />
+  <xsl:template match="@* | node()" mode="organization-contact">
+    <xsl:copy>
+      <xsl:apply-templates select="@* | node()" mode="organization-contact" />
+    </xsl:copy>
   </xsl:template>
 </xsl:stylesheet>

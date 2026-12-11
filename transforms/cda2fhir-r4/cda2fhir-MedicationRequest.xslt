@@ -102,6 +102,12 @@
            only a max dose lost its maxDosePerPeriod) -->
       <xsl:if
         test="cda:text or cda:entryRelationship/cda:substanceAdministration[cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.147']/cda:text or cda:approachSiteCode or cda:routeCode or (not(cda:doseQuantity/@nullFlavor) and cda:doseQuantity) or cda:rateQuantity[@value or cda:low/@value or cda:high/@value] or cda:effectiveTime[@xsi:type = 'IVL_TS'] or cda:effectiveTime[@operator = 'A'] or cda:effectiveTime[@value] or cda:maxDoseQuantity">
+        <!-- 20261211 Claude (SG decision 2026-12-11, option 1): the dosageInstruction is built in a variable and
+             written without any element that ended up with no attribute and no content (mode
+             medication-request-prune below). A medication whose only time is a null-flavored low used to
+             give an empty boundsPeriod; with no frequency either it would give an empty repeat, timing and
+             dosageInstruction. -->
+        <xsl:variable name="vDosageInstruction">
         <dosageInstruction>
           <!-- text
                20261211 Claude (SG decision 2026-12-11, option 1): the Medication Free Text Sig (C-CDA 22.4.147, code
@@ -217,7 +223,7 @@
                 <xsl:if test="cda:maxDoseQuantity/cda:numerator/@value">
                   <value>
                     <xsl:attribute name="value">
-                      <xsl:value-of select="cda:maxDoseQuantity/cda:numerator/@value" />
+                      <xsl:value-of select="lcg:fhirDecimal(cda:maxDoseQuantity/cda:numerator/@value)" />
                     </xsl:attribute>
                   </value>
                 </xsl:if>
@@ -235,7 +241,7 @@
                 <xsl:if test="cda:maxDoseQuantity/cda:denominator/@value">
                   <value>
                     <xsl:attribute name="value">
-                      <xsl:value-of select="cda:maxDoseQuantity/cda:denominator/@value" />
+                      <xsl:value-of select="lcg:fhirDecimal(cda:maxDoseQuantity/cda:denominator/@value)" />
                     </xsl:attribute>
                   </value>
                 </xsl:if>
@@ -251,6 +257,8 @@
             </maxDosePerPeriod>
           </xsl:if>
         </dosageInstruction>
+        </xsl:variable>
+        <xsl:apply-templates select="$vDosageInstruction/node()" mode="medication-request-prune" />
       </xsl:if>
       <!-- dispenseRequest -->
       <xsl:if test="cda:repeatNumber/@value > 0 or 
@@ -298,7 +306,7 @@
           <xsl:if test="cda:entryRelationship/cda:supply[cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.17']]/cda:quantity/@value">
             <quantity>
               <value>
-                <xsl:attribute name="value" select="cda:entryRelationship/cda:supply[cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.17']]/cda:quantity/@value" />
+                <xsl:attribute name="value" select="lcg:fhirDecimal((cda:entryRelationship/cda:supply[cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.17']]/cda:quantity/@value)[1])" />
               </value>
             </quantity>
           </xsl:if>
@@ -314,14 +322,35 @@
   </xsl:template>
   
   <xsl:template match="cda:effectiveTime[@xsi:type = 'IVL_TS']" mode="medication-request">
-    <boundsPeriod>
-      <xsl:if test="cda:low[not(@nullFlavor)]">
-        <start value="{lcg:cdaTS2date(cda:low/@value)}" />
-      </xsl:if>
-      <xsl:if test="cda:high[not(@nullFlavor)]">
-        <end value="{lcg:cdaTS2date(cda:high/@value)}" />
-      </xsl:if>
-    </boundsPeriod>
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): boundsPeriod is written only when it has a start or an
+         end. A low that is null-flavored (or has no value) with no high used to give an empty boundsPeriod
+         element, which is invalid. The end now follows the mixed-precision rule of the other periods
+         (lcg:periodEnd in cda-to-fhir-datatypes.xslt). -->
+    <xsl:if test="cda:low[not(@nullFlavor)]/@value or cda:high[not(@nullFlavor)]/@value">
+      <boundsPeriod>
+        <xsl:if test="cda:low[not(@nullFlavor)]/@value">
+          <start value="{lcg:cdaTS2date(cda:low/@value)}" />
+        </xsl:if>
+        <xsl:if test="cda:high[not(@nullFlavor)]/@value">
+          <end value="{lcg:periodEnd(cda:high/@value, cda:low[not(@nullFlavor)]/@value)}" />
+        </xsl:if>
+      </boundsPeriod>
+    </xsl:if>
+  </xsl:template>
+  <!-- 20261211 Claude: copy without elements that have no attribute and no surviving content -->
+  <xsl:template match="fhir:*" mode="medication-request-prune">
+    <xsl:variable name="vContent">
+      <xsl:apply-templates select="node()" mode="medication-request-prune" />
+    </xsl:variable>
+    <xsl:if test="@* or $vContent/*">
+      <xsl:copy>
+        <xsl:copy-of select="@*" />
+        <xsl:copy-of select="$vContent/node()" />
+      </xsl:copy>
+    </xsl:if>
+  </xsl:template>
+  <xsl:template match="comment() | text()" mode="medication-request-prune">
+    <xsl:copy />
   </xsl:template>
   <xsl:template match="cda:repeatNumber" mode="medication-request">
     <xsl:variable name="vRepeats" select="@value - 1" />
@@ -336,7 +365,7 @@
       <xsl:when test="cda:period/@value and not(cda:period/cda:low) and not(cda:period/cda:high)">
         <period>
           <xsl:attribute name="value">
-            <xsl:value-of select="normalize-space(cda:period/@value)" />
+            <xsl:value-of select="lcg:fhirDecimal(cda:period/@value)" />
           </xsl:attribute>
         </period>
         <periodUnit value="{cda:period/@unit}" />
@@ -344,12 +373,12 @@
       <xsl:when test="not(cda:period/@value) and cda:period/cda:low/@value and cda:period/cda:high/@value">
         <period>
           <xsl:attribute name="value">
-            <xsl:value-of select="cda:period/cda:low/@value" />
+            <xsl:value-of select="lcg:fhirDecimal(cda:period/cda:low/@value)" />
           </xsl:attribute>
         </period>
         <periodMax>
           <xsl:attribute name="value">
-            <xsl:value-of select="cda:period/cda:high/@value" />
+            <xsl:value-of select="lcg:fhirDecimal(cda:period/cda:high/@value)" />
           </xsl:attribute>
         </periodMax>
         <periodUnit value="{cda:period/cda:low/@unit}" />
@@ -357,7 +386,7 @@
       <xsl:when test="not(cda:period/@value) and cda:period/cda:low/@value">
         <period>
           <xsl:attribute name="value">
-            <xsl:value-of select="cda:period/cda:low/@value" />
+            <xsl:value-of select="lcg:fhirDecimal(cda:period/cda:low/@value)" />
           </xsl:attribute>
         </period>
         <periodUnit value="{cda:period/cda:low/@unit}" />
@@ -365,7 +394,7 @@
       <xsl:when test="not(cda:period/@value) and not(cda:period/cda:low/@value) and cda:period/cda:high/@value">
         <period>
           <xsl:attribute name="value">
-            <xsl:value-of select="cda:period/cda:high/@value" />
+            <xsl:value-of select="lcg:fhirDecimal(cda:period/cda:high/@value)" />
           </xsl:attribute>
         </period>
         <periodUnit value="{cda:period/cda:high/@unit}" />

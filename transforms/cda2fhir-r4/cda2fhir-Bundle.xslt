@@ -31,6 +31,31 @@
     <xsl:comment>WARNING: Composition.section.entry omitted - no resource was created for the CDA entry it referred to</xsl:comment>
   </xsl:template>
 
+  <!-- 20261212 Claude (SG decision 2026-12-12, option 2, code "unavailable"): a Plan of Treatment section
+       (LOINC 18776-5) left with no entries gets an emptyReason. The eICR CDA guide makes every entry of that
+       section optional (CONF:1098-7726 and following, CONF:4527-1092, CONF:4527-1094), so a section with
+       narrative only is valid and is carried. "unavailable" says only that no coded entries were available;
+       the narrative is kept as it is. Done in this pass because only here is it known which entries
+       survive: it covers a section with no CDA entry and a section whose every entry was dropped above.
+       eicr-composition 2.1.2 still requires an entry in this slice (entry 1..*), so the validator reports it
+       until the IG changes. Other narrative-only sections are not empty lists and get no emptyReason.
+       emptyReason goes after entry and before any nested section. -->
+  <xsl:template
+    match="fhir:Composition/fhir:section[fhir:code/fhir:coding[fhir:system/@value = 'http://loinc.org']/fhir:code/@value = '18776-5'][not(fhir:emptyReason)][not(fhir:entry[not(starts-with(fhir:reference/@value, 'urn:uuid:')) or key('bundle-fullUrl-key', fhir:reference/@value)])]"
+    mode="drop-unresolved-section-entries">
+    <xsl:copy>
+      <xsl:apply-templates select="@* | node()[not(self::fhir:section)]" mode="drop-unresolved-section-entries" />
+      <emptyReason>
+        <coding>
+          <system value="http://terminology.hl7.org/CodeSystem/list-empty-reason" />
+          <code value="unavailable" />
+          <display value="Unavailable" />
+        </coding>
+      </emptyReason>
+      <xsl:apply-templates select="fhir:section" mode="drop-unresolved-section-entries" />
+    </xsl:copy>
+  </xsl:template>
+
   <xsl:template match="/" mode="convert-build">
     <Bundle>
       <!-- Generates an id that is unique for the node. It will always be the same for the same id. Should be unique across 

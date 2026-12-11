@@ -357,14 +357,17 @@
            already list) each get a bundle entry from the organizer's bundle-entry template, but the panel
            did not reference them and neither did the section, so they were left unreferenced. Components
            whose template is in templates-to-suppress.xml produce no resource and are skipped. -->
-      <xsl:if test="cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.66']">
-        <xsl:for-each
-          select="cda:component/cda:observation[not(cda:templateId[@root = ('2.16.840.1.113883.10.20.22.4.2', '2.16.840.1.113883.10.20.22.4.27')])][not(cda:templateId[key('templates-to-suppress-key', @root)])]">
-          <hasMember>
-            <xsl:apply-templates select="." mode="reference" />
-          </hasMember>
-        </xsl:for-each>
-      </xsl:if>
+      <!-- 20261212 Claude (SG decision 2026-12-12, option 1): the rule above now holds for every organizer this
+           template writes (Result, Vital Signs and Functional Status), not only the Functional Status
+           Organizer. A Result Organizer component that is not a Result Observation (for example a sender's
+           own template) and an organizer nested in the organizer each get a bundle entry, and nothing
+           referenced them. -->
+      <xsl:for-each
+        select="cda:component/cda:observation[not(cda:templateId[@root = ('2.16.840.1.113883.10.20.22.4.2', '2.16.840.1.113883.10.20.22.4.27')])][not(cda:templateId[key('templates-to-suppress-key', @root)])] | cda:component/cda:organizer[not(cda:templateId[key('templates-to-suppress-key', @root)])]">
+        <hasMember>
+          <xsl:apply-templates select="." mode="reference" />
+        </hasMember>
+      </xsl:for-each>
     </Observation>
   </xsl:template>
 
@@ -552,13 +555,20 @@
       </xsl:apply-templates>
 
       <!-- method -->
-      <xsl:apply-templates select="cda:methodCode">
-        <xsl:with-param name="pElementName" select="'method'" />
-        <xsl:with-param name="pIncludeCoding" select="true()" />
-      </xsl:apply-templates>
+      <xsl:call-template name="observation-method" />
 
       <!-- referenceRange -->
       <xsl:apply-templates select="cda:referenceRange" />
+      <!-- hasMember
+           20261212 Claude (SG decision 2026-12-12, option 1): an observation nested in a Result or Vital Sign
+           Observation gets a bundle entry (the generic observation bundle-entry template walks every
+           entryRelationship) but was not referenced by anything. Same guard as the generic observation's
+           hasMember: suppressed and null-flavored children produce no resource. -->
+      <xsl:for-each select="cda:entryRelationship/cda:observation[not(@nullFlavor)][not(cda:templateId[key('templates-to-suppress-key', @root)])]">
+        <hasMember>
+          <xsl:apply-templates select="." mode="reference" />
+        </hasMember>
+      </xsl:for-each>
     </Observation>
   </xsl:template>
 
@@ -633,10 +643,7 @@
       </xsl:apply-templates>
 
       <!-- method -->
-      <xsl:apply-templates select="cda:methodCode">
-        <xsl:with-param name="pElementName" select="'method'" />
-        <xsl:with-param name="pIncludeCoding" select="true()" />
-      </xsl:apply-templates>
+      <xsl:call-template name="observation-method" />
 
       <!-- referenceRange -->
       <xsl:apply-templates select="cda:referenceRange" />
@@ -1004,10 +1011,7 @@
         </xsl:otherwise>
       </xsl:choose>
       <!-- Adding method -->
-      <xsl:apply-templates select="cda:methodCode">
-        <xsl:with-param name="pElementName" select="'method'" />
-        <xsl:with-param name="pIncludeCoding" select="true()" />
-      </xsl:apply-templates>
+      <xsl:call-template name="observation-method" />
 
       <!-- The entryRelationships (other than Pregnancy Outcome) -->
       <!-- 20261125 Claude (RT-B15): 15.3.1 is the older Estimated Date of Delivery template -->
@@ -1840,10 +1844,7 @@
       </xsl:apply-templates>
 
       <!-- method -->
-      <xsl:apply-templates select="cda:methodCode">
-        <xsl:with-param name="pElementName" select="'method'" />
-        <xsl:with-param name="pIncludeCoding" select="true()" />
-      </xsl:apply-templates>
+      <xsl:call-template name="observation-method" />
       <!-- specimen -->
       <xsl:apply-templates
         select="ancestor::cda:organizer/cda:component/cda:procedure[cda:templateId[@root = '2.16.840.1.113883.10.20.22.4.415']] | ancestor::cda:organizer/cda:component/cda:procedure[cda:code[@code = '17636008']]"
@@ -1943,4 +1944,33 @@
     </Observation>
   </xsl:template>
 
+  <!-- 20261211 Claude (SG decision 2026-12-11, option 1): Observation.method from cda:methodCode.
+       C-CDA allows more than one methodCode on an observation; FHIR Observation.method is 0..1, and each
+       methodCode used to become its own method (a validator error). One methodCode is written exactly as
+       before. With more than one, a single method holds every coding the separate ones would have had, in
+       document order, and its text is their texts joined by "; ". -->
+  <xsl:template name="observation-method">
+    <xsl:variable name="vMethods">
+      <xsl:apply-templates select="cda:methodCode">
+        <xsl:with-param name="pElementName" select="'method'" />
+        <xsl:with-param name="pIncludeCoding" select="true()" />
+      </xsl:apply-templates>
+    </xsl:variable>
+    <xsl:choose>
+      <xsl:when test="count($vMethods/fhir:method) le 1">
+        <xsl:copy-of select="$vMethods/node()" />
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:variable name="vTexts" select="distinct-values($vMethods/fhir:method/fhir:text/@value[normalize-space()])" />
+        <method>
+          <!-- an extension (a data-absent-reason from a null-flavored methodCode) only when no methodCode gave a coding, and then one -->
+          <xsl:copy-of select="if ($vMethods/fhir:method/fhir:coding) then () else ($vMethods/fhir:method/fhir:extension)[1]" />
+          <xsl:copy-of select="$vMethods/fhir:method/fhir:coding" />
+          <xsl:if test="exists($vTexts)">
+            <text value="{string-join($vTexts, '; ')}" />
+          </xsl:if>
+        </method>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
 </xsl:stylesheet>

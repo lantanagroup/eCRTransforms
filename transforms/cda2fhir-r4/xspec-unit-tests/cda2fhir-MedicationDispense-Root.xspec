@@ -53,7 +53,8 @@
             test="//fhir:MedicationDispense[fhir:identifier/fhir:value/@value = 'DISPENSED-RQO']/fhir:authorizingPrescription/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:MedicationRequest/fhir:identifier/fhir:value/@value = 'PLAN-RQO']/fhir:fullUrl/@value" />
         <x:expect label="5. no section entry references a supply order" test="every $r in //fhir:Composition/fhir:section/fhir:entry/fhir:reference/@value satisfies exists(//fhir:entry[fhir:fullUrl/@value = $r])" />
         <x:expect label="6. every reference in the bundle resolves" test="every $r in //fhir:reference/@value[starts-with(., 'urn:uuid:')] satisfies exists(//fhir:entry[fhir:fullUrl/@value = $r])" />
-        <x:expect label="7. control: the INT medication still has its dispenseRequest" test="count(//fhir:MedicationRequest/fhir:dispenseRequest) = 4" />
+        <!-- 20261211 Claude: 4 -> 5, testMed.xml gained MED-DECIMAL, a planned medication with a supply order -->
+        <x:expect label="7. control: the INT medication still has its dispenseRequest" test="count(//fhir:MedicationRequest/fhir:dispenseRequest) = 5" />
     </x:scenario>
 
 </x:description>

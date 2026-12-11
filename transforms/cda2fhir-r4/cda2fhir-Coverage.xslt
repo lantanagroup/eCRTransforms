@@ -188,8 +188,9 @@
                 </name>
             </xsl:if>
               -->
-            <xsl:apply-templates select="cda:telecom" />
-            <xsl:apply-templates select="cda:addr" />
+            <!-- 20261212 Claude (SG decision 2026-12-12): no use 'home' on an organization (organization-contact in cda2fhir-Organization.xslt) -->
+            <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="cda:telecom" /></xsl:call-template>
+            <xsl:call-template name="organization-contact"><xsl:with-param name="pNodes" select="cda:addr" /></xsl:call-template>
         </Organization>
     </xsl:template>
 

@@ -27,7 +27,14 @@
   <map code="3141-9" display="Body weight Measured" />
   <map code="39156-5" display="Body mass index (BMI) [Ratio]" />
   <map code="2710-2" display="Deprecated Oxygen saturation in Capillary blood by Oximetry" />
-  <map code="63893-2" display="Outcome of pregnancy" />
+  <!-- 20261212 Claude (SG decision 2026-12-12, option 2): displays an eCR profile fixes by pattern on Observation.code.
+       profileFixed="true" means the display is written for this code in this code system (oid) whether or not
+       the source sent a displayName, and replaces a different one. Rows without it only replace a displayName
+       the source did send (the long-standing behaviour).
+       us-ph-pregnancy-outcome-observation, us-ph-characteristics-of-home-environment, us-ph-postpartum-status. -->
+  <map code="63893-2" display="Outcome of pregnancy" oid="2.16.840.1.113883.6.1" profileFixed="true" />
+  <map code="75274-1" display="Characteristics of residence" oid="2.16.840.1.113883.6.1" profileFixed="true" />
+  <map code="249197004" display="Maternal condition during puerperium (observable entity)" oid="2.16.840.1.113883.6.96" profileFixed="true" />
   <map code="11369-6" display="History of Immunization note" />
   <map code="42349-1" display="Reason for referral (narrative)" />
   <map code="94307-6" display="SARS-CoV-2 (COVID-19) N gene [Presence] in Specimen by Nucleic acid amplification using CDC primer-probe set N1" />

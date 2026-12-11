@@ -459,21 +459,21 @@
         <xsl:when test="cda:period/@value and not(cda:period/cda:low) and not(cda:period/cda:high)">
           <duration>
             <xsl:attribute name="value">
-              <xsl:value-of select="normalize-space(cda:period/@value)" />
+              <xsl:value-of select="lcg:fhirDecimal(cda:period/@value)" />
             </xsl:attribute>
           </duration>
         </xsl:when>
         <xsl:when test="not(cda:period/@value) and cda:period/cda:low/@value">
           <duration>
             <xsl:attribute name="value">
-              <xsl:value-of select="cda:period/cda:low/@value" />
+              <xsl:value-of select="lcg:fhirDecimal(cda:period/cda:low/@value)" />
             </xsl:attribute>
           </duration>
         </xsl:when>
         <xsl:when test="not(cda:period/@value) and not(cda:period/cda:low/@value) and cda:period/cda:high/@value">
           <duration>
             <xsl:attribute name="value">
-              <xsl:value-of select="cda:period/cda:high/@value" />
+              <xsl:value-of select="lcg:fhirDecimal(cda:period/cda:high/@value)" />
             </xsl:attribute>
           </duration>
         </xsl:when>
@@ -629,18 +629,23 @@
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
+  <!-- 20261211 Claude (SG decision 2026-12-11, option 1): a CDA number written as a valid FHIR decimal.
+       CDA allows forms FHIR does not: no digit before the decimal point (".5", "-.5"), a leading plus
+       sign ("+5"), no digit after the point ("5."). They become "0.5", "-0.5", "5" and "5". The number
+       itself is never changed and nothing is rounded; anything else is returned as sent, trimmed.
+       Use this wherever a CDA @value is written to a FHIR decimal (Quantity.value, timing period, ...). -->
+  <xsl:function name="lcg:fhirDecimal" as="xs:string">
+    <xsl:param name="pValue" as="xs:string?" />
+    <xsl:variable name="vNoPlus" select="replace(normalize-space($pValue), '^\+([0-9.])', '$1')" />
+    <xsl:variable name="vLeadingZero" select="replace($vNoPlus, '^(-?)\.([0-9])', '$10.$2')" />
+    <xsl:sequence select="replace($vLeadingZero, '^(-?[0-9]+)\.$', '$1')" />
+  </xsl:function>
   <!-- TEMPLATE: Add a leading zero to a real number that start with .
-         FHIR doesn't like values such as ".4" -->
+         FHIR doesn't like values such as ".4"
+       20261211 Claude: now lcg:fhirDecimal (above), which also handles a sign and ".0"; kept for its callers. -->
   <xsl:template name="add-leading-zero-to-real">
     <xsl:param name="pValue" />
-    <xsl:choose>
-      <xsl:when test="number($pValue) and starts-with($pValue, '.')">
-        <xsl:value-of select="concat('0', $pValue)" />
-      </xsl:when>
-      <xsl:otherwise>
-        <xsl:value-of select="$pValue" />
-      </xsl:otherwise>
-    </xsl:choose>
+    <xsl:value-of select="lcg:fhirDecimal(string($pValue))" />
   </xsl:template>
   <!-- 20261125 Claude (SG decision 2026-11-25, re-trace finding RT-C4): units of dose and rate quantities
        that are known to be valid UCUM. A doseQuantity / rateQuantity whose @unit is on this list also gets
@@ -1327,8 +1332,21 @@
     </xsl:variable>
     <xsl:variable name="isValue" select="false()" />
     <xsl:variable name="vCode" select="@code" />
+    <!-- 20261212 Claude (SG decision 2026-12-12, option 2): a display an eCR profile fixes by pattern (rows marked
+         profileFixed in code-display-mapping.xml, matched on code and code system) is written even when the
+         source sent no displayName. The mapping used to be reached only through @displayName, so a code sent
+         without one (C-CDA allows that) got no display and failed the profile's pattern. -->
+    <xsl:variable name="vCodeSystem" select="@codeSystem" />
+    <xsl:variable name="vProfileFixedDisplay" select="($code-display-mapping/map[@profileFixed = 'true'][@code = $vCode][@oid = $vCodeSystem]/@display)[1]" />
     <xsl:variable name="display">
-      <xsl:apply-templates select="@displayName" />
+      <xsl:choose>
+        <xsl:when test="$vProfileFixedDisplay">
+          <xsl:value-of select="$vProfileFixedDisplay" />
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:apply-templates select="@displayName" />
+        </xsl:otherwise>
+      </xsl:choose>
     </xsl:variable>
     <xsl:variable name="content">
       <xsl:call-template name="createCodeableConceptContent">
@@ -1626,22 +1644,7 @@
     </xsl:variable>
     <xsl:element name="{$pElementName}">
       <xsl:if test="@value">
-        <xsl:choose>
-          <xsl:when test="@value and starts-with(@value, '.')">
-            <value>
-              <xsl:attribute name="value">
-                <xsl:value-of select="concat('0', @value)" />
-              </xsl:attribute>
-            </value>
-          </xsl:when>
-          <xsl:otherwise>
-            <value>
-              <xsl:attribute name="value">
-                <xsl:value-of select="@value" />
-              </xsl:attribute>
-            </value>
-          </xsl:otherwise>
-        </xsl:choose>
+        <value value="{lcg:fhirDecimal(@value)}" />
       </xsl:if>
       <xsl:if test="@unit">
         <unit>

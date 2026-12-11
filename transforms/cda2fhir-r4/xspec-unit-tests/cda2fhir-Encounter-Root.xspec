@@ -770,4 +770,16 @@
       <x:expect label="K2a. the Encounter exists and has no text" test="count(//fhir:Encounter) ge 1 and empty(//fhir:Encounter/fhir:text)" />
     </x:scenario>
   </x:scenario>
+    <!-- 20261212 Claude (SG decision 2026-12-12, option 1): a Rank observation (QRDA template 24.3.166, SNOMED 263486008)
+         under the problem of an Encounter Diagnosis became an Observation that nothing referenced. No Observation
+         is created now; the value is Encounter.diagnosis.rank when it is 1 or more (FHIR positiveInt), and a 0
+         is not carried. Whole-pipeline test on integration-tests/documents/testEncAct.xml. -->
+    <x:scenario label="Rank on an encounter diagnosis is Encounter.diagnosis.rank">
+        <x:context href="../../integration-tests/documents/testEncAct.xml" />
+        <x:expect label="1. rank 1 is written on every Encounter.diagnosis for that problem" test="exists(//fhir:Encounter/fhir:diagnosis[fhir:condition/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Condition/fhir:identifier/fhir:value/@value = 'ENCDX-NO-AUTHOR']/fhir:fullUrl/@value]) and (every $d in //fhir:Encounter/fhir:diagnosis[fhir:condition/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Condition/fhir:identifier/fhir:value/@value = 'ENCDX-NO-AUTHOR']/fhir:fullUrl/@value] satisfies $d/fhir:rank/@value = '1')" />
+        <x:expect label="2. rank 0 is not written" test="exists(//fhir:Encounter/fhir:diagnosis[fhir:condition/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Condition/fhir:identifier/fhir:value/@value = 'ENCDX-AUTHOR']/fhir:fullUrl/@value]) and empty(//fhir:Encounter/fhir:diagnosis[fhir:condition/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Condition/fhir:identifier/fhir:value/@value = 'ENCDX-AUTHOR']/fhir:fullUrl/@value]/fhir:rank)" />
+        <x:expect label="3. rank follows condition" test="every $d in //fhir:Encounter/fhir:diagnosis[fhir:condition/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Condition/fhir:identifier/fhir:value/@value = 'ENCDX-NO-AUTHOR']/fhir:fullUrl/@value] satisfies $d/fhir:*[last()]/local-name() = 'rank' and $d/fhir:rank/preceding-sibling::fhir:condition" />
+        <x:expect label="4. no Observation is created for a Rank" test="empty(//fhir:Observation[fhir:code/fhir:coding/fhir:code/@value = '263486008'])" />
+        <x:expect label="5. every urn:uuid reference in the bundle resolves to an entry" test="every $r in //fhir:reference/@value[starts-with(., 'urn:uuid:')] satisfies $r = //fhir:entry/fhir:fullUrl/@value" />
+    </x:scenario>
 </x:description>

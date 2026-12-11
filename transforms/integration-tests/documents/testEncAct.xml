@@ -121,6 +121,15 @@
                       <statusCode code="completed"/>
                       <effectiveTime><low value="20251230"/></effectiveTime>
                       <value xsi:type="CD" code="27836007" codeSystem="2.16.840.1.113883.6.96" displayName="Pertussis"/>
+                      <!-- 20261212 Claude (SG decision 2026-12-12, option 1): a Rank observation (QRDA 24.3.166) on an encounter diagnosis. It is
+                           Encounter.diagnosis.rank when 1 or more (FHIR positiveInt), and no Observation is created for it. -->
+                      <entryRelationship typeCode="REFR">
+                        <observation classCode="OBS" moodCode="EVN">
+                          <templateId root="2.16.840.1.113883.10.20.24.3.166" extension="2019-12-01"/>
+                          <code code="263486008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Rank"/>
+                          <value xsi:type="INT" value="1"/>
+                        </observation>
+                      </entryRelationship>
                     </observation>
                   </entryRelationship>
                 </act>
@@ -138,6 +147,13 @@
                       <effectiveTime><low value="20251230"/></effectiveTime>
                       <value xsi:type="CD" code="38341003" codeSystem="2.16.840.1.113883.6.96" displayName="Hypertensive disorder, systemic arterial"/>
                       <author><time value="20260105"/><assignedAuthor><id root="2.16.840.1.113883.4.6" extension="ACT-AUTH"/><assignedPerson><name><given>Enc</given><family>Recorder</family></name></assignedPerson></assignedAuthor></author>
+                      <entryRelationship typeCode="REFR">
+                        <observation classCode="OBS" moodCode="EVN">
+                          <templateId root="2.16.840.1.113883.10.20.24.3.166" extension="2019-12-01"/>
+                          <code code="263486008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Rank"/>
+                          <value xsi:type="INT" value="0"/>
+                        </observation>
+                      </entryRelationship>
                     </observation>
                   </entryRelationship>
                 </act>

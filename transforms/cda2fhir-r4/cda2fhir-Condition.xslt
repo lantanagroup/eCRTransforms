@@ -200,7 +200,7 @@
                      as well as the unit (FHIR invariant age-1), which that template adds only for vital signs. -->
                 <xsl:for-each select="(cda:entryRelationship/cda:observation[cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.31']/cda:value[@xsi:type = 'PQ'][not(@nullFlavor)][normalize-space(@value)][normalize-space(@unit)])[1]">
                     <onsetAge>
-                        <value value="{if (starts-with(@value, '.')) then concat('0', @value) else @value}" />
+                        <value value="{lcg:fhirDecimal(@value)}" />
                         <unit value="{@unit}" />
                         <system value="http://unitsofmeasure.org" />
                         <code value="{@unit}" />

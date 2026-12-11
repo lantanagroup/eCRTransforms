@@ -60,7 +60,17 @@
           <templateId root="2.16.840.1.113883.10.20.22.2.2.1" extension="2015-08-01"/>
           <code code="11369-6" codeSystem="2.16.840.1.113883.6.1"/>
           <title>Immunizations</title>
-          <text>Immunizations</text>
+          <!-- 20261211 Claude: narrative that entries point to: a table row with no text of its own (cells, a line
+               break, nested content, a cell holding only a no-break space) and a cell with both text and a content element -->
+          <text>
+            <table>
+              <thead><tr><th>Vaccine</th><th>Date</th><th>Given by</th><th>Lot</th></tr></thead>
+              <tbody>
+                <tr ID="imm-row"><td>Vaccine product</td><td><content styleCode="Bold">2026-07-26</content></td><td>Nora Nurse<br/>Test Clinic</td><td>&#160;</td></tr>
+                <tr><td ID="imm-cell">Result <content styleCode="Bold">not recorded</content> at visit</td><td>2026-07-26</td><td>Nora Nurse</td><td>&#160;</td></tr>
+              </tbody>
+            </table>
+          </text>
           <entry>
             <substanceAdministration classCode="SBADM" moodCode="EVN" negationInd="false">
               <templateId root="2.16.840.1.113883.10.20.22.4.52" extension="2015-08-01"/>
@@ -136,6 +146,7 @@
             <substanceAdministration classCode="SBADM" moodCode="EVN" negationInd="false">
               <templateId root="2.16.840.1.113883.10.20.22.4.52" extension="2015-08-01"/>
               <id root="2.16.840.1.113883.19.5" extension="IMM-CODE-OTH"/>
+              <text><reference value="#imm-row"/></text>
               <statusCode code="completed"/>
               <effectiveTime value="20260726"/>
               <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.54" extension="2014-06-09"/><manufacturedMaterial><code nullFlavor="OTH"><translation code="71181003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Vaccine product"/></code></manufacturedMaterial></manufacturedProduct></consumable>
@@ -146,6 +157,7 @@
             <substanceAdministration classCode="SBADM" moodCode="EVN" negationInd="false">
               <templateId root="2.16.840.1.113883.10.20.22.4.52" extension="2015-08-01"/>
               <id root="2.16.840.1.113883.19.5" extension="IMM-CODE-UNK"/>
+              <text><reference value="#imm-cell"/></text>
               <statusCode code="completed"/>
               <effectiveTime value="20260726"/>
               <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.54" extension="2014-06-09"/><manufacturedMaterial><code nullFlavor="UNK"/></manufacturedMaterial></manufacturedProduct></consumable>

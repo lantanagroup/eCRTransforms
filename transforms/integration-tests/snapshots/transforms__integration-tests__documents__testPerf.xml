@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 398-->
+<!--Element count: 423-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -150,7 +150,34 @@
                </code>
                <text>
                   <status value="additional"/>
-                  <div xmlns="http://www.w3.org/1999/xhtml">Immunizations</div>
+                  <div xmlns="http://www.w3.org/1999/xhtml">
+                     <table>
+                        <thead>
+                           <tr>
+                              <th>Vaccine</th>
+                              <th>Date</th>
+                              <th>Given by</th>
+                              <th>Lot</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr>
+                              <td>Vaccine product</td>
+                              <td>
+                                 <span class="Bold" style="font-weight:bold">2026-07-26</span>
+                              </td>
+                              <td>Nora Nurse<br/>Test Clinic</td>
+                              <td> </td>
+                           </tr>
+                           <tr>
+                              <td>Result <span class="Bold" style="font-weight:bold">not recorded</span> at visit</td>
+                              <td>2026-07-26</td>
+                              <td>Nora Nurse</td>
+                              <td> </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
                </text>
                <!--2.16.840.1.113883.10.20.22.4.52:2015-08-01-->
                <entry>
@@ -1240,6 +1267,9 @@
                   <reference value="urn:uuid:UUID046"/>
                </actor>
             </performer>
+            <note>
+               <text value="Vaccine product 2026-07-26 Nora Nurse Test Clinic"/>
+            </note>
          </Immunization>
       </resource>
    </entry>
@@ -1322,6 +1352,9 @@
                   <reference value="urn:uuid:UUID048"/>
                </actor>
             </performer>
+            <note>
+               <text value="Result not recorded at visit"/>
+            </note>
          </Immunization>
       </resource>
    </entry>

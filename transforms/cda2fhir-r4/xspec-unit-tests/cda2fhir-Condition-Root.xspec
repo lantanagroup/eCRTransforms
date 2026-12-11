@@ -130,4 +130,18 @@
         <x:expect label="every encounter-diagnosis Condition has recordedDate 2020-11-07"
             test="count(//fhir:Condition[fhir:category/fhir:coding/fhir:code/@value = 'encounter-diagnosis']) gt 0 and (every $c in //fhir:Condition[fhir:category/fhir:coding/fhir:code/@value = 'encounter-diagnosis'] satisfies $c/fhir:recordedDate/@value = '2020-11-07')" />
     </x:scenario>
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): an Age Observation (22.4.31) inside a Problem
+         Observation is the Condition's onset, not an Observation of its own. With an onset date the date
+         stands and the age is not carried; with no onset date the age is onsetAge. -->
+    <x:scenario label="Age Observation inside a Problem Observation">
+        <x:context href="../../integration-tests/documents/testCond.xml" />
+        <x:expect label="1. with an onset date: onsetDateTime, no onsetAge"
+            test="//fhir:Condition[fhir:identifier/fhir:value/@value = 'AGE-WITH-DATE']/fhir:onsetDateTime/@value = '2026-01-01' and empty(//fhir:Condition[fhir:identifier/fhir:value/@value = 'AGE-WITH-DATE']/fhir:onsetAge)" />
+        <x:expect label="2. with no onset date: onsetAge 46 a (UCUM), no onsetDateTime"
+            test="//fhir:Condition[fhir:identifier/fhir:value/@value = 'AGE-NO-DATE']/fhir:onsetAge[fhir:value/@value = '46'][fhir:system/@value = 'http://unitsofmeasure.org'][fhir:code/@value = 'a'] and empty(//fhir:Condition[fhir:identifier/fhir:value/@value = 'AGE-NO-DATE']/fhir:onsetDateTime)" />
+        <x:expect label="3. onsetAge comes before abatementDateTime"
+            test="exists(//fhir:Condition[fhir:identifier/fhir:value/@value = 'AGE-NO-DATE']/fhir:onsetAge/following-sibling::fhir:abatementDateTime)" />
+        <x:expect label="4. OLD SHAPE IS GONE: no Observation is created for the age at onset"
+            test="count(//fhir:Observation[fhir:code/fhir:coding/fhir:code/@value = '445518008']) = 0" />
+    </x:scenario>
 </x:description>

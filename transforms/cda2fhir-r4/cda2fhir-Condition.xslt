@@ -188,6 +188,25 @@
             <xsl:apply-templates select="cda:value" mode="condition" />
 
             <xsl:call-template name="subject-reference" />
+            <!-- 20261211 Claude (SG decision 2026-12-11, option 1): Age Observation (22.4.31, age at onset) nested
+                 in the Problem Observation. onset[x] is a choice, so when the problem has an onset date
+                 (effectiveTime/low with a value) onsetDateTime stands and the age is not carried; with no onset
+                 date the age becomes onsetAge (C-CDA on FHIR problems mapping: Age Observation value to
+                 .onsetAge, only one of onsetAge or onsetDateTime). Only a PQ with a value and a unit is mapped; the unit is carried as the UCUM code as sent.
+                 No separate Observation is created for it: see the no-op templates at the end of this file.
+                 Written before the effectiveTime call so that it precedes abatementDateTime. -->
+            <xsl:if test="not(cda:effectiveTime/cda:low/@value)">
+                <!-- Written here, not through the shared PQ template: an Age must carry the UCUM system and code
+                     as well as the unit (FHIR invariant age-1), which that template adds only for vital signs. -->
+                <xsl:for-each select="(cda:entryRelationship/cda:observation[cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.31']/cda:value[@xsi:type = 'PQ'][not(@nullFlavor)][normalize-space(@value)][normalize-space(@unit)])[1]">
+                    <onsetAge>
+                        <value value="{if (starts-with(@value, '.')) then concat('0', @value) else @value}" />
+                        <unit value="{@unit}" />
+                        <system value="http://unitsofmeasure.org" />
+                        <code value="{@unit}" />
+                    </onsetAge>
+                </xsl:for-each>
+            </xsl:if>
             <xsl:apply-templates select="cda:effectiveTime" mode="condition" />
 
             <!-- recordedDate (max 1) -->
@@ -311,4 +330,14 @@
             </xsl:otherwise>
         </xsl:choose>
     </xsl:template>
+
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): an Age Observation (22.4.31) directly inside a
+         Problem Observation is a data element of the Condition (onset), not a resource of its own. It used to
+         fall to the generic Observation template: an unprofiled Observation that nothing tied to its Condition,
+         listed as a section entry in the Problem List and referenced by nothing under an encounter diagnosis.
+         These two templates stop the bundle entry and every reference to it. An Age Observation under any
+         other parent (for example a Family History Observation) is not touched. -->
+    <xsl:template match="cda:observation[cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.31'][parent::cda:entryRelationship/parent::cda:observation[cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.4']]" mode="bundle-entry" priority="10" />
+    <xsl:template match="cda:observation[cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.31'][parent::cda:entryRelationship/parent::cda:observation[cda:templateId/@root = '2.16.840.1.113883.10.20.22.4.4']]" mode="reference" priority="10" />
+
 </xsl:stylesheet>

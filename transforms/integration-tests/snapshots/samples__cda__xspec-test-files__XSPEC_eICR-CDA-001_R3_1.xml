@@ -3136,7 +3136,7 @@
                </coding>
             </interpretation>
             <note>
-               <text value="&lt;tr ID=&#34;id_UUID095_ref&#34;&gt;&lt;td&gt;Hematocrit&lt;/td&gt;&lt;td&gt;35.3 %&lt;/td&gt;&lt;td&gt;Low&lt;/td&gt;&lt;td&gt;NOV 7, 2020&lt;/td&gt;&lt;td&gt;34.9 % to 44.5 %&lt;/td&gt;&lt;td&gt;Low&lt;/td&gt;&lt;td&gt;Low&lt;/td&gt;&lt;/tr&gt;"/>
+               <text value="Hematocrit 35.3 % Low NOV 7, 2020 34.9 % to 44.5 % Low Low"/>
             </note>
             <referenceRange>
                <low>

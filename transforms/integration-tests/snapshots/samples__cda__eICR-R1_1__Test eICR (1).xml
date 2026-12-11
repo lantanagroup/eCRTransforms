@@ -4061,7 +4061,7 @@
                </actor>
             </performer>
             <note>
-               <text value="&lt;tr ID=&#34;immunization6&#34;&gt;&lt;td ID=&#34;immunization6Name&#34;&gt;Tdap&lt;/td&gt;&lt;td&gt;&lt;content&gt;&lt;content styleCode=&#34;xflagData&#34;&gt;11/20/2017&lt;/content&gt; ()&lt;/content&gt;&lt;/td&gt;&lt;td /&gt;&lt;/tr&gt;"/>
+               <text value="Tdap 11/20/2017 ()"/>
             </note>
          </Immunization>
       </resource>
@@ -11583,7 +11583,7 @@
             </performer>
             <valueString value="Negative"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358001261.Comp1&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358001261.Comp1Name&#34;&gt;Protein&lt;/td&gt;&lt;td&gt;Negative&lt;/td&gt;&lt;td&gt;Negative mg/dL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358001261.Comp1Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Protein Negative Negative mg/dL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <text value="Negative mg/dL"/>
@@ -11961,9 +11961,9 @@
             <performer>
                <reference value="urn:uuid:UUID279"/>
             </performer>
-            <valueString value="Negative Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Reference Range: NegativeAll Negative intrapartum Group B Strep by PCR results will be followedup by broth enhanced PCR."/>
+            <valueString value="Negative Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â Reference Range: Negative All Negative intrapartum Group B Strep by PCR results will be followed up by broth enhanced PCR."/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358001263.Comp1&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358001263.Comp1Name&#34;&gt;Quick Strep B by PCR&lt;/td&gt;&lt;td styleCode=&#34;xnoIndent&#34;&gt;&lt;content ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358001263.Comp1Value&#34; styleCode=&#34;xpre&#34;&gt;Negative Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Reference Range: Negative&lt;br /&gt;All Negative intrapartum Group B Strep by PCR results will be followed&lt;br /&gt;up by broth enhanced PCR.&lt;br /&gt;&lt;/content&gt;&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358001263.Comp1Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Quick Strep B by PCR Negative Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â Reference Range: Negative All Negative intrapartum Group B Strep by PCR results will be followed up by broth enhanced PCR. COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <note>
                <text value="Vag/Rectal Swab"/>
@@ -12316,10 +12316,10 @@
             </performer>
             <valueString value="Non-react"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013458.Comp1&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013458.Comp1Name&#34;&gt;Syphilis IgG Cascade&lt;/td&gt;&lt;td&gt;&lt;content&gt;Non-react&lt;/content&gt;&lt;/td&gt;&lt;td&gt;Non-reactive&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013458.Comp1Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Syphilis IgG Cascade Non-react Non-reactive COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <note>
-               <text value="No syphilis diagnosis. Â Testing complete. Â Incubating or veryearly primary infection cannot be ruled out."/>
+               <text value="No syphilis diagnosis. Â Testing complete. Â Incubating or very early primary infection cannot be ruled out."/>
             </note>
             <referenceRange>
                <text value="Non-reactive"/>
@@ -12394,9 +12394,9 @@
             <performer>
                <reference value="urn:uuid:UUID290"/>
             </performer>
-            <valueString value="&lt;paragraph ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013458.Narrative&#34;&gt;&lt;content&gt;Release to patient-&gt;Immediate&lt;/content&gt;&lt;/paragraph&gt;"/>
+            <valueString value="Release to patient-&gt;Immediate"/>
             <note>
-               <text value="&lt;paragraph ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013458.Narrative&#34;&gt;&lt;content&gt;Release to patient-&gt;Immediate&lt;/content&gt;&lt;/paragraph&gt;"/>
+               <text value="Release to patient-&gt;Immediate"/>
             </note>
          </Observation>
       </resource>
@@ -12751,7 +12751,7 @@
             </performer>
             <valueString value="O"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013467.Comp1&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013467.Comp1Name&#34;&gt;ABO Group&lt;/td&gt;&lt;td&gt;O&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013467.Comp1Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="ABO Group O COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -12826,7 +12826,7 @@
             </performer>
             <valueString value="POS"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013467.Comp2&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013467.Comp2Name&#34;&gt;RH&lt;/td&gt;&lt;td&gt;POS&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013467.Comp2Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="RH POS COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -12901,7 +12901,7 @@
             </performer>
             <valueString value="NEG"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013467.Comp3&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013467.Comp3Name&#34;&gt;Antibody Screen&lt;/td&gt;&lt;td&gt;NEG&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013467.Comp3Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Antibody Screen NEG COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -12973,9 +12973,9 @@
             <performer>
                <reference value="urn:uuid:UUID305"/>
             </performer>
-            <valueString value="&lt;paragraph ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013467.Narrative&#34;&gt;&lt;content&gt;Intended Date of Use:-&gt;1/3&lt;/content&gt;&lt;br /&gt;&lt;content&gt;Quantity (Units)-&gt;2&lt;/content&gt;&lt;/paragraph&gt;"/>
+            <valueString value="Intended Date of Use:-&gt;1/3 Quantity (Units)-&gt;2"/>
             <note>
-               <text value="&lt;paragraph ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013467.Narrative&#34;&gt;&lt;content&gt;Intended Date of Use:-&gt;1/3&lt;/content&gt;&lt;br /&gt;&lt;content&gt;Quantity (Units)-&gt;2&lt;/content&gt;&lt;/paragraph&gt;"/>
+               <text value="Intended Date of Use:-&gt;1/3 Quantity (Units)-&gt;2"/>
             </note>
          </Observation>
       </resource>
@@ -13370,7 +13370,7 @@
                <text value="Abnormal Alert"/>
             </interpretation>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp1&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp1Name&#34;&gt;COVID SARS COV 2 PCR&lt;/td&gt;&lt;td&gt;&lt;content styleCode=&#34;xflagData&#34;&gt;Detected&lt;/content&gt;&lt;content styleCode=&#34;xflagData&#34;&gt; (AA)&lt;/content&gt;&lt;/td&gt;&lt;td&gt;Not Detected&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp1Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="COVID SARS COV 2 PCR Detected (AA) Not Detected COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <note>
                <text value="Reported to Public Health"/>
@@ -13452,10 +13452,10 @@
             </performer>
             <valueString value="see below"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp2&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp2Name&#34;&gt;COVID19 Result Comment&lt;/td&gt;&lt;td&gt;&lt;content&gt;see below&lt;/content&gt;&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp2Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="COVID19 Result Comment see below COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <note>
-               <text value="This test has been authorized by the FDA under an Emergency UseAuthorization (EUA) for use by authorized laboratories.A Detected result is considered a positive test result for COVID-19. Thisindicates that RNA from SARS-CoV-2 was detected, and the patient isconsidered infected with the virus and presumed to be contagious.A Not Detected result does not rule out the possibility of COVID-19 andshould not be used as the sole basis for treatment or patient managementdecisions. If COVID-19 is still suspected, based on exposure historytogether with other clinical findings, re-testing should be considered.Laboratory test results should always be considered in the context ofclinical observations and epidemiological data in making a final diagnosisand patient management decisions.Please review the Fact Sheets for health care providers, and patients andthe FDA authorized labeling available on the CMC Laboratory Directory ofservice: Â  https://jdos.nicholsinstitute.com/dos/cmclab"/>
+               <text value="This test has been authorized by the FDA under an Emergency Use Authorization (EUA) for use by authorized laboratories. A Detected result is considered a positive test result for COVID-19. This indicates that RNA from SARS-CoV-2 was detected, and the patient is considered infected with the virus and presumed to be contagious. A Not Detected result does not rule out the possibility of COVID-19 and should not be used as the sole basis for treatment or patient management decisions. If COVID-19 is still suspected, based on exposure history together with other clinical findings, re-testing should be considered. Laboratory test results should always be considered in the context of clinical observations and epidemiological data in making a final diagnosis and patient management decisions. Please review the Fact Sheets for health care providers, and patients and the FDA authorized labeling available on the CMC Laboratory Directory of service: Â https://jdos.nicholsinstitute.com/dos/cmclab"/>
             </note>
          </Observation>
       </resource>
@@ -13531,7 +13531,7 @@
             </performer>
             <valueString value="Nasopharyngeal"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp3&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp3Name&#34;&gt;COVID Specimen Source&lt;/td&gt;&lt;td&gt;Nasopharyngeal&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp3Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="COVID Specimen Source Nasopharyngeal COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -13607,7 +13607,7 @@
             </performer>
             <valueString value="Not Given"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp4&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp4Name&#34;&gt;COVID-19 First Test&lt;/td&gt;&lt;td&gt;Not Given&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp4Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="COVID-19 First Test Not Given COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -13683,7 +13683,7 @@
             </performer>
             <valueString value="Not Given"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp5&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp5Name&#34;&gt;Symptomatic of COVID-19&lt;/td&gt;&lt;td&gt;Not Given&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp5Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Symptomatic of COVID-19 Not Given COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -13759,7 +13759,7 @@
             </performer>
             <valueString value="Not Given"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp6&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp6Name&#34;&gt;Date of COVID-19 Symptom Onset&lt;/td&gt;&lt;td&gt;Not Given&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp6Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Date of COVID-19 Symptom Onset Not Given COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -13835,7 +13835,7 @@
             </performer>
             <valueString value="Not Given"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp7&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp7Name&#34;&gt;Hospitalized for COVID-19&lt;/td&gt;&lt;td&gt;Not Given&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp7Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Hospitalized for COVID-19 Not Given COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -13911,7 +13911,7 @@
             </performer>
             <valueString value="Not Given"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp8&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp8Name&#34;&gt;In ICU for COVID-19&lt;/td&gt;&lt;td&gt;Not Given&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp8Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="In ICU for COVID-19 Not Given COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -13987,7 +13987,7 @@
             </performer>
             <valueString value="Not Given"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp9&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp9Name&#34;&gt;Employed in healthcare setting (COVID-19)&lt;/td&gt;&lt;td&gt;Not Given&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp9Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Employed in healthcare setting (COVID-19) Not Given COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -14063,7 +14063,7 @@
             </performer>
             <valueString value="Not Given"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp10&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp10Name&#34;&gt;Resident in congregate living (COVID-19)&lt;/td&gt;&lt;td&gt;Not Given&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp10Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Resident in congregate living (COVID-19) Not Given COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -14139,7 +14139,7 @@
             </performer>
             <valueString value="Not Given"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp11&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp11Name&#34;&gt;Patient Pregnant (COVID-19)&lt;/td&gt;&lt;td&gt;Not Given&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp11Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Patient Pregnant (COVID-19) Not Given COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -14215,7 +14215,7 @@
             </performer>
             <valueString value="Not Given"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp12&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp12Name&#34;&gt;Patient Race (COVID-19)&lt;/td&gt;&lt;td&gt;Not Given&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp12Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Patient Race (COVID-19) Not Given COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -14291,7 +14291,7 @@
             </performer>
             <valueString value="Not Given"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp13&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp13Name&#34;&gt;Patient Ethnicity (COVID-19)&lt;/td&gt;&lt;td&gt;Not Given&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Comp13Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Patient Ethnicity (COVID-19) Not Given COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -14363,9 +14363,9 @@
             <performer>
                <reference value="urn:uuid:UUID340"/>
             </performer>
-            <valueString value="&lt;paragraph ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Narrative&#34;&gt;&lt;content&gt;This COVID screening order is for patients WITHOUT ACTIVE&lt;/content&gt;&lt;br /&gt;&lt;content&gt;COVID symptoms (i.e. screening or retesting after previous&lt;/content&gt;&lt;br /&gt;&lt;content&gt;positive lab result). I acknowledge this screening order is&lt;/content&gt;&lt;br /&gt;&lt;content&gt;for the following reason:-&gt;Labor \T\ Delivery&lt;/content&gt;&lt;/paragraph&gt;"/>
+            <valueString value="This COVID screening order is for patients WITHOUT ACTIVE COVID symptoms (i.e. screening or retesting after previous positive lab result). I acknowledge this screening order is for the following reason:-&gt;Labor \T\ Delivery"/>
             <note>
-               <text value="&lt;paragraph ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013457.Narrative&#34;&gt;&lt;content&gt;This COVID screening order is for patients WITHOUT ACTIVE&lt;/content&gt;&lt;br /&gt;&lt;content&gt;COVID symptoms (i.e. screening or retesting after previous&lt;/content&gt;&lt;br /&gt;&lt;content&gt;positive lab result). I acknowledge this screening order is&lt;/content&gt;&lt;br /&gt;&lt;content&gt;for the following reason:-&gt;Labor \T\ Delivery&lt;/content&gt;&lt;/paragraph&gt;"/>
+               <text value="This COVID screening order is for patients WITHOUT ACTIVE COVID symptoms (i.e. screening or retesting after previous positive lab result). I acknowledge this screening order is for the following reason:-&gt;Labor \T\ Delivery"/>
             </note>
          </Observation>
       </resource>
@@ -14814,7 +14814,7 @@
                <unit value="10*3/uL"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp1&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp1Name&#34;&gt;WBC&lt;/td&gt;&lt;td&gt;9.5&lt;/td&gt;&lt;td&gt;4.0 - 11.0 10*3/uL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp1Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="WBC 9.5 4.0 - 11.0 10*3/uL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -14903,7 +14903,7 @@
                <unit value="10*6/uL"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp2&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp2Name&#34;&gt;RBC&lt;/td&gt;&lt;td&gt;4.31&lt;/td&gt;&lt;td&gt;4.00 - 5.50 10*6/uL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp2Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="RBC 4.31 4.00 - 5.50 10*6/uL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -14992,7 +14992,7 @@
                <unit value="g/dL"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp3&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp3Name&#34;&gt;HGB&lt;/td&gt;&lt;td&gt;12.0&lt;/td&gt;&lt;td&gt;12.0 - 16.0 g/dL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp3Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="HGB 12.0 12.0 - 16.0 g/dL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -15088,7 +15088,7 @@
                <text value="Low"/>
             </interpretation>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp4&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp4Name&#34;&gt;HCT&lt;/td&gt;&lt;td&gt;&lt;content styleCode=&#34;xflagData&#34;&gt;36.0&lt;/content&gt;&lt;content styleCode=&#34;xflagData&#34;&gt; (L)&lt;/content&gt;&lt;/td&gt;&lt;td&gt;37.0 - 47.0 %&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp4Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="HCT 36.0 (L) 37.0 - 47.0 % COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -15177,7 +15177,7 @@
                <unit value="fL"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp5&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp5Name&#34;&gt;MCV&lt;/td&gt;&lt;td&gt;83.5&lt;/td&gt;&lt;td&gt;80.0 - 99.0 fL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp5Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="MCV 83.5 80.0 - 99.0 fL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -15266,7 +15266,7 @@
                <unit value="pg"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp6&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp6Name&#34;&gt;MCH&lt;/td&gt;&lt;td&gt;27.8&lt;/td&gt;&lt;td&gt;27.0 - 34.0 pg&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp6Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="MCH 27.8 27.0 - 34.0 pg COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -15355,7 +15355,7 @@
                <unit value="g/dL"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp7&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp7Name&#34;&gt;MCHC&lt;/td&gt;&lt;td&gt;33.3&lt;/td&gt;&lt;td&gt;30.5 - 36.5 g/dL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp7Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="MCHC 33.3 30.5 - 36.5 g/dL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -15444,7 +15444,7 @@
                <unit value="%"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp8&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp8Name&#34;&gt;RDW&lt;/td&gt;&lt;td&gt;13.2&lt;/td&gt;&lt;td&gt;11.0 - 16.0 %&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp8Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="RDW 13.2 11.0 - 16.0 % COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -15533,7 +15533,7 @@
                <unit value="10*3/uL"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp9&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp9Name&#34;&gt;Platelet Count&lt;/td&gt;&lt;td&gt;294.0&lt;/td&gt;&lt;td&gt;140.0 - 440.0 10*3/uL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp9Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Platelet Count 294.0 140.0 - 440.0 10*3/uL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -15621,7 +15621,7 @@
                <value value="0.0"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp10&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp10Name&#34;&gt;Nucleated RBC&lt;/td&gt;&lt;td&gt;0.0&lt;/td&gt;&lt;td&gt;0.0 - 0.1 /100(WBCs)&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp10Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Nucleated RBC 0.0 0.0 - 0.1 /100(WBCs) COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <text value="0.0 - 0.1 /100(WBCs)"/>
@@ -15727,7 +15727,7 @@
                <unit value="%"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp11&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp11Name&#34;&gt;Neut Automated&lt;/td&gt;&lt;td&gt;84.5&lt;/td&gt;&lt;td&gt;%&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp11Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Neut Automated 84.5 % COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -15805,7 +15805,7 @@
                <unit value="%"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp12&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp12Name&#34;&gt;Lymph Automated&lt;/td&gt;&lt;td&gt;13.1&lt;/td&gt;&lt;td&gt;%&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp12Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Lymph Automated 13.1 % COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -15883,7 +15883,7 @@
                <unit value="%"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp13&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp13Name&#34;&gt;Mono Automated&lt;/td&gt;&lt;td&gt;1.7&lt;/td&gt;&lt;td&gt;%&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp13Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Mono Automated 1.7 % COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -15961,7 +15961,7 @@
                <unit value="%"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp14&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp14Name&#34;&gt;Eosinophils Auto&lt;/td&gt;&lt;td&gt;0.1&lt;/td&gt;&lt;td&gt;%&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp14Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Eosinophils Auto 0.1 % COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -16039,7 +16039,7 @@
                <unit value="%"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp15&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp15Name&#34;&gt;Basophils Auto&lt;/td&gt;&lt;td&gt;0.3&lt;/td&gt;&lt;td&gt;%&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp15Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Basophils Auto 0.3 % COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -16117,7 +16117,7 @@
                <unit value="%"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp16&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp16Name&#34;&gt;Immat. Granulocytes&lt;/td&gt;&lt;td&gt;0.3&lt;/td&gt;&lt;td&gt;%&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp16Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Immat. Granulocytes 0.3 % COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
          </Observation>
       </resource>
@@ -16202,7 +16202,7 @@
                <text value="High"/>
             </interpretation>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp17&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp17Name&#34;&gt;Abs Neut. Auto&lt;/td&gt;&lt;td&gt;&lt;content styleCode=&#34;xflagData&#34;&gt;8.1&lt;/content&gt;&lt;content styleCode=&#34;xflagData&#34;&gt; (H)&lt;/content&gt;&lt;/td&gt;&lt;td&gt;1.6 - 7.3 10*3/uL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp17Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Abs Neut. Auto 8.1 (H) 1.6 - 7.3 10*3/uL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -16291,7 +16291,7 @@
                <unit value="10*3/uL"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp18&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp18Name&#34;&gt;Abs Lymph Auto&lt;/td&gt;&lt;td&gt;1.3&lt;/td&gt;&lt;td&gt;0.8 - 4.8 10*3/uL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp18Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Abs Lymph Auto 1.3 0.8 - 4.8 10*3/uL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -16380,7 +16380,7 @@
                <unit value="10*3/uL"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp19&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp19Name&#34;&gt;Abs Mono Auto&lt;/td&gt;&lt;td&gt;0.2&lt;/td&gt;&lt;td&gt;0.1 - 1.1 10*3/uL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp19Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Abs Mono Auto 0.2 0.1 - 1.1 10*3/uL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -16469,7 +16469,7 @@
                <unit value="10*3/uL"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp20&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp20Name&#34;&gt;Abs Eos Auto&lt;/td&gt;&lt;td&gt;0.0&lt;/td&gt;&lt;td&gt;0.0 - 0.8 10*3/uL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp20Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Abs Eos Auto 0.0 0.0 - 0.8 10*3/uL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -16558,7 +16558,7 @@
                <unit value="10*3/uL"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp21&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp21Name&#34;&gt;Abs Baso Auto&lt;/td&gt;&lt;td&gt;0.0&lt;/td&gt;&lt;td&gt;0.0 - 0.2 10*3/uL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp21Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Abs Baso Auto 0.0 0.0 - 0.2 10*3/uL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>
@@ -16647,7 +16647,7 @@
                <unit value="10*3/uL"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp22&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp22Name&#34;&gt;Abs Immat. Gran.&lt;/td&gt;&lt;td&gt;0.0&lt;/td&gt;&lt;td&gt;0.0 - 0.2 10*3/uL&lt;/td&gt;&lt;td /&gt;&lt;td /&gt;&lt;td&gt;COMMUNITY REGIONAL MEDICAL CENTER LAB&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.212.2.7.2.798268.358013473.Comp22Signature&#34; /&gt;&lt;/tr&gt;"/>
+               <text value="Abs Immat. Gran. 0.0 0.0 - 0.2 10*3/uL COMMUNITY REGIONAL MEDICAL CENTER LAB"/>
             </note>
             <referenceRange>
                <low>

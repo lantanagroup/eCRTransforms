@@ -391,19 +391,15 @@
                 <xsl:variable name="vTextReference">
                     <xsl:value-of select="substring($pTextElement/cda:reference/@value, 2)" />
                 </xsl:variable>
-                <xsl:for-each select="key('text-reference-key', $vTextReference)">
-                    <xsl:choose>
-                        <xsl:when test="text()">
-                            <xsl:value-of select="text()" />
-                        </xsl:when>
-                        <!--<xsl:when test="cda:*/text()">
-                            <xsl:value-of select="cda:*/text()" />
-                        </xsl:when>-->
-                        <xsl:otherwise>
-                            <xsl:apply-templates select="." mode="serialize" />
-                        </xsl:otherwise>
-                    </xsl:choose>
-                </xsl:for-each>
+                <!-- 20261211 Claude (SG decision 2026-12-11, option 1): the referenced narrative is carried as plain
+                     text: every piece of text inside the referenced element, in document order, joined by single
+                     spaces, so table cells and line breaks become spaces. An element with no text of its own (a
+                     table row, a paragraph holding only content elements) used to be written out as escaped markup,
+                     and an element with both text and child elements lost the text inside the children. C-CDA on
+                     FHIR mapping guidance: resolve the reference, remove the markup, store plain text. Markup inside
+                     a word (for example sub or sup) also gets a space. A no-break space counts as a space, so a cell
+                     holding only one adds nothing. -->
+                <xsl:value-of select="normalize-space(translate(string-join(key('text-reference-key', $vTextReference)//text(), ' '), '&#160;', ' '))" />
             </xsl:when>
             <xsl:when test="$pTextElement">
                 <xsl:value-of select="$pTextElement" />

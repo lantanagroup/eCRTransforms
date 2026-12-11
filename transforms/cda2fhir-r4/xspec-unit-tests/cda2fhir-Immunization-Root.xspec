@@ -61,4 +61,16 @@
         <x:expect label="D3. no CodeableConcept in the bundle has a coding without a code beside a coding with one"
             test="count(//fhir:coding[not(fhir:code)][../fhir:coding/fhir:code]) = 0" />
     </x:scenario>
+
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): narrative reached through a reference is carried as
+         plain text, pieces joined by single spaces. -->
+    <x:scenario label="E. referenced narrative is carried as plain text">
+        <x:context href="../../integration-tests/documents/testPerf.xml" />
+        <x:expect label="E1. a table row gives its cell text joined by spaces; a no-break-space cell adds nothing"
+            test="//fhir:Immunization[fhir:identifier/fhir:value/@value = 'IMM-CODE-OTH']/fhir:note/fhir:text/@value = 'Vaccine product 2026-07-26 Nora Nurse Test Clinic'" />
+        <x:expect label="E2. a cell with text and a content element keeps the text inside the content element"
+            test="//fhir:Immunization[fhir:identifier/fhir:value/@value = 'IMM-CODE-UNK']/fhir:note/fhir:text/@value = 'Result not recorded at visit'" />
+        <x:expect label="E3. OLD SHAPE IS GONE: no note text or CodeableConcept text in the bundle holds markup"
+            test="count(//fhir:note/fhir:text[matches(@value, '&lt;/?[A-Za-z]')] | //fhir:text[not(fhir:div)][matches(@value, '&lt;/?[A-Za-z]')]) = 0" />
+    </x:scenario>
 </x:description>

@@ -2790,7 +2790,7 @@
             </performer>
             <valueString value="See specific Titer order"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.4832279.Comp1&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.4832279.Comp1Name&#34;&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.4832279.Comp1Signature&#34;&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;/tr&gt;"/>
+               <text value="[Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification]"/>
             </note>
          </Observation>
       </resource>
@@ -3129,7 +3129,7 @@
             </performer>
             <valueString value="Current Titer &gt;1024"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.4832281.Comp1&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.4832281.Comp1Name&#34;&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.4832281.Comp1Signature&#34;&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;/tr&gt;"/>
+               <text value="[Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification]"/>
             </note>
          </Observation>
       </resource>
@@ -3197,7 +3197,7 @@
             </performer>
             <valueString value="Previous Titer 1024"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.4832281.Comp2&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.4832281.Comp2Name&#34;&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.4832281.Comp2Signature&#34;&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;/tr&gt;"/>
+               <text value="[Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification]"/>
             </note>
          </Observation>
       </resource>
@@ -3532,7 +3532,7 @@
             </performer>
             <valueString value="Negative"/>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.4944902.Comp1&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.4944902.Comp1Name&#34;&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.4944902.Comp1Signature&#34;&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;/tr&gt;"/>
+               <text value="[Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification]"/>
             </note>
          </Observation>
       </resource>
@@ -3937,10 +3937,10 @@
                <text value="Abnormal"/>
             </interpretation>
             <note>
-               <text value="&lt;tr ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.5352457.Comp1&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.5352457.Comp1Name&#34;&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;&lt;content styleCode=&#34;xflagData&#34;&gt;[Narrative removed&#xA;                                                  during de-identification]&lt;/content&gt;&lt;content styleCode=&#34;xflagData&#34;&gt;[Narrative removed&#xA;                                                  during de-identification]&lt;/content&gt;&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;&lt;paragraph ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.5352457.Comp1TestMethodName1&#34;&gt;[Narrative removed during&#xA;                                                  de-identification]&lt;/paragraph&gt;&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td ID=&#34;Result.1.2.840.114350.1.13.502.3.7.2.798268.5352457.Comp1Signature&#34;&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;/tr&gt;"/>
+               <text value="[Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification]"/>
             </note>
             <note>
-               <text value="[Narrative removed during&#xA;                                                  de-identification]"/>
+               <text value="[Narrative removed during de-identification]"/>
             </note>
             <referenceRange>
                <text value="Not Detected"/>
@@ -4329,7 +4329,7 @@
                <code value="cm"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;height_5826441600&#34; styleCode=&#34;xRowAlt&#34;&gt;&lt;td styleCode=&#34;xcellHeader&#34;&gt;[Narrative removed during&#xA;                                        de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;/tr&gt;"/>
+               <text value="[Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification]"/>
             </note>
          </Observation>
       </resource>
@@ -4432,7 +4432,7 @@
                <code value="kg"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;weight_5826441600&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td styleCode=&#34;xcellHeader&#34;&gt;[Narrative removed during&#xA;                                        de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;/tr&gt;"/>
+               <text value="[Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification]"/>
             </note>
          </Observation>
       </resource>
@@ -4535,7 +4535,7 @@
                <code value="kg/m2"/>
             </valueQuantity>
             <note>
-               <text value="&lt;tr ID=&#34;bmi_5826441600&#34; styleCode=&#34;xRowNormal&#34;&gt;&lt;td styleCode=&#34;xcellHeader&#34;&gt;[Narrative removed during&#xA;                                        de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;td&gt;[Narrative removed during de-identification]&lt;/td&gt;&lt;/tr&gt;"/>
+               <text value="[Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification] [Narrative removed during de-identification]"/>
             </note>
          </Observation>
       </resource>

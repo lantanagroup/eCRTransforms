@@ -232,6 +232,68 @@
         </RelatedPerson>
     </xsl:template>
 
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): header participants of type IND that are people.
+         Only next of kin (RelatedPerson, below) and emergency contacts (Patient.contact) were handled; every
+         other class fell to the generic participant path in cda2fhir-PractitionerRole.xslt, so a relative
+         (classCode PRS) or guarantor (GUAR) became a PractitionerRole and Practitioner that nothing referenced
+         (orphan entries, a validator error). Now:
+           - a person who is not a healthcare provider is a RelatedPerson
+               patient      = the document patient
+               relationship = v3-RoleClass (the associatedEntity classCode), then associatedEntity/code
+                              when the sender gives a code
+               name, telecom, address = associatedPerson/name, associatedEntity/telecom, associatedEntity/addr
+               period       = participant/time
+           - a healthcare provider (classCode PROV or ASSIGNED) stays a PractitionerRole and Practitioner
+           - both are referenced from Encounter.participant (cda2fhir-Encounter.xslt), as next of kin are.
+         Next of kin keep their existing template and fixed Next-of-Kin relationship. -->
+    <xsl:function name="lcg:isHeaderPersonParticipant" as="xs:boolean">
+        <xsl:param name="pParticipant" as="element()" />
+        <xsl:sequence
+            select="exists($pParticipant[self::cda:participant][parent::cda:ClinicalDocument][@typeCode = 'IND'][not(@nullFlavor)][cda:associatedEntity[cda:associatedPerson][not(@classCode = ('ECON', 'NOK'))]])" />
+    </xsl:function>
+
+    <xsl:function name="lcg:isHeaderRelatedPersonParticipant" as="xs:boolean">
+        <xsl:param name="pParticipant" as="element()" />
+        <xsl:sequence select="lcg:isHeaderPersonParticipant($pParticipant) and not($pParticipant/cda:associatedEntity/@classCode = ('PROV', 'ASSIGNED'))" />
+    </xsl:function>
+
+    <xsl:template match="cda:ClinicalDocument/cda:participant[lcg:isHeaderRelatedPersonParticipant(.)]" mode="bundle-entry" priority="2">
+        <xsl:call-template name="create-bundle-entry" />
+    </xsl:template>
+
+    <xsl:template match="cda:ClinicalDocument/cda:participant[lcg:isHeaderRelatedPersonParticipant(.)]" priority="2">
+        <xsl:variable name="vClass" select="cda:associatedEntity/@classCode" />
+        <RelatedPerson>
+            <xsl:comment>cda:participant (<xsl:value-of select="$vClass" />)</xsl:comment>
+            <xsl:apply-templates select="cda:associatedEntity/cda:id[not(@nullFlavor)]" />
+            <xsl:call-template name="subject-reference">
+                <xsl:with-param name="pElementName">patient</xsl:with-param>
+            </xsl:call-template>
+            <xsl:if test="$vClass">
+                <relationship>
+                    <coding>
+                        <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass" />
+                        <code value="{$vClass}" />
+                        <!-- display only for the classes C-CDA allows here (INDRoleclassCodes) -->
+                        <xsl:choose>
+                            <xsl:when test="$vClass = 'PRS'"><display value="personal relationship" /></xsl:when>
+                            <xsl:when test="$vClass = 'GUAR'"><display value="guarantor" /></xsl:when>
+                            <xsl:when test="$vClass = 'AGNT'"><display value="agent" /></xsl:when>
+                            <xsl:when test="$vClass = 'CAREGIVER'"><display value="caregiver" /></xsl:when>
+                        </xsl:choose>
+                    </coding>
+                </relationship>
+            </xsl:if>
+            <xsl:apply-templates select="cda:associatedEntity/cda:code[@code][not(@nullFlavor)]">
+                <xsl:with-param name="pElementName">relationship</xsl:with-param>
+            </xsl:apply-templates>
+            <xsl:apply-templates select="cda:associatedEntity/cda:associatedPerson/cda:name[not(@nullFlavor)]" />
+            <xsl:apply-templates select="cda:associatedEntity/cda:telecom[not(@nullFlavor)]" />
+            <xsl:apply-templates select="cda:associatedEntity/cda:addr[not(@nullFlavor)]" />
+            <xsl:apply-templates select="cda:time[@value or cda:low or cda:high]" mode="period" />
+        </RelatedPerson>
+    </xsl:template>
+
     <!-- NOK Person Participant to Base FHIR RelatedPerson -->
     <xsl:template match="cda:participant[cda:associatedEntity[@classCode = 'NOK']]">
         <RelatedPerson>

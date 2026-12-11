@@ -43,6 +43,13 @@
   <authenticator><time value="20260727"/><signatureCode code="S"/><sdtc:signatureText mediaType="text/xml" representation="B64">U2lnbmVk</sdtc:signatureText><assignedEntity><id root="2.16.840.1.113883.19.77" extension="HDR-IDONLY"/></assignedEntity></authenticator>
   <!-- 20261211 Claude: an authenticator whose assignedEntity states the fixed classCode ASSIGNED (not written to PractitionerRole.code) -->
   <authenticator><time value="20260727"/><signatureCode code="S"/><assignedEntity classCode="ASSIGNED"><id root="2.16.840.1.113883.19.5" extension="ROLE-ASSIGNED"/><assignedPerson><name><given>Ada</given><family>Assigned</family></name></assignedPerson></assignedEntity></authenticator>
+  <!-- 20261211 Claude (SG decision 2026-12-11, option 1): header participants of type IND that are people.
+       Anyone who is not a healthcare provider is a RelatedPerson (as next of kin already is); a provider stays
+       a PractitionerRole. All are referenced from Encounter.participant so no entry is orphaned. -->
+  <participant typeCode="IND"><time><low value="20260101"/></time><associatedEntity classCode="PRS"><id root="2.16.840.1.113883.19.5" extension="HP-PRS-1"/><code code="MTH" codeSystem="2.16.840.1.113883.5.111" displayName="mother"/><addr><streetAddressLine>4 Family St</streetAddressLine><city>Boston</city><state>MA</state><postalCode>02101</postalCode></addr><telecom value="tel:+1-617-555-0301"/><associatedPerson><name><given>Mona</given><family>Relative</family></name></associatedPerson></associatedEntity></participant>
+  <participant typeCode="IND"><associatedEntity classCode="PRS"><id root="2.16.840.1.113883.19.5" extension="HP-PRS-2"/><code nullFlavor="OTH" codeSystem="2.16.840.1.113883.5.111"/><associatedPerson><name><given>Otto</given><family>Relative</family></name></associatedPerson></associatedEntity></participant>
+  <participant typeCode="IND"><associatedEntity classCode="GUAR"><associatedPerson><name><given>Gus</given><family>Guarantor</family></name></associatedPerson></associatedEntity></participant>
+  <participant typeCode="IND"><associatedEntity classCode="PROV"><id root="2.16.840.1.113883.19.5" extension="HP-PROV-1"/><associatedPerson><name><given>Pat</given><family>Provider</family></name></associatedPerson></associatedEntity></participant>
   <componentOf>
     <encompassingEncounter>
       <id root="e9000000-0000-0000-0000-000000000001"/>

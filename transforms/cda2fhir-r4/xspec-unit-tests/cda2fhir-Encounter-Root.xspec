@@ -615,6 +615,32 @@
         <x:expect label="5. one RelatedPerson per next of kin, no PractitionerRole for them"
             test="count(//fhir:RelatedPerson[fhir:identifier/fhir:value/@value = ('NOK-1', 'NOK-2')]) = 2 and empty(//fhir:Practitioner[fhir:name/fhir:family/@value = 'Kin'])" />
     </x:scenario>
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): a header participant of type IND that is a person and
+         neither next of kin nor an emergency contact became a PractitionerRole and Practitioner that nothing
+         referenced (orphan entries, a validator error), so a relative or guarantor was modelled as a practitioner.
+         Now anyone who is not a healthcare provider is a RelatedPerson, and every one of these participants is
+         referenced from Encounter.participant. Whole-pipeline test on integration-tests/documents/testHdr.xml. -->
+    <x:scenario label="header participants who are relatives, guarantors or providers">
+        <x:context href="../../integration-tests/documents/testHdr.xml" />
+        <x:expect label="1. a relative (PRS) is a RelatedPerson, not a Practitioner"
+            test="count(//fhir:RelatedPerson[fhir:identifier/fhir:value/@value = 'HP-PRS-1']) = 1 and empty(//fhir:Practitioner[fhir:name/fhir:family/@value = ('Relative', 'Guarantor')]) and empty(//fhir:PractitionerRole[fhir:identifier/fhir:value/@value = ('HP-PRS-1', 'HP-PRS-2')])" />
+        <x:expect label="2. relationship is the role class, then the relationship code"
+            test="string-join(//fhir:RelatedPerson[fhir:identifier/fhir:value/@value = 'HP-PRS-1']/fhir:relationship/fhir:coding/fhir:code/@value, ' ') = 'PRS MTH' and //fhir:RelatedPerson[fhir:identifier/fhir:value/@value = 'HP-PRS-1']/fhir:relationship[1]/fhir:coding/fhir:system/@value = 'http://terminology.hl7.org/CodeSystem/v3-RoleClass'" />
+        <x:expect label="3. patient, name, telecom, address and period are carried, in FHIR order"
+            test="string-join(//fhir:RelatedPerson[fhir:identifier/fhir:value/@value = 'HP-PRS-1']/fhir:*/local-name(), ' ') = 'identifier patient relationship relationship name telecom address period' and //fhir:RelatedPerson[fhir:identifier/fhir:value/@value = 'HP-PRS-1']/fhir:patient/fhir:reference/@value = //fhir:entry[fhir:resource/fhir:Patient]/fhir:fullUrl/@value and //fhir:RelatedPerson[fhir:identifier/fhir:value/@value = 'HP-PRS-1']/fhir:period/fhir:start/@value = '2026-01-01'" />
+        <x:expect label="4. a null-flavored relationship code gives the role class only"
+            test="string-join(//fhir:RelatedPerson[fhir:identifier/fhir:value/@value = 'HP-PRS-2']/fhir:relationship/fhir:coding/fhir:code/@value, ' ') = 'PRS' and count(//fhir:RelatedPerson[fhir:identifier/fhir:value/@value = 'HP-PRS-2']/fhir:relationship) = 1" />
+        <x:expect label="5. a guarantor with only a name is a RelatedPerson with patient, relationship GUAR and name"
+            test="string-join(//fhir:RelatedPerson[fhir:name/fhir:family/@value = 'Guarantor']/fhir:*/local-name(), ' ') = 'patient relationship name' and //fhir:RelatedPerson[fhir:name/fhir:family/@value = 'Guarantor']/fhir:relationship/fhir:coding/fhir:code/@value = 'GUAR'" />
+        <x:expect label="6. the Encounter references each of the three RelatedPersons"
+            test="count(//fhir:entry[fhir:resource/fhir:RelatedPerson[fhir:name/fhir:family/@value = ('Relative', 'Guarantor')]]) = 3 and (every $r in //fhir:entry[fhir:resource/fhir:RelatedPerson[fhir:name/fhir:family/@value = ('Relative', 'Guarantor')]]/fhir:fullUrl/@value satisfies $r = //fhir:Encounter/fhir:participant/fhir:individual/fhir:reference/@value)" />
+        <x:expect label="7. control: a provider (PROV) is still a PractitionerRole with a Practitioner"
+            test="count(//fhir:PractitionerRole[fhir:identifier/fhir:value/@value = 'HP-PROV-1'][fhir:practitioner][fhir:code/fhir:coding/fhir:code/@value = 'PROV']) = 1 and empty(//fhir:RelatedPerson[fhir:name/fhir:family/@value = 'Provider'])" />
+        <x:expect label="8. the Encounter references the provider's PractitionerRole"
+            test="//fhir:entry[fhir:resource/fhir:PractitionerRole/fhir:identifier/fhir:value/@value = 'HP-PROV-1']/fhir:fullUrl/@value = //fhir:Encounter/fhir:participant/fhir:individual/fhir:reference/@value" />
+        <x:expect label="9. every urn:uuid reference in the bundle resolves to an entry"
+            test="every $r in //fhir:reference/@value[starts-with(., 'urn:uuid:')] satisfies $r = //fhir:entry/fhir:fullUrl/@value" />
+    </x:scenario>
     <!-- 20261124 Claude (SG decisions 2026-11-24, re-trace finding RT-C10): what the eICR Encounter takes from a
          body Encounter Activity (22.4.49). Whole-pipeline test on integration-tests/documents/testEncAct.xml. -->
     <x:scenario label="body Encounter Activity: performer, author and location detail (RT-C10)">

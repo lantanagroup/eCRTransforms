@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 164-->
+<!--Element count: 201-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -101,6 +101,53 @@
                               <span class="td_label">Encounter Location</span>
                            </td>
                            <td class="td_header_role_value">Test Hospital ED of </td>
+                        </tr>
+                     </tbody>
+                  </table>
+                  <table class="header_table"
+                         style="border: 1pt inset #00008b; line-height: 10pt; width: 100%;">
+                     <tbody><!--participant-->
+                        <tr>
+                           <td class="td_header_role_name"
+                               style="width: 20%; background-color: #3399ff; padding: 0.1cm 0.2cm; vertical-align: top; background-color: #ffffcc;">
+                              <span class="td_label">Personal relationship (Mother)</span>
+                           </td>
+                           <td class="td_header_role_value">Mona Relative<br/> from January 1, 2026 <br/>
+                           </td>
+                        </tr>
+                        <tr>
+                           <td class="td_header_role_name"
+                               style="width: 20%; background-color: #3399ff; padding: 0.1cm 0.2cm; vertical-align: top; background-color: #ffffcc;">
+                              <span class="td_label">Contact info</span>
+                           </td>
+                           <td class="td_header_role_value">4 Family St<br/>Boston, MA 02101<br/>Tel:  +1-617-555-0301<br/>
+                           </td>
+                        </tr>
+                        <tr>
+                           <td class="td_header_role_name"
+                               style="width: 20%; background-color: #3399ff; padding: 0.1cm 0.2cm; vertical-align: top; background-color: #ffffcc;">
+                              <span class="td_label">Personal relationship</span>
+                           </td>
+                           <td class="td_header_role_value">Otto Relative<br/>
+                              <br/>
+                           </td>
+                        </tr>
+                        <tr>
+                           <td class="td_header_role_name"
+                               style="width: 20%; background-color: #3399ff; padding: 0.1cm 0.2cm; vertical-align: top; background-color: #ffffcc;">
+                              <span class="td_label">Guardian</span>
+                           </td>
+                           <td class="td_header_role_value">Gus Guarantor<br/>
+                              <br/>
+                           </td>
+                        </tr>
+                        <tr>
+                           <td class="td_header_role_name"
+                               style="width: 20%; background-color: #3399ff; padding: 0.1cm 0.2cm; vertical-align: top; background-color: #ffffcc;">
+                              <span class="td_label">PROV</span>
+                           </td>
+                           <td class="td_header_role_value">Pat Provider<br/>
+                           </td>
                         </tr>
                      </tbody>
                   </table>
@@ -567,23 +614,43 @@
             <subject>
                <reference value="urn:uuid:UUID003"/>
             </subject>
+            <participant>
+               <individual>
+                  <reference value="urn:uuid:UUID017"/>
+               </individual>
+            </participant>
+            <participant>
+               <individual>
+                  <reference value="urn:uuid:UUID018"/>
+               </individual>
+            </participant>
+            <participant>
+               <individual>
+                  <reference value="urn:uuid:UUID019"/>
+               </individual>
+            </participant>
+            <participant>
+               <individual>
+                  <reference value="urn:uuid:UUID020"/>
+               </individual>
+            </participant>
             <period>
                <start value="2026-07-25"/>
                <end value="2026-07-26"/>
             </period>
             <location>
                <location>
-                  <reference value="urn:uuid:UUID017"/>
+                  <reference value="urn:uuid:UUID021"/>
                </location>
             </location>
             <serviceProvider>
-               <reference value="urn:uuid:UUID018"/>
+               <reference value="urn:uuid:UUID022"/>
             </serviceProvider>
          </Encounter>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID017"/>
+      <fullUrl value="urn:uuid:UUID021"/>
       <resource>
          <Location>
             <meta>
@@ -609,13 +676,13 @@
                <postalCode value="02101"/>
             </address>
             <managingOrganization>
-               <reference value="urn:uuid:UUID018"/>
+               <reference value="urn:uuid:UUID022"/>
             </managingOrganization>
          </Location>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID018"/>
+      <fullUrl value="urn:uuid:UUID022"/>
       <resource>
          <Organization>
             <meta>
@@ -680,7 +747,7 @@
                <value value="TEXTNAME-1"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID019"/>
+               <reference value="urn:uuid:UUID023"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -694,7 +761,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID019"/>
+      <fullUrl value="urn:uuid:UUID023"/>
       <resource>
          <Practitioner>
             <meta>
@@ -784,7 +851,7 @@
                <value value="ROLE-ASSIGNED"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID020"/>
+               <reference value="urn:uuid:UUID024"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -798,7 +865,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID020"/>
+      <fullUrl value="urn:uuid:UUID024"/>
       <resource>
          <Practitioner>
             <meta>
@@ -816,7 +883,148 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID021"/>
+      <fullUrl value="urn:uuid:UUID017"/>
+      <resource>
+         <RelatedPerson><!--cda:participant (PRS)-->
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="HP-PRS-1"/>
+            </identifier>
+            <patient>
+               <reference value="urn:uuid:UUID003"/>
+            </patient>
+            <relationship>
+               <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
+                  <code value="PRS"/>
+                  <display value="personal relationship"/>
+               </coding>
+            </relationship>
+            <relationship>
+               <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleCode"/>
+                  <code value="MTH"/>
+                  <display value="mother"/>
+               </coding>
+            </relationship>
+            <name>
+               <family value="Relative"/>
+               <given value="Mona"/>
+            </name>
+            <telecom>
+               <system value="phone"/>
+               <value value="+1-617-555-0301"/>
+            </telecom>
+            <address>
+               <line value="4 Family St"/>
+               <city value="Boston"/>
+               <state value="MA"/>
+               <postalCode value="02101"/>
+            </address>
+            <period>
+               <start value="2026-01-01"/>
+            </period>
+         </RelatedPerson>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID018"/>
+      <resource>
+         <RelatedPerson><!--cda:participant (PRS)-->
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="HP-PRS-2"/>
+            </identifier>
+            <patient>
+               <reference value="urn:uuid:UUID003"/>
+            </patient>
+            <relationship>
+               <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
+                  <code value="PRS"/>
+                  <display value="personal relationship"/>
+               </coding>
+            </relationship>
+            <name>
+               <family value="Relative"/>
+               <given value="Otto"/>
+            </name>
+         </RelatedPerson>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID019"/>
+      <resource>
+         <RelatedPerson><!--cda:participant (GUAR)-->
+            <patient>
+               <reference value="urn:uuid:UUID003"/>
+            </patient>
+            <relationship>
+               <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
+                  <code value="GUAR"/>
+                  <display value="guarantor"/>
+               </coding>
+            </relationship>
+            <name>
+               <family value="Guarantor"/>
+               <given value="Gus"/>
+            </name>
+         </RelatedPerson>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID020"/>
+      <resource>
+         <PractitionerRole>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
+            </meta>
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/participant/associatedEntity[cda:id[@root="2.16.840.1.113883.19.5"][@extension="HP-PROV-1"]]-->
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="HP-PROV-1"/>
+            </identifier>
+            <practitioner>
+               <reference value="urn:uuid:UUID025"/>
+            </practitioner>
+            <code>
+               <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
+                  <code value="PROV"/>
+               </coding>
+            </code>
+            <telecom>
+               <system value="other"/>
+               <value>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                     <valueCode value="unknown"/>
+                  </extension>
+               </value>
+            </telecom>
+         </PractitionerRole>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID025"/>
+      <resource>
+         <Practitioner>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="HP-PROV-1"/>
+            </identifier>
+            <name>
+               <family value="Provider"/>
+               <given value="Pat"/>
+            </name>
+         </Practitioner>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID026"/>
       <resource>
          <Organization>
             <meta>
@@ -846,7 +1054,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID022"/>
+      <fullUrl value="urn:uuid:UUID027"/>
       <resource>
          <DocumentReference><!--DocumentReference.masterIdentifier = ClinicalDocument/id-->
             <masterIdentifier>
@@ -877,7 +1085,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID023"/>
+      <fullUrl value="urn:uuid:UUID028"/>
       <resource>
          <Provenance>
             <target>
@@ -899,7 +1107,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID024"/>
+      <fullUrl value="urn:uuid:UUID029"/>
       <resource>
          <Provenance>
             <target>
@@ -921,7 +1129,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID025"/>
+      <fullUrl value="urn:uuid:UUID030"/>
       <resource>
          <Provenance>
             <target>
@@ -936,14 +1144,14 @@
             <entity>
                <role value="derivation"/>
                <what>
-                  <reference value="urn:uuid:UUID022"/>
+                  <reference value="urn:uuid:UUID027"/>
                </what>
             </entity>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID026"/>
+      <fullUrl value="urn:uuid:UUID031"/>
       <resource>
          <Provenance>
             <target>
@@ -965,7 +1173,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID027"/>
+      <fullUrl value="urn:uuid:UUID032"/>
       <resource>
          <Provenance>
             <target>
@@ -980,14 +1188,14 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID021"/>
+                  <reference value="urn:uuid:UUID026"/>
                </who>
             </agent>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID028"/>
+      <fullUrl value="urn:uuid:UUID033"/>
       <resource>
          <Provenance>
             <target>

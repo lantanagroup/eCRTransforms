@@ -576,6 +576,24 @@
           </individual>
         </participant>
       </xsl:for-each>
+      <!-- 20261211 Claude (SG decision 2026-12-11, option 1): the other header participants of type IND that
+           are people (cda2fhir-RelatedPerson.xslt). A RelatedPerson entry sits at the participant's uuid, a
+           PractitionerRole entry (classCode PROV or ASSIGNED) at its associatedEntity's. Nothing referenced
+           either, so both were orphan entries. -->
+      <xsl:for-each select="/cda:ClinicalDocument/cda:participant[lcg:isHeaderPersonParticipant(.)]">
+        <participant>
+          <individual>
+            <xsl:choose>
+              <xsl:when test="lcg:isHeaderRelatedPersonParticipant(.)">
+                <xsl:apply-templates select="." mode="reference" />
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:apply-templates select="cda:associatedEntity" mode="reference" />
+              </xsl:otherwise>
+            </xsl:choose>
+          </individual>
+        </participant>
+      </xsl:for-each>
       <xsl:apply-templates select="cda:effectiveTime" mode="period" />
       <xsl:choose>
         <xsl:when test="local-name(.) = 'encompassingEncounter'">

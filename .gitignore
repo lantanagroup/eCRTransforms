@@ -7,8 +7,6 @@
 /samples/cda/20240501-Sprint-4
 /samples/cda/ECR-5456_attachments
 /samples/cda/ECR-5457_attachments
-/samples/cda/eICR-R1_1
-/samples/cda/eICR-R3_1
 /samples/cda/eICR_Transform_Examples_04162024
 /samples/fhir/20231115-Sprint-1
 /samples/fhir/20231206-Sprint-2
@@ -118,9 +116,6 @@
 /samples/cda/20240625-Anonymization
 /samples/cda/20250330_MS_Transform_Test
 /samples/cda/20260423-Data Augmentation
-/samples/cda/20260424-COIVD
-/samples/cda/20260424-Flu
-/samples/cda/20260424-Pertussis
 /samples/cda/20260505-Refiner
 /samples/cda/20260513_Claude
 /samples/cda/20260628
@@ -129,3 +124,18 @@
 /samples/cda/20260824-Scrubbed/OneDrive_1_24-08-2026.zip
 /samples/cda/20260824-Scrubbed
 /samples/cda/20260902-Scrubbed
+
+# 20261211 Claude (SG decision): eICR-R1_1, eICR-R3_1 and the three 20260424 condition folders are
+# no longer ignored as folders, so CI can run their snapshot-corpus documents. Still ignored inside
+# them: the scrubbed TN1 production document, the eICR-R1_1 files that are not IG samples (origin
+# not confirmed as publishable), and the zip/html renderings.
+/samples/cda/eICR-R3_1/eICRscrubbedTN1_CDA.xml
+/samples/cda/eICR-R1_1/0dece6c3-b9ad-49a2-9614-cca37822a21a-Scenario 1_BocaRaton_Cerner.xml
+/samples/cda/eICR-R1_1/cda-fhir-bundle-eICRCDAR1.13.1.xml
+/samples/cda/eICR-R1_1/eICRCDAR1.1.xml
+/samples/cda/eICR-R1_1/Test eICR (1).xml
+/samples/cda/20260424-*/*.zip
+/samples/cda/20260424-*/*.html
+# 20261211 Claude (SG decision): files received from Kailah Davis on 2026-12-11 (sources, transform outputs, zip).
+/samples/cda/20281210
+/samples/cda/html/CDA_eICR_Influenza.html

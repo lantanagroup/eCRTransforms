@@ -1,0 +1,828 @@
+<?xml-stylesheet type="text/xsl" href="../../../../../HL7/CDA/CDA-phcaserpt/CDA-phcaserpt-3.1.1/transform/CDAR2_eCR_eICR.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:cda="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc" xmlns:voc="http://www.lantanagroup.com/voc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="urn:hl7-org:v3 ../../schema/infrastructure/cda/CDA_SDTC.xsd">
+  <realmCode code="US" />
+  <!-- [C-CDA R1.1] US Realm Header-->
+  <typeId extension="POCD_HD000040" root="2.16.840.1.113883.1.3" />
+  <!-- [C-CDA R2.1] US Realm Header (V3) -->
+  <templateId root="2.16.840.1.113883.10.20.22.1.1" />
+  <!-- [eICR R2 STU1.1] Initial Public Health Case Report Document (eICR) (V2) -->
+  <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.1.1" />
+  <templateId extension="2016-12-01" root="2.16.840.1.113883.10.20.15.2" />
+  <!-- Globally unique document ID (extension) is scoped by vendor/software-->
+  <templateId root="2.16.840.1.113883.10.20.15.2.1.3" extension="2025-11-01" />
+  <id root="c73cac5d-e4c1-430a-a42f-fad355569772" assigningAuthorityName="ecr-refiner" />
+  <!-- Documen Code-->
+  <code code="55751-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Public Health Case Report" />
+  <title>Initial Public Health Case Report</title>
+  <effectiveTime value="20260423205015+0000" />
+  <confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" displayName="Normal" />
+  <languageCode code="en-US" />
+  <setId root="42769188-d9e4-4985-919a-3273a485f75a" assigningAuthorityName="testing" />
+<!--    <setId root="42769188-d9e4-4985-919a-3273a485f75a" />-->
+  <versionNumber value="1" />
+  <!-- recordTarget: The patient -->
+  <recordTarget>
+    <!-- Patient demographics -->
+    <patientRole>
+      <!-- Patient ID-->
+      <id extension="MRN-00884455" root="2.16.840.1.113883.19.5" />
+      <!--SSN-->
+      <id extension="000-65-4321" root="2.16.840.1.113883.4.1" />
+      <addr use="H">
+        <streetAddressLine>500 Republica, Suite 400</streetAddressLine>
+        <city>Senate District</city>
+        <state>Galactic City</state>
+        <postalCode>GC-500</postalCode>
+        <county>Administrative Core</county>
+        <country>Coruscant</country>
+      </addr>
+      <telecom use="MC" value="tel:+1-555-555-9876" />
+      <telecom use="WP" value="mailto:mon.mothma@senate.gr.example.com" />
+      <patient>
+        <name use="L">
+          <prefix>Senator</prefix>
+          <given>Mon</given>
+          <family>Mothma</family>
+        </name>
+        <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1" displayName="Female" />
+        <birthTime value="19750101" />
+        <sdtc:deceasedInd value="false" />
+        <raceCode code="2106-3" codeSystem="2.16.840.1.113883.6.238" codeSystemName="Race &amp; Ethnicity - CDC" displayName="White" />
+        <ethnicGroupCode code="2186-5" codeSystem="2.16.840.1.113883.6.238" codeSystemName="Race &amp; Ethnicity - CDC" displayName="Not Hispanic or Latino" />
+        <languageCommunication>
+          <languageCode code="en" />
+          <preferenceInd value="true" />
+        </languageCommunication>
+      </patient>
+    </patientRole>
+  </recordTarget>
+  <!-- Author/authenticator may be software or may be a provider such as "infection control
+  professional"-->
+  <author>
+    <time value="20250227150045-0400" />
+    <assignedAuthor>
+      <id root="2.16.840.1.113883.3.72.5.20" />
+      <addr use="WP">
+        <streetAddressLine>500 Republica Medical Plaza, Suite 1000</streetAddressLine>
+        <city>Senate District</city>
+        <state>Galactic City</state>
+        <postalCode>GC-500</postalCode>
+        <county>Administrative Core</county>
+        <country>Coruscant</country>
+      </addr>
+      <telecom use="WP" value="tel:+1-888-000-9999" />
+      <telecom use="WP" value="fax:+1-888-000-1111" />
+      <assignedAuthoringDevice>
+        <manufacturerModelName>EpicCore Galactic - Version 45.7 MMN</manufacturerModelName>
+        <softwareName>EpicCore Galactic - Version 45.7 SN</softwareName>
+      </assignedAuthoringDevice>
+    </assignedAuthor>
+  </author>
+  <author>
+    <functionCode code="ecr-refiner" codeSystem="2.16.840.1.113883.10.20.15.2.7.1" codeSystemName="eCRDataAugmentation" />
+    <time value="20260423205015+0000" />
+    <assignedAuthor>
+      <id nullFlavor="NA" />
+      <addr nullFlavor="NA" />
+      <telecom nullFlavor="NA" />
+      <assignedAuthoringDevice>
+        <softwareName code="ecr-refiner" codeSystem="2.16.840.1.113883.10.20.15.2.7.1"
+          codeSystemName="eCRDataAugmentation" displayName="eCR Refiner" />
+        <!--<softwareName displayName="Data Augmentation Tool" />-->
+      </assignedAuthoringDevice>
+    </assignedAuthor>
+  </author>
+  <!-- Custodian: organization or entity that is responsible for maintaining and safeguarding the
+  document -->
+  <custodian>
+    <assignedCustodian>
+      <representedCustodianOrganization>
+        <!-- Custodian ID (NPI) -->
+        <id extension="1234567893" root="2.16.840.1.113883.4.6" />
+        <name>Grand Republic Medical Facility Clinic</name>
+        <telecom use="WP" value="tel:+1-888-000-9999" />
+        <addr use="WP">
+          <streetAddressLine>500 Republica Medical Plaza, Suite 1000</streetAddressLine>
+          <city>Senate District</city>
+          <state>Galactic City</state>
+          <postalCode>GC-500</postalCode>
+          <county>Administrative Core</county>
+          <country>Coruscant</country>
+        </addr>
+      </representedCustodianOrganization>
+    </assignedCustodian>
+  </custodian>
+  <!-- Emergency contact -->
+  <participant typeCode="IND">
+    <time nullFlavor="UNK" />
+    <associatedEntity classCode="ECON">
+      <addr use="H">
+        <streetAddressLine>500 Republica, Suite 400</streetAddressLine>
+        <city>Senate District</city>
+        <state>Galactic City</state>
+        <!-- SG: CDA Schema error: spelled postalCode wrong -->
+        <!--<potalCode>GC-500</potalCode>-->
+        <postalCode>GC-500</postalCode>
+        <county>Administrative Core</county>
+        <country>Coruscant</country>
+      </addr>
+      <telecom value="tel:+1-555-555-9877" use="MC" />
+      <associatedPerson>
+        <name use="L">
+          <prefix>Mr</prefix>
+          <given>Perrin</given>
+          <family>Fertha</family>
+        </name>
+      </associatedPerson>
+    </associatedEntity>
+  </participant>
+  <!-- componentOf: contains the encompassingEncouter and the provider and facility infomation for
+  the case -->
+  <relatedDocument typeCode="XFRM">
+    <parentDocument>
+      <id root="10c13861-86a8-4a9a-aec6-b615921178df" assigningAuthorityName="original-document" />
+      <setId extension="8d86218e-0fea-11eb-8216-a80388425cfb" root="1.2.840.114350.1.13.380.3.7.1.1" />
+      <versionNumber value="3" />
+    </parentDocument>
+  </relatedDocument>
+  <componentOf>
+    <encompassingEncounter>
+      <!-- encounter ID-->
+      <id extension="9937015" root="2.16.840.1.113883.19" />
+      <code code="AMB" codeSystem="2.16.840.1.113883.5.4" codeSystemName="HL7 ActEncounterCode" displayName="Ambulatory" />
+      <effectiveTime>
+        <low value="20200513" />
+        <high value="20200513" />
+      </effectiveTime>
+      <responsibleParty>
+        <assignedEntity>
+          <!-- Provider ID (NPI) -->
+          <id extension="1234567890" root="2.16.840.1.113883.4.6" />
+          <addr use="H">
+            <streetAddressLine>200 Corusca Street</streetAddressLine>
+            <city>Senate District</city>
+            <state>Galactic City</state>
+            <postalCode>GC-500</postalCode>
+            <county>Administrative Core</county>
+            <country>Coruscant</country>
+          </addr>
+          <telecom use="WP" value="tel:+1-555-777-0123" />
+          <telecom use="WP" value="fax:+1-555-777-0987" />
+          <telecom use="WP" value="mailto:dr.hemlock@grmfc.gc.example.com" />
+          <assignedPerson>
+            <name>
+              <prefix>Dr</prefix>
+              <given>Royce</given>
+              <family>Hemlock</family>
+              <suffix>MD</suffix>
+            </name>
+          </assignedPerson>
+          <representedOrganization>
+            <!-- Represented Organization-->
+            <id extension="1234567893" root="2.16.840.1.113883.4.6" />
+            <!-- Provider Facility/Office Name-->
+            <name>Grand Republic Medical Facility Clinic</name>
+            <addr use="WP">
+              <streetAddressLine>500 Republica Medical Plaza, Suite 1000</streetAddressLine>
+              <city>Senate District</city>
+              <state>Galactic City</state>
+              <postalCode>GC-500</postalCode>
+              <county>Administrative Core</county>
+              <country>Coruscant</country>
+            </addr>
+          </representedOrganization>
+        </assignedEntity>
+      </responsibleParty>
+      <location>
+        <healthCareFacility>
+          <!-- Facility ID (NPI) -->
+          <id extension="1234567890" root="2.16.840.1.113883.4.6" />
+          <!-- Facility location within larger healthcare organization e.g Kaiser Vacaville within
+          Kaiser North-->
+          <code code="OF" codeSystem="2.16.840.1.113883.5.111" codeSystemName="HL7RoleCode" displayName="Outpatient Facility" />
+          <location>
+            <addr use="WP">
+              <streetAddressLine>500 Republica Medical Plaza, Suite 1000</streetAddressLine>
+              <city>Senate District</city>
+              <state>Galactic City</state>
+              <postalCode>GC-500</postalCode>
+              <county>Administrative Core</county>
+              <country>Coruscant</country>
+            </addr>
+          </location>
+          <serviceProviderOrganization>
+            <!-- Provider Facility/Office Name-->
+            <name>Grand Republic Medical Facility Clinic</name>
+            <telecom use="WP" value="tel:+1-888-000-9999" />
+            <telecom use="WP" value="fax:+1-888-000-1111" />
+            <addr use="WP">
+              <streetAddressLine>500 Republica Medical Plaza, Suite 1000</streetAddressLine>
+              <city>Senate District</city>
+              <state>Galactic City</state>
+              <postalCode>GC-500</postalCode>
+              <county>Administrative Core</county>
+              <country>Coruscant</country>
+            </addr>
+          </serviceProviderOrganization>
+        </healthCareFacility>
+      </location>
+    </encompassingEncounter>
+  </componentOf>
+  <!-- first component holds the structredBody -->
+  <component>
+    <!-- structredBody contains all of the clinical sections of the eICR -->
+    <structuredBody>
+      <!-- Encounters section -->
+      <component>
+        <section>
+          <templateId root="2.16.840.1.113883.10.20.22.2.22" />
+          <templateId root="2.16.840.1.113883.10.20.22.2.22" extension="2015-08-01" />
+          <templateId root="2.16.840.1.113883.10.20.22.2.22.1" />
+          <templateId root="2.16.840.1.113883.10.20.22.2.22.1" extension="2015-08-01" />
+          <code code="46240-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="History of encounters" />
+          <title>Encounters</title>
+          <text>
+            <paragraph>Section narrative has been removed from this refined document as configured by jurisdiction. Clinical entries are preserved for machine processing.</paragraph>
+            <footnote ID="ecr-refiner-46240-8-20260423205015">
+              <paragraph>
+                <content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content>
+              </paragraph>
+              <table border="1">
+                <thead>
+                  <tr>
+                    <th>Section (LOINC)</th>
+                    <th>Section Name</th>
+                    <th>Included</th>
+                    <th>Action</th>
+                    <th>Retain Narrative</th>
+                    <th>Config Version</th>
+                    <th>Source</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>46240-8</td>
+                    <td>Encounters Section</td>
+                    <td>Yes</td>
+                    <td>refine</td>
+                    <td>No</td>
+                    <td>v3</td>
+                    <td>Configured by jurisdiction</td>
+                    <td>Refined; narrative removed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </footnote>
+          </text>
+          <!-- eCR Refiner matched: value[840539006] 'Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder)' (SNOMED) Entry match fired for: rule 1 (T1) [hl7:value] -->
+          <entry typeCode="DRIV">
+            <encounter classCode="ENC" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.49" />
+              <templateId root="2.16.840.1.113883.10.20.22.4.49" extension="2015-08-01" />
+              <id root="6e12d84f-9e8a-45cb-b1d7-f43a72a86cc5" />
+              <code code="99212" codeSystem="2.16.840.1.113883.6.12" codeSystemName="CPT-4" displayName="Office outpatient visit - results review" />
+              <effectiveTime value="20250221" />
+              <performer>
+                <assignedEntity>
+                  <id extension="1234567890" root="2.16.840.1.113883.4.6" />
+                  <assignedPerson>
+                    <name>
+                      <prefix>Dr</prefix>
+                      <given>Royce</given>
+                      <family>Hemlock</family>
+                    </name>
+                  </assignedPerson>
+                </assignedEntity>
+              </performer>
+              <participant typeCode="LOC">
+                <participantRole classCode="SDLOC">
+                  <code code="1160-1" codeSystem="2.16.840.1.113883.1.11.20275" codeSystemName="HealthcareServiceLocation" displayName="Grand Republic Medical Facility Clinic" />
+                </participantRole>
+              </participant>
+              <!-- SG CDA Schema Error: peformer should be before participant - fixed -->
+              <!--<performer>
+                <assignedEntity>
+                  <id extension="1234567890" root="2.16.840.1.113883.4.6" />
+                  <assignedPerson>
+                    <name>
+                      <prefix>Dr</prefix>
+                      <given>Royce</given>
+                      <family>Hemlock</family>
+                    </name>
+                  </assignedPerson>
+                </assignedEntity>
+              </performer>-->
+              <entryRelationship typeCode="COMP">
+                <act classCode="ACT" moodCode="EVN">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.80" />
+                  <templateId root="2.16.840.1.113883.10.20.22.4.80" extension="2015-08-01" />
+                  <code code="29308-4" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Diagnosis" />
+                  <entryRelationship typeCode="SUBJ">
+                    <observation classCode="OBS" moodCode="EVN" negationInd="false">
+                      <templateId root="2.16.840.1.113883.10.20.22.4.4" />
+                      <templateId root="2.16.840.1.113883.10.20.22.4.4" extension="2015-08-01" />
+                      <templateId root="2.16.840.1.113883.10.20.15.2.3.3" extension="2016-12-01" />
+                      <id root="5e3c9b57-fa2e-48a2-be29-47d9873e3c13" />
+                      <code code="75323-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Condition">
+                        <translation code="282291009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Diagnosis" />
+                      </code>
+                      <statusCode code="completed" />
+                      <effectiveTime>
+                        <low value="20250221" />
+                      </effectiveTime>
+                      <value xsi:type="CD" code="840539006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED-CT"
+                        displayName="Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder)" sdtc:valueSet="2.16.840.1.114222.4.11.7508" sdtc:valueSetVersion="20250216" />
+                    </observation>
+                  </entryRelationship>
+                </act>
+              </entryRelationship>
+            </encounter>
+          </entry>
+        </section>
+      </component>
+      <!-- History of Present Illness Section -->
+      <component>
+        <section nullFlavor="NI">
+          <templateId root="1.3.6.1.4.1.19376.1.5.3.1.3.4" />
+          <code code="10164-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="History of Present Illness" />
+          <title>History of Present Illness</title>
+          <text>
+            <table border="1">
+              <caption>Output from CDC eCR Refiner application by request of jurisdiction.</caption>
+              <thead>
+                <tr>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>No clinical information matches the configured code sets for this condition.</td>
+                </tr>
+              </tbody>
+            </table>
+            <footnote ID="ecr-refiner-10164-2-20260423205015">
+              <paragraph>
+                <content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content>
+              </paragraph>
+              <table border="1">
+                <thead>
+                  <tr>
+                    <th>Section (LOINC)</th>
+                    <th>Section Name</th>
+                    <th>Included</th>
+                    <th>Action</th>
+                    <th>Retain Narrative</th>
+                    <th>Config Version</th>
+                    <th>Source</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>10164-2</td>
+                    <td>History of Present Illness Section</td>
+                    <td>Yes</td>
+                    <td>refine</td>
+                    <td>No</td>
+                    <td>v3</td>
+                    <td>Configured by jurisdiction</td>
+                    <td>Refined; no matches found</td>
+                  </tr>
+                </tbody>
+              </table>
+            </footnote>
+          </text>
+        </section>
+      </component>
+      <!-- Medications Administered Section -->
+      <component>
+        <section nullFlavor="NI">
+          <templateId root="2.16.840.1.113883.10.20.22.2.38" />
+          <templateId extension="2014-06-09" root="2.16.840.1.113883.10.20.22.2.38" />
+          <code code="29549-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Medications Administered" />
+          <title>Medications Administered</title>
+          <text>
+            <table border="1">
+              <caption>Output from CDC eCR Refiner application by request of jurisdiction.</caption>
+              <thead>
+                <tr>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>No clinical information matches the configured code sets for this condition.</td>
+                </tr>
+              </tbody>
+            </table>
+            <footnote ID="ecr-refiner-29549-3-20260423205015">
+              <paragraph>
+                <content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content>
+              </paragraph>
+              <table border="1">
+                <thead>
+                  <tr>
+                    <th>Section (LOINC)</th>
+                    <th>Section Name</th>
+                    <th>Included</th>
+                    <th>Action</th>
+                    <th>Retain Narrative</th>
+                    <th>Config Version</th>
+                    <th>Source</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>29549-3</td>
+                    <td>Medications Administered Section</td>
+                    <td>Yes</td>
+                    <td>refine</td>
+                    <td>No</td>
+                    <td>v3</td>
+                    <td>Configured by jurisdiction</td>
+                    <td>Refined; no matches found</td>
+                  </tr>
+                </tbody>
+              </table>
+            </footnote>
+          </text>
+        </section>
+      </component>
+      <!-- Problems Section -->
+      <component>
+        <section>
+          <templateId root="2.16.840.1.113883.10.20.22.2.5" />
+          <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.2.5" />
+          <templateId root="2.16.840.1.113883.10.20.22.2.5.1" />
+          <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.2.5.1" />
+          <code code="11450-4" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Problem List" />
+          <title>Problem List</title>
+          <text>
+            <paragraph>Section narrative has been removed from this refined document as configured by jurisdiction. Clinical entries are preserved for machine processing.</paragraph>
+            <footnote ID="ecr-refiner-11450-4-20260423205015">
+              <paragraph>
+                <content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content>
+              </paragraph>
+              <table border="1">
+                <thead>
+                  <tr>
+                    <th>Section (LOINC)</th>
+                    <th>Section Name</th>
+                    <th>Included</th>
+                    <th>Action</th>
+                    <th>Retain Narrative</th>
+                    <th>Config Version</th>
+                    <th>Source</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>11450-4</td>
+                    <td>Problem Section</td>
+                    <td>Yes</td>
+                    <td>refine</td>
+                    <td>No</td>
+                    <td>v3</td>
+                    <td>Configured by jurisdiction</td>
+                    <td>Refined; narrative removed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </footnote>
+          </text>
+          <!--
+  eCR Refiner matched: value[230145002] 'Difficulty breathing (finding)' (SNOMED) Entry match fired for: rule 1 (T1) [hl7:value]
+  eCR Refiner matched: value[186747009] 'Coronavirus infection (disorder)' (SNOMED) Entry match fired for: rule 1 (T1) [hl7:value]
+  eCR Refiner matched: value[840539006] 'Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder)' (SNOMED) Entry match fired for: rule 1 (T1) [hl7:value]
+-->
+          <entry typeCode="DRIV">
+            <act classCode="ACT" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.3" />
+              <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.4.3" />
+              <id root="a1c0c380-eacc-4b40-9207-85164185558d" />
+              <code code="CONC" codeSystem="2.16.840.1.113883.5.6" displayName="Concern" />
+              <statusCode code="active" />
+              <effectiveTime>
+                <low value="20250216" />
+              </effectiveTime>
+              <entryRelationship typeCode="SUBJ">
+                <observation classCode="OBS" moodCode="EVN" negationInd="false">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.4" />
+                  <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.4.4" />
+                  <id root="1ab9be3d-7d95-478c-9db1-655bd93f7040" />
+                  <code code="75325-1" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="SYMPTOM">
+                    <translation code="418799008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="SYMPTOM" />
+                  </code>
+                  <statusCode code="completed" />
+                  <effectiveTime>
+                    <low value="20250216" />
+                  </effectiveTime>
+                  <value code="230145002" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED-CT" displayName="Difficulty Breathing (finding)" xsi:type="CD" />
+                </observation>
+              </entryRelationship>
+              <entryRelationship typeCode="SUBJ">
+                <observation classCode="OBS" moodCode="EVN" negationInd="false">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.4" />
+                  <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.4.4" />
+                  <templateId extension="2016-12-01" root="2.16.840.1.113883.10.20.15.2.3.3" />
+                  <id root="1ea2fc61-9b88-4fd1-a43c-6e3f7502e0e8" />
+                  <code code="75325-1" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="SYMPTOM">
+                    <translation code="418799008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="SYMPTOM" />
+                  </code>
+                  <statusCode code="completed" />
+                  <effectiveTime>
+                    <low value="20250216" />
+                  </effectiveTime>
+                  <value code="186747009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED-CT" displayName="Coronavirus infection (disorder)" sdtc:valueSet="2.16.840.1.114222.4.11.7508"
+                    sdtc:valueSetVersion="20250216" xsi:type="CD" />
+                </observation>
+              </entryRelationship>
+              <entryRelationship typeCode="SUBJ">
+                <observation classCode="OBS" moodCode="EVN" negationInd="false">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.4" />
+                  <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.4.4" />
+                  <templateId extension="2016-12-01" root="2.16.840.1.113883.10.20.15.2.3.3" />
+                  <id root="5e3c9b57-fa2e-48a2-be29-47d9873e3c13" />
+                  <code code="75323-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Condition">
+                    <translation code="64572001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Condition" />
+                  </code>
+                  <statusCode code="completed" />
+                  <effectiveTime>
+                    <low value="20250221" />
+                  </effectiveTime>
+                  <value code="840539006" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED-CT" displayName="Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder)"
+                    sdtc:valueSet="2.16.840.1.114222.4.11.7508" sdtc:valueSetVersion="20250216" xsi:type="CD" />
+                </observation>
+              </entryRelationship>
+            </act>
+          </entry>
+        </section>
+      </component>
+      <!-- Reason for visit Section -->
+      <component>
+        <section nullFlavor="NI">
+          <templateId root="2.16.840.1.113883.10.20.22.2.12" />
+          <code code="29299-5" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Reason for visit" />
+          <title>Reason for visit</title>
+          <text>
+            <table border="1">
+              <caption>Output from CDC eCR Refiner application by request of jurisdiction.</caption>
+              <thead>
+                <tr>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>No clinical information matches the configured code sets for this condition.</td>
+                </tr>
+              </tbody>
+            </table>
+            <footnote ID="ecr-refiner-29299-5-20260423205015">
+              <paragraph>
+                <content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content>
+              </paragraph>
+              <table border="1">
+                <thead>
+                  <tr>
+                    <th>Section (LOINC)</th>
+                    <th>Section Name</th>
+                    <th>Included</th>
+                    <th>Action</th>
+                    <th>Retain Narrative</th>
+                    <th>Config Version</th>
+                    <th>Source</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>29299-5</td>
+                    <td>Reason for Visit Section</td>
+                    <td>Yes</td>
+                    <td>refine</td>
+                    <td>No</td>
+                    <td>v3</td>
+                    <td>Configured by jurisdiction</td>
+                    <td>Refined; no matches found</td>
+                  </tr>
+                </tbody>
+              </table>
+            </footnote>
+          </text>
+        </section>
+      </component>
+      <!-- Results Section -->
+      <component>
+        <section nullFlavor="NI">
+          <templateId root="2.16.840.1.113883.10.20.22.2.3" />
+          <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.2.3" />
+          <templateId root="2.16.840.1.113883.10.20.22.2.3.1" />
+          <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.2.3.1" />
+          <code code="30954-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Relevant diagnostic tests and/or laboratory data" />
+          <title>Results</title>
+          <text>
+            <table border="1">
+              <caption>Output from CDC eCR Refiner application by request of jurisdiction.</caption>
+              <thead>
+                <tr>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>No clinical information matches the configured code sets for this condition.</td>
+                </tr>
+              </tbody>
+            </table>
+            <footnote ID="ecr-refiner-30954-2-20260423205015">
+              <paragraph>
+                <content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content>
+              </paragraph>
+              <table border="1">
+                <thead>
+                  <tr>
+                    <th>Section (LOINC)</th>
+                    <th>Section Name</th>
+                    <th>Included</th>
+                    <th>Action</th>
+                    <th>Retain Narrative</th>
+                    <th>Config Version</th>
+                    <th>Source</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>30954-2</td>
+                    <td>Results Section</td>
+                    <td>Yes</td>
+                    <td>refine</td>
+                    <td>No</td>
+                    <td>v3</td>
+                    <td>Configured by jurisdiction</td>
+                    <td>Refined; no matches found</td>
+                  </tr>
+                </tbody>
+              </table>
+            </footnote>
+          </text>
+        </section>
+      </component>
+      <!-- Plan of Care/Treatment Section -->
+      <component>
+        <section>
+          <templateId root="2.16.840.1.113883.10.20.22.2.10" />
+          <templateId extension="2014-06-09" root="2.16.840.1.113883.10.20.22.2.10" />
+          <code code="18776-5" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Plan of Treatment" />
+          <title>Plan of Treatment</title>
+          <text>
+            <paragraph>Section narrative has been removed from this refined document as configured by jurisdiction. Clinical entries are preserved for machine processing.</paragraph>
+            <footnote ID="ecr-refiner-18776-5-20260423205015">
+              <paragraph>
+                <content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content>
+              </paragraph>
+              <table border="1">
+                <thead>
+                  <tr>
+                    <th>Section (LOINC)</th>
+                    <th>Section Name</th>
+                    <th>Included</th>
+                    <th>Action</th>
+                    <th>Retain Narrative</th>
+                    <th>Config Version</th>
+                    <th>Source</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>18776-5</td>
+                    <td>Plan of Treatment Section</td>
+                    <td>Yes</td>
+                    <td>refine</td>
+                    <td>No</td>
+                    <td>v3</td>
+                    <td>Configured by jurisdiction</td>
+                    <td>Refined; narrative removed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </footnote>
+          </text>
+          <!-- eCR Refiner matched: code[94500-6] 'SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection' (any code system) Entry match fired for: rule 1 (T1) [hl7:code] -->
+          <entry typeCode="DRIV">
+            <observation classCode="OBS" moodCode="RQO">
+              <templateId root="2.16.840.1.113883.10.20.22.4.44" />
+              <templateId root="2.16.840.1.113883.10.20.22.4.44" extension="2014-06-09" />
+              <templateId root="2.16.840.1.113883.10.20.15.2.3.4" extension="2016-12-01" />
+              <id root="b52bee94-c34b-4e2b-9187-3f2150c7d331" />
+              <code code="94500-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="SARS-CoV-2 (COVID-19) RNA panel - Respiratory specimen by NAA with probe detection"
+                sdtc:valueSet="2.16.840.1.114222.4.11.7508" sdtc:valueSetVersion="20250216" />
+              <statusCode code="active" />
+              <effectiveTime value="20250217" />
+            </observation>
+          </entry>
+          <!-- eCR Refiner matched: code[2284960] 'remdesivir 100 MG Injection' (any code system) Entry match fired for: rule 2 (T1) [hl7:code] -->
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="INT">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" />
+              <templateId root="2.16.840.1.113883.10.20.22.4.16" extension="2014-06-09" />
+              <id root="cdbd33f0-6cde-11db-9fe1-0800200c9a66" />
+              <statusCode code="active" />
+              <effectiveTime xsi:type="IVL_TS">
+                <low value="20250221" />
+                <high value="20250226" />
+              </effectiveTime>
+              <effectiveTime xsi:type="PIVL_TS" institutionSpecified="true" operator="A">
+                <period value="24" unit="h" />
+              </effectiveTime>
+              <routeCode code="47625008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Intravenous route" />
+              <doseQuantity value="100" unit="mg" />
+              <consumable>
+                <manufacturedProduct classCode="MANU">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.23" />
+                  <templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09" />
+                  <id root="2a620155-9d11-439e-92b3-5d9815ff4ee7" />
+                  <manufacturedMaterial>
+                    <code code="2284960" codeSystem="2.16.840.1.113883.6.88" codeSystemName="RxNorm" displayName="remdesivir 100 MG Injection">
+                      <originalText>Remdesivir 100mg IV daily for 5 days</originalText>
+                    </code>
+                  </manufacturedMaterial>
+                </manufacturedProduct>
+              </consumable>
+              <entryRelationship typeCode="RSON">
+                <observation classCode="OBS" moodCode="EVN">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.19" />
+                  <templateId root="2.16.840.1.113883.10.20.22.4.19" extension="2014-06-09" />
+                  <id root="db734647-fc99-424c-a864-7e3cda82e702" />
+                  <code code="75323-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Condition" />
+                  <statusCode code="completed" />
+                  <value xsi:type="CD" code="840539006" codeSystem="2.16.840.1.113883.6.96" displayName="Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder)" />
+                </observation>
+              </entryRelationship>
+            </substanceAdministration>
+          </entry>
+        </section>
+      </component>
+      <!-- Social History Section -->
+      <component>
+        <section>
+          <templateId root="2.16.840.1.113883.10.20.22.2.17" />
+          <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.2.17" />
+          <code code="29762-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Social History" />
+          <title>Social History</title>
+          <text>
+            <paragraph>Section narrative has been removed from this refined document as configured by jurisdiction. Clinical entries are preserved for machine processing.</paragraph>
+            <footnote ID="ecr-refiner-29762-2-20260423205015">
+              <paragraph>
+                <content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content>
+              </paragraph>
+              <table border="1">
+                <thead>
+                  <tr>
+                    <th>Section (LOINC)</th>
+                    <th>Section Name</th>
+                    <th>Included</th>
+                    <th>Action</th>
+                    <th>Retain Narrative</th>
+                    <th>Config Version</th>
+                    <th>Source</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>29762-2</td>
+                    <td>Social History Section</td>
+                    <td>Yes</td>
+                    <td>refine</td>
+                    <td>No</td>
+                    <td>v3</td>
+                    <td>Configured by jurisdiction</td>
+                    <td>Refined; narrative removed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </footnote>
+          </text>
+          <!-- eCR Refiner matched: code[76689-9] 'Sex assigned at birth' (any code system) Entry match fired for: rule 1 (T3) [hl7:code] -->
+          <entry typeCode="DRIV">
+            <observation classCode="OBS" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.200" />
+              <templateId extension="2016-06-01" root="2.16.840.1.113883.10.20.22.4.200" />
+              <code code="76689-9" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Sex Assigned At Birth" />
+              <statusCode code="completed" />
+              <effectiveTime value="19750101" />
+              <value code="F" codeSystem="2.16.840.1.113883.5.1" codeSystemName="AdministrativeGender" displayName="Female" xsi:type="CD" />
+            </observation>
+          </entry>
+        </section>
+      </component>
+    </structuredBody>
+  </component>
+</ClinicalDocument>

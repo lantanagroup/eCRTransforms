@@ -103,6 +103,24 @@
     <xsl:variable name="vLow" as="xs:dateTime?" select="lcg:cdaTScomparable($low)" />
     <xsl:sequence select="if (empty($vLow)) then true() else if (empty($vHigh)) then false() else ($vHigh ge $vLow)" />
   </xsl:function>
+  <!-- 20261211 Claude (SG decision 2026-12-11, option 1): the FHIR value for a period's end. When the
+       start is a date (year, month or day, no time) and the end is more precise but falls in that same
+       year, month or day, the end is cut to the start's precision: low 20261202 with high
+       20261202235900+0000 gives end 2026-12-02, not 2026-12-02T23:59:00+00:00. FHIRPath cannot order two
+       values of different precision that agree at the coarser one, so the validator fails per-1 on the
+       uncut pair although the CDA is valid (seen in a production eICR's encompassingEncounter). An end on
+       a later date, an end at the same precision, or a period with no low is written in full as before.
+       Callers still test lcg:highIsNotBeforeLow first. -->
+  <xsl:function name="lcg:periodEnd" as="xs:string">
+    <xsl:param name="high" as="xs:string" />
+    <xsl:param name="low" as="xs:string?" />
+    <xsl:variable name="vEnd" as="xs:string" select="lcg:cdaTS2date($high)" />
+    <xsl:variable name="vStart" as="xs:string?" select="if (normalize-space($low)) then lcg:cdaTS2date($low) else ()" />
+    <xsl:sequence
+      select="if (exists($vStart) and not(contains($vStart, 'T')) and string-length($vEnd) gt string-length($vStart)
+                  and substring($vEnd, 1, string-length($vStart)) eq $vStart)
+              then $vStart else $vEnd" />
+  </xsl:function>
   <!-- FUNCTION:  to convert CDA TS to FHIR date -->
   <xsl:function name="lcg:cdaTS2date" as="xs:string">
     <!-- the FHIR specification allows ignoring seconds, but the FHIR XSD does not -->
@@ -314,7 +332,7 @@
             <start value="{lcg:cdaTS2date(cda:low/@value)}" />
           </xsl:if>
           <xsl:if test="cda:high/@value and lcg:highIsNotBeforeLow(cda:high/@value, cda:low/@value)">
-            <end value="{lcg:cdaTS2date(cda:high/@value)}" />
+            <end value="{lcg:periodEnd(cda:high/@value, cda:low/@value)}" />
           </xsl:if>
         </period>
       </xsl:when>
@@ -338,7 +356,7 @@
             <start value="{lcg:cdaTS2date(cda:low/@value)}" />
           </xsl:if>
           <xsl:if test="cda:high/@value and lcg:highIsNotBeforeLow(cda:high/@value, cda:low/@value)">
-            <end value="{lcg:cdaTS2date(cda:high/@value)}" />
+            <end value="{lcg:periodEnd(cda:high/@value, cda:low/@value)}" />
           </xsl:if>
         </period>
       </xsl:when>
@@ -530,7 +548,7 @@
       <start value="{lcg:cdaTS2date(cda:low/@value)}" />
     </xsl:if>
     <xsl:if test="cda:high[@value] and lcg:highIsNotBeforeLow(cda:high/@value, cda:low/@value)">
-      <end value="{lcg:cdaTS2date(cda:high/@value)}" />
+      <end value="{lcg:periodEnd(cda:high/@value, cda:low/@value)}" />
     </xsl:if>
     <xsl:if test="@value and not(cda:low/@value)">
       <start value="{lcg:cdaTS2date(@value)}" />

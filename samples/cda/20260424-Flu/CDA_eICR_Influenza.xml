@@ -1,0 +1,324 @@
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:cda="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc" xmlns:voc="http://www.lantanagroup.com/voc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:hl7-org:v3 ../../schema/infrastructure/cda/CDA_SDTC.xsd">
+          <realmCode code="US"/>
+          <typeId extension="POCD_HD000040" root="2.16.840.1.113883.1.3"><!--[C-CDA R1.1] US Realm Header--></typeId>
+          <templateId root="2.16.840.1.113883.10.20.22.1.1"><!-- [C-CDA R2.1] US Realm Header (V3) --></templateId>
+          <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.1.1"><!--[eICR R2 STU1.1] Initial Public Health Case Report Document (eICR) (V2) --></templateId>
+          <templateId root="2.16.840.1.113883.10.20.15.2" extension="2022-05-01"/>
+          <templateId root="2.16.840.1.113883.10.20.15.2.1.3" extension="2025-11-01"/><id root="7afe7302-91de-4c78-a724-25deff734893" assigningAuthorityName="ecr-refinement"/>
+          <code code="55751-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Public Health Case Report"><!--Document Code--></code>
+          <title>Initial Public Health Case Report</title>
+          <effectiveTime value="20260423211029+0000"/>
+          <confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" displayName="Normal"/>
+          <languageCode code="en-US"/>
+          <setId root="2e40bcc9-351d-44bc-873c-06fdc0377d67"/>
+          <versionNumber value="1"/>
+          <recordTarget>
+                    <!--******************************************************** recordTarget: The patient ********************************************************-->
+                    <patientRole>
+                              <id/>
+                              <!--SSN-->
+                              <id extension="PT-470126" root="2.16.840.1.113883.19.5"/>
+                              <!--Patient ID-->
+                              <addr use="H">
+                                        <streetAddressLine>1234 Home Drive</streetAddressLine>
+                                        <city>Provo</city>
+                                        <state>UT</state>
+                                        <postalCode>84116</postalCode>
+                                        <county/>
+                                        <country>US</country>
+                              </addr>
+                              <telecom use="HP" value="tel:555-555-2003"/>
+                              <telecom use="HP" value="mailto:janedoe@email.com"/>
+                              <patient>
+                                        <name use="L">
+                                                  <given>Jane</given>
+                                                  <family>Doe</family>
+                                        </name>
+                                        <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1" displayName="Female"/>
+                                        <birthTime value="19901002"/>
+                                        <sdtc:deceasedInd value="false"/>
+                                        <raceCode code="2076-8" codeSystem="2.16.840.1.113883.6.238" codeSystemName="Race &amp; Ethnicity - CDC" displayName="Native Hawaiian or other Pacific Islander"/>
+                                        <ethnicGroupCode code="2186-5" codeSystem="2.16.840.1.113883.6.238" codeSystemName="Race &amp; Ethnicity - CDC" displayName="Not Hispanic or Latino"/>
+                                        <languageCommunication>
+                                                  <languageCode code="ace"/>
+                                                  <preferenceInd value="true"/>
+                                        </languageCommunication>
+                              </patient>
+                    </patientRole>
+          </recordTarget>
+          <author>
+                    <!--Author/authenticator may be software or may be a provider such as "infection control professional"-->
+                    <time value="20200505150045-0400"/>
+                    <assignedAuthor>
+                              <id root="2.16.840.1.113883.3.72.5.20"/>
+
+                              <addr use="WP">
+                                        <streetAddressLine nullFlavor="NA"/>
+                                        <city nullFlavor="NA"/>
+                                        <state nullFlavor="NA"/>
+                                        <postalCode nullFlavor="NA"/>
+                                        <country nullFlavor="NA"/>
+                              </addr>
+                              <telecom use="WP" value="tel:555-777-0123"/>
+                              <telecom use="WP" value="fax:555-777-0987"/>
+                              <assignedAuthoringDevice>
+                                        <manufacturerModelName displayName="TBD Device"/>
+                                        <softwareName/>
+                              </assignedAuthoringDevice>
+                              <representedOrganization>
+                                        <id extension="10" root="1.2.840.114350.1.13.306.3.7.2.696570"/>
+                                        <name>Primary Childrens</name>
+                                        <telecom nullFlavor="NA"/>
+                                        <addr use="WP">
+                                                  <streetAddressLine nullFlavor="NA"/>
+                                                  <city nullFlavor="NA"/>
+                                                  <state nullFlavor="NA"/>
+                                                  <postalCode nullFlavor="NA"/>
+                                                  <country nullFlavor="NA"/>
+                                        </addr>
+                              </representedOrganization>
+                    </assignedAuthor>
+          </author>
+          <author><functionCode code="ecr-refinement" codeSystem="2.16.840.1.113883.10.20.15.2.7.1" codeSystemName="eCRDataAugmentation"/><time value="20260423211029+0000"/><assignedAuthor><id nullFlavor="NA"/><addr nullFlavor="NA"/><telecom nullFlavor="NA"/><assignedAuthoringDevice><softwareName displayName="Data Augmentation Tool"/></assignedAuthoringDevice></assignedAuthor></author><custodian>
+                    <assignedCustodian>
+                              <representedCustodianOrganization>
+                                        <id extension="TBDFacility#" root="2.16.840.1.113883.4.6"><!--Custodian ID--></id>
+                                        <name>Houston Urgent Care Clinic</name>
+                                        <telecom use="WP" value="tel:555-777-0123"/>
+                                        <addr use="WP">
+                                                  <streetAddressLine>1234 Facility
+                                                  Drive</streetAddressLine>
+                                                  <city>Provo</city>
+                                                  <state>UT</state>
+                                                  <postalCode>84116</postalCode>
+                                                  <county/>
+                                                  <country>US</country>
+                                        </addr>
+                              </representedCustodianOrganization>
+                    </assignedCustodian>
+          </custodian>
+          <participant typeCode="IND">
+                    <time nullFlavor="UNK"/>
+                    <associatedEntity classCode="ECON">
+                              <addr nullFlavor="NI"/>
+                              <telecom value="tel:+1-334-304-2665" use="MC"/>
+                              <associatedPerson>
+                                        <name use="L">
+                                                  <prefix>Mr</prefix>
+                                                  <given>Emer</given>
+                                                  <family>Contact</family>
+                                        </name>
+                              </associatedPerson>
+                    </associatedEntity>
+          </participant>
+          <relatedDocument typeCode="XFRM"><parentDocument><id root="mtgl-204-002-002442323-8888" assigningAuthorityName="original-document"><!--Globally unique document ID (extension) is scoped by vendor/software--></id>
+          <setId extension="mtgl-204-002" root="1.2.840.114350.1.13.380.3.7.1.1"/>
+          <versionNumber value="1"/>
+          </parentDocument></relatedDocument><componentOf>
+                    <!--******************************************************** componentOf: contains the encompassingEncouter and the provider and facility infomation for the case ********************************************************-->
+                    <encompassingEncounter>
+                              <id extension="9937015" root="2.16.840.1.113883.19"><!--encounter ID--></id>
+                              <code code="99213" codeSystem="2.16.840.1.113883.6.12" codeSystemName="CPT-4" displayName="Office outpatient visit 15 minutes">
+                                        <translation code="AMB" codeSystem="2.16.840.1.113883.5.4" codeSystemName="HL7 ActEncounterCode" displayName="Ambulatory"><!--ActClassEncounterCodes - high level--></translation>
+                              </code>
+                              <effectiveTime>
+                                        <low value="20200513"/>
+                                        <high value="20200513"/>
+                              </effectiveTime>
+                              <responsibleParty>
+                                        <assignedEntity>
+                                                  <id extension="66666666666" root="2.16.840.1.113883.4.6"><!--Provider ID--></id>
+                                                  <addr use="H">
+                                                  <streetAddressLine>1234 Facility
+                                                  Drive</streetAddressLine>
+                                                  <city>Provo</city>
+                                                  <state>UT</state>
+                                                  <postalCode>784097</postalCode>
+                                                  <county/>
+                                                  <country>US</country>
+                                                  </addr>
+                                                  <telecom use="WP" value="tel:555-777-0123"/>
+                                                  <telecom use="WP" value="fax:555-777-0987"/>
+                                                  <assignedPerson>
+                                                  <name>
+                                                  <given>Assigned</given>
+                                                  <family>Amanda</family>
+                                                  <suffix/>
+                                                  </name>
+                                                  </assignedPerson>
+                                                  <representedOrganization>
+                                                  <id extension="TBDFacility#" root="2.16.840.1.113883.4.6"><!--Represented Organization--></id>
+                                                  <name>Houston Urgent Care
+                                                  Clinic<!--Provider Facility/Office Name--></name>
+                                                  <addr use="WP">
+                                                  <streetAddressLine>1234 Facility
+                                                  Drive</streetAddressLine>
+                                                  <city>Provo</city>
+                                                  <state>UT</state>
+                                                  <postalCode>784097</postalCode>
+                                                  <county/>
+                                                  <country>US</country>
+                                                  </addr>
+                                                  </representedOrganization>
+                                        </assignedEntity>
+                              </responsibleParty>
+                              <location>
+                                        <healthCareFacility>
+                                                  <id extension="1915" root="2.16.840.1.113883.4.6"><!--Facility ID--></id>
+
+                                                  <code code="OF" codeSystem="2.16.840.1.113883.5.111" codeSystemName="HL7RoleCode" displayName="Outpatient Facility"><!--Facility location within larger healthcare organization e.g Kaiser Vacaville within Kaiser North--></code>
+                                                  <location>
+                                                  <name>Facility Name</name>
+                                                  <addr use="WP">
+                                                  <streetAddressLine>1234 Facility
+                                                  Drive</streetAddressLine>
+                                                  <city>Provo</city>
+                                                  <state>UT</state>
+                                                  <postalCode>784097</postalCode>
+                                                  <county/>
+                                                  <country>US</country>
+                                                  </addr>
+                                                  </location>
+                                                  <serviceProviderOrganization>
+                                                  <id extension="8909" root="2.16.840.1.113883.4.6"/>
+
+                                                  <name>Service Provider Organization Name
+                                                  Clinic<!--Provider Facility/Office Name--></name>
+                                                  <telecom use="WP" value="tel:555-777-0123"/>
+                                                  <telecom use="WP" value="fax:555-777-0987"/>
+                                                            <addr>
+                                                                      <streetAddressLine>1000 Hospital Lane</streetAddressLine>
+                                                                      <city>Provo</city>
+                                                                      <state>UT</state>
+                                                                      <postalCode>84097</postalCode> 
+                                                                      <country>US</country>
+                                                            </addr>
+                                                  </serviceProviderOrganization>
+                                        </healthCareFacility>
+                              </location>
+                    </encompassingEncounter>
+          </componentOf>
+          <component>
+                    <structuredBody>
+                              <component>
+                                        <!--******************************************************** Encounters Section ********************************************************-->
+                                        <section nullFlavor="NI">
+                                                  <templateId root="2.16.840.1.113883.10.20.22.2.22"/>
+                                                  <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.2.22"/>
+                                                  <templateId root="2.16.840.1.113883.10.20.22.2.22.1"/>
+                                                  <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.2.22.1"/>
+                                                  <code code="46240-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="History of encounters"/>
+                                                  <title>Encounters</title>
+                                                  <text><table border="1"><caption>Output from CDC eCR Refiner application by request of jurisdiction.</caption><thead><tr><th>Status</th></tr></thead><tbody><tr><td>No clinical information matches the configured code sets for this condition.</td></tr></tbody></table><footnote ID="ecr-refinement-46240-8-20260423211029"><paragraph><content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content></paragraph><table border="1"><thead><tr><th>Section (LOINC)</th><th>Section Name</th><th>Included</th><th>Action</th><th>Retain Narrative</th><th>Config Version</th><th>Source</th><th>Outcome</th></tr></thead><tbody><tr><td>46240-8</td><td>Encounters Section</td><td>Yes</td><td>refine</td><td>No</td><td>v1</td><td>Configured by jurisdiction</td><td>Refined; no matches found</td></tr></tbody></table></footnote></text></section>
+                              </component>
+                              <component>
+                                        <!--******************************************************** History of Present Illness Section ********************************************************-->
+                                        <section nullFlavor="NI">
+                                                  <templateId root="1.3.6.1.4.1.19376.1.5.3.1.3.4"/>
+                                                  <code code="10164-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="History of Present Illness"/>
+                                                  <title>History of Present Illness</title>
+                                                  <text><table border="1"><caption>Output from CDC eCR Refiner application by request of jurisdiction.</caption><thead><tr><th>Status</th></tr></thead><tbody><tr><td>No clinical information matches the configured code sets for this condition.</td></tr></tbody></table><footnote ID="ecr-refinement-10164-2-20260423211029"><paragraph><content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content></paragraph><table border="1"><thead><tr><th>Section (LOINC)</th><th>Section Name</th><th>Included</th><th>Action</th><th>Retain Narrative</th><th>Config Version</th><th>Source</th><th>Outcome</th></tr></thead><tbody><tr><td>10164-2</td><td>History of Present Illness Section</td><td>Yes</td><td>refine</td><td>No</td><td>v1</td><td>Configured by jurisdiction</td><td>Refined; no matches found</td></tr></tbody></table></footnote></text></section>
+                              </component>
+                              <component>
+                                        <!--******************************************************** Medications Administered Section ********************************************************-->
+                                        <section nullFlavor="NI">
+                                                  <templateId root="2.16.840.1.113883.10.20.22.2.38"/>
+                                                  <templateId extension="2014-06-09" root="2.16.840.1.113883.10.20.22.2.38"/>
+                                                  <code code="29549-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Medications Administered"/>
+                                                  <title>Medications Administered</title>
+                                                  <text><table border="1"><caption>Output from CDC eCR Refiner application by request of jurisdiction.</caption><thead><tr><th>Status</th></tr></thead><tbody><tr><td>No clinical information matches the configured code sets for this condition.</td></tr></tbody></table><footnote ID="ecr-refinement-29549-3-20260423211029"><paragraph><content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content></paragraph><table border="1"><thead><tr><th>Section (LOINC)</th><th>Section Name</th><th>Included</th><th>Action</th><th>Retain Narrative</th><th>Config Version</th><th>Source</th><th>Outcome</th></tr></thead><tbody><tr><td>29549-3</td><td>Medications Administered Section</td><td>Yes</td><td>refine</td><td>No</td><td>v1</td><td>Configured by jurisdiction</td><td>Refined; no matches found</td></tr></tbody></table></footnote></text></section>
+                              </component>
+                              
+                                        <!--******************************************************** Problems Section ********************************************************-->
+                              <component>
+                                        <section nullFlavor="NI">
+                                                  <templateId root="2.16.840.1.113883.10.20.22.2.5"/>
+                                                  <templateId root="2.16.840.1.113883.10.20.22.2.5" extension="2015-08-01"/>
+                                                  <templateId root="2.16.840.1.113883.10.20.22.2.5.1"/>
+                                                  <templateId root="2.16.840.1.113883.10.20.22.2.5.1" extension="2015-08-01"/>
+                                                  <code code="11450-4" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Problem List"/>
+                                                  <title>Problems</title>
+                                                  <text><table border="1"><caption>Output from CDC eCR Refiner application by request of jurisdiction.</caption><thead><tr><th>Status</th></tr></thead><tbody><tr><td>No clinical information matches the configured code sets for this condition.</td></tr></tbody></table><footnote ID="ecr-refinement-11450-4-20260423211029"><paragraph><content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content></paragraph><table border="1"><thead><tr><th>Section (LOINC)</th><th>Section Name</th><th>Included</th><th>Action</th><th>Retain Narrative</th><th>Config Version</th><th>Source</th><th>Outcome</th></tr></thead><tbody><tr><td>11450-4</td><td>Problem Section</td><td>Yes</td><td>refine</td><td>No</td><td>v1</td><td>Configured by jurisdiction</td><td>Refined; no matches found</td></tr></tbody></table></footnote></text></section>
+                              </component>
+                              
+                              
+                              
+                                        
+                                        
+                                        
+                                        
+                                        
+                              <!-- Chief Complaint Section -->
+                              <component>
+                                        <section nullFlavor="NI">
+                                                  <templateId root="1.3.6.1.4.1.19376.1.5.3.1.1.13.2.1"/>
+                                                  <code code="10154-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Chief complaint Narrative - Reported"/>
+                                                  <title>Chief Complaint</title>
+                                                  <text><table border="1"><caption>Output from CDC eCR Refiner application by request of jurisdiction.</caption><thead><tr><th>Status</th></tr></thead><tbody><tr><td>No clinical information matches the configured code sets for this condition.</td></tr></tbody></table><footnote ID="ecr-refinement-10154-3-20260423211029"><paragraph><content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content></paragraph><table border="1"><thead><tr><th>Section (LOINC)</th><th>Section Name</th><th>Included</th><th>Action</th><th>Retain Narrative</th><th>Config Version</th><th>Source</th><th>Outcome</th></tr></thead><tbody><tr><td>10154-3</td><td>Chief Complaint Section</td><td>Yes</td><td>refine</td><td>No</td><td>v1</td><td>Configured by jurisdiction</td><td>Refined; no matches found</td></tr></tbody></table></footnote></text></section>
+                              </component>
+                              <component>
+                                        <!--******************************************************** Reason for visit Section ********************************************************-->
+                                        <section nullFlavor="NI">
+                                                  <templateId root="2.16.840.1.113883.10.20.22.2.12"/>
+                                                  <code code="29299-5" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Reason for visit"/>
+                                                  <title>Reason for visit</title>
+                                                  <text><table border="1"><caption>Output from CDC eCR Refiner application by request of jurisdiction.</caption><thead><tr><th>Status</th></tr></thead><tbody><tr><td>No clinical information matches the configured code sets for this condition.</td></tr></tbody></table><footnote ID="ecr-refinement-29299-5-20260423211029"><paragraph><content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content></paragraph><table border="1"><thead><tr><th>Section (LOINC)</th><th>Section Name</th><th>Included</th><th>Action</th><th>Retain Narrative</th><th>Config Version</th><th>Source</th><th>Outcome</th></tr></thead><tbody><tr><td>29299-5</td><td>Reason for Visit Section</td><td>Yes</td><td>refine</td><td>No</td><td>v1</td><td>Configured by jurisdiction</td><td>Refined; no matches found</td></tr></tbody></table></footnote></text></section>
+                              </component>
+                              <component>
+                                        <!--******************************************************** Results Section ********************************************************-->
+                                        <section>
+                                                  <templateId root="2.16.840.1.113883.10.20.22.2.3"/>
+                                                  <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.2.3"/>
+                                                  <templateId root="2.16.840.1.113883.10.20.22.2.3.1"/>
+                                                  <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.2.3.1"/>
+                                                  <code code="30954-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Relevant diagnostic tests and/or laboratory data"/>
+                                                  <title>Results</title>
+                                                  <text><paragraph>Section narrative has been removed from this refined document as configured by jurisdiction. Clinical entries are preserved for machine processing.</paragraph><footnote ID="ecr-refinement-30954-2-20260423211029"><paragraph><content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content></paragraph><table border="1"><thead><tr><th>Section (LOINC)</th><th>Section Name</th><th>Included</th><th>Action</th><th>Retain Narrative</th><th>Config Version</th><th>Source</th><th>Outcome</th></tr></thead><tbody><tr><td>30954-2</td><td>Results Section</td><td>Yes</td><td>refine</td><td>No</td><td>v1</td><td>Configured by jurisdiction</td><td>Refined; narrative removed</td></tr></tbody></table></footnote></text><!-- eCR Refiner matched: code[34487-9] 'Influenza virus A RNA [Presence] in Specimen by NAA with probe detection' (LOINC) Entry match fired for: rule 1 (T1) [hl7:code] -->
+                                                  <entry typeCode="DRIV">
+                                                            <organizer classCode="BATTERY" moodCode="EVN">
+                                                                      <templateId root="2.16.840.1.113883.10.20.22.4.1"/>
+                                                                      <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.4.1"/>
+                                                                      <id root="2047cca3-559f-45da-8775-406538fa4815"/>
+                                                                      <code code="34487-9" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Influenza virus A RNA [Presence] in Specimen by NAA with probe detection"/>
+                                                                      <statusCode code="completed"/>
+                                                                      <effectiveTime>
+                                                                                <low value="20200513"/>
+                                                                                <high value="20200513"/>
+                                                                      </effectiveTime>
+                                                                      <component>
+                                                                                <observation classCode="OBS" moodCode="EVN">
+                                                                                          <templateId root="2.16.840.1.113883.10.20.22.4.2"/>
+                                                                                          <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.4.2"/>
+                                                                                          <templateId extension="2016-12-01" root="2.16.840.1.113883.10.20.15.2.3.2"/>
+                                                                                          <id root="9890e2c3-019a-4168-8403-a0a069994440"/>
+                                                                                          <code code="34487-9" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Influenza virus A RNA [Presence] in Specimen by NAA with probe detection" sdtc:valueSet="2.16.840.1.114222.4.11.7508" sdtc:valueSetVersion="2025-03-18" xsi:type="CD"/>
+                                                                                          <statusCode code="completed"/>
+                                                                                          <effectiveTime value="20200513"/>
+                                                                                          <value code="260373001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED-CT" displayName="Detected (qualifier value)" xsi:type="CD"/>
+                                                                                </observation>
+                                                                      </component>
+                                                            </organizer>
+                                                  </entry>
+                                        </section>
+                              </component>
+                              <component>
+                                        <!--******************************************************** Plan of Care/Treatment Section ********************************************************-->
+                                        <section nullFlavor="NI">
+                                                  <templateId root="2.16.840.1.113883.10.20.22.2.22.1"/>
+                                                  <templateId extension="2014-06-09" root="2.16.840.1.113883.10.20.22.2.22.1"/>
+                                                  <code code="18776-5" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Plan of Treatment"/>
+                                                  <title>Plan of Treatment</title>
+                                                  <text><table border="1"><caption>Output from CDC eCR Refiner application by request of jurisdiction.</caption><thead><tr><th>Status</th></tr></thead><tbody><tr><td>No clinical information matches the configured code sets for this condition.</td></tr></tbody></table><footnote ID="ecr-refinement-18776-5-20260423211029"><paragraph><content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content></paragraph><table border="1"><thead><tr><th>Section (LOINC)</th><th>Section Name</th><th>Included</th><th>Action</th><th>Retain Narrative</th><th>Config Version</th><th>Source</th><th>Outcome</th></tr></thead><tbody><tr><td>18776-5</td><td>Plan of Treatment Section</td><td>Yes</td><td>refine</td><td>No</td><td>v1</td><td>Configured by jurisdiction</td><td>Refined; no matches found</td></tr></tbody></table></footnote></text></section>
+                              </component>
+                              <component>
+                                        <!--******************************************************** Social History Section ********************************************************-->
+                                        <section nullFlavor="NI">
+                                                  <templateId root="2.16.840.1.113883.10.20.22.2.17"/>
+                                                  <templateId extension="2015-08-01" root="2.16.840.1.113883.10.20.22.2.17"/>
+                                                  <code code="29762-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Social History"/>
+                                                  <title>Social History</title>
+                                                  <text><table border="1"><caption>Output from CDC eCR Refiner application by request of jurisdiction.</caption><thead><tr><th>Status</th></tr></thead><tbody><tr><td>No clinical information matches the configured code sets for this condition.</td></tr></tbody></table><footnote ID="ecr-refinement-29762-2-20260423211029"><paragraph><content styleCode="Bold">eCR Refiner — Jurisdiction Configuration</content></paragraph><table border="1"><thead><tr><th>Section (LOINC)</th><th>Section Name</th><th>Included</th><th>Action</th><th>Retain Narrative</th><th>Config Version</th><th>Source</th><th>Outcome</th></tr></thead><tbody><tr><td>29762-2</td><td>Social History Section</td><td>Yes</td><td>refine</td><td>No</td><td>v1</td><td>Configured by jurisdiction</td><td>Refined; no matches found</td></tr></tbody></table></footnote></text></section>
+                              </component>
+                    </structuredBody>
+          </component>
+</ClinicalDocument>

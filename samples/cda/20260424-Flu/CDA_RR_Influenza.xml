@@ -1,0 +1,523 @@
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:cda="urn:hl7-org:v3" xmlns:sdtc="urn:hl7-org:sdtc" xmlns:voc="http://www.lantanagroup.com/voc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:hl7-org:v3 ../../schema/infrastructure/cda/CDA_SDTC.xsd">
+
+  <realmCode code="US"/>
+  <typeId extension="POCD_HD000040" root="2.16.840.1.113883.1.3"/>
+
+  <!-- [RR R1 STU1] Reportability Response Document (V2) -->
+  <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.1.2"/>
+
+  <!-- Globally unique RR document ID -->
+  <id root="50f6b15c-c903-4196-bdf9-7727c4c59910" assigningAuthorityName="ecr-refinement"/>
+
+  <code code="88085-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Reportability response report Document Public health"/>
+
+  <title>Reportability Response</title>
+
+  <!-- RR creation date/time -->
+  <effectiveTime value="20260423211029+0000"/>
+
+  <confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" displayName="Normal"/>
+  <languageCode code="en-US"/>
+
+  <!-- ============================================================
+       recordTarget: Patient from eICR (Jane Doe, PT-470126)
+       ============================================================ -->
+  <recordTarget>
+    <patientRole>
+      <id extension="PT-470126" root="2.16.840.1.113883.19.5"/>
+      <addr use="H">
+        <streetAddressLine>1234 Home Drive</streetAddressLine>
+        <city>Provo</city>
+        <state>UT</state>
+        <postalCode>84116</postalCode>
+        <country>US</country>
+      </addr>
+      <telecom use="HP" value="tel:555-555-2003"/>
+      <telecom use="HP" value="mailto:janedoe@email.com"/>
+      <patient>
+        <name use="L">
+          <given>Jane</given>
+          <family>Doe</family>
+        </name>
+        <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1" displayName="Female"/>
+        <birthTime value="19901002"/>
+        <sdtc:deceasedInd value="false"/>
+        <raceCode code="2076-8" codeSystem="2.16.840.1.113883.6.238" codeSystemName="Race &amp; Ethnicity - CDC" displayName="Native Hawaiian or other Pacific Islander"/>
+        <ethnicGroupCode code="2186-5" codeSystem="2.16.840.1.113883.6.238" codeSystemName="Race &amp; Ethnicity - CDC" displayName="Not Hispanic or Latino"/>
+      </patient>
+    </patientRole>
+  </recordTarget>
+
+  <!-- ============================================================
+       author: AIMS Platform / Reportability Response Generator
+       ============================================================ -->
+  <author>
+    <time value="20200515120000-0600"/>
+    <assignedAuthor>
+      <id root="2.16.840.1.114222.4.1.217446"/>
+      <addr>
+        <streetAddressLine>7700 Wisconsin Avenue, Suite 1000</streetAddressLine>
+        <city>Bethesda</city>
+        <state>MD</state>
+        <postalCode>20814</postalCode>
+        <country>US</country>
+      </addr>
+      <telecom use="WP" value="mailto:support@aimsplatform.com"/>
+      <assignedAuthoringDevice>
+        <manufacturerModelName displayName="APHL"/>
+        <softwareName displayName="AIMS"/>
+      </assignedAuthoringDevice>
+    </assignedAuthor>
+  </author>
+
+  <author><functionCode code="ecr-refinement" codeSystem="2.16.840.1.113883.10.20.15.2.7.1" codeSystemName="eCRDataAugmentation"/><time value="20260423211029+0000"/><assignedAuthor><id nullFlavor="NA"/><addr nullFlavor="NA"/><telecom nullFlavor="NA"/><assignedAuthoringDevice><softwareName displayName="Data Augmentation Tool"/></assignedAuthoringDevice></assignedAuthor></author><!-- ============================================================
+       custodian: AIMS Platform
+       ============================================================ -->
+  <custodian>
+    <assignedCustodian>
+      <representedCustodianOrganization>
+        <id root="2.16.840.1.114222.4.1.217446"/>
+        <name>APHL | Association of Public Health Laboratories.</name>
+        <telecom use="WP" value="mailto:support@aimsplatform.com"/>
+        <addr>
+          <streetAddressLine>7700 Wisconsin Avenue, Suite 1000</streetAddressLine>
+          <city>Bethesda</city>
+          <state>MD</state>
+          <postalCode>20814</postalCode>
+          <country>US</country>
+        </addr>
+      </representedCustodianOrganization>
+    </assignedCustodian>
+  </custodian>
+
+  <!-- ============================================================
+       informationRecipient: Ordering provider / facility from eICR
+       ============================================================ -->
+  <informationRecipient typeCode="PRCP">
+    <intendedRecipient>
+      <id extension="66666666666" root="2.16.840.1.113883.4.6"/>
+      <addr>
+        <streetAddressLine>1234 Facility Drive</streetAddressLine>
+        <city>Provo</city>
+        <state>UT</state>
+        <postalCode>84116</postalCode>
+        <country>US</country>
+      </addr>
+      <telecom use="WP" value="tel:555-777-0123"/>
+      <telecom use="WP" value="fax:555-777-0987"/>
+      <informationRecipient>
+        <name>
+          <given>Assigned</given>
+          <family>Amanda</family>
+        </name>
+      </informationRecipient>
+      <receivedOrganization>
+        <name>Houston Urgent Care Clinic</name>
+        <addr>
+          <streetAddressLine>1234 Facility Drive</streetAddressLine>
+          <city>Provo</city>
+          <state>UT</state>
+          <postalCode>84116</postalCode>
+          <country>US</country>
+        </addr>
+      </receivedOrganization>
+    </intendedRecipient>
+  </informationRecipient>
+
+  <!-- ============================================================
+       componentOf: Encompassing encounter from eICR
+       ============================================================ -->
+  <relatedDocument typeCode="XFRM"><parentDocument><id root="a1b2c3d4-e5f6-7890-abcd-ef1234567890" assigningAuthorityName="original-document"/>
+
+  </parentDocument></relatedDocument><componentOf>
+    <encompassingEncounter>
+      <id extension="9937015" root="2.16.840.1.113883.19"/>
+      <code code="AMB" codeSystem="2.16.840.1.113883.5.4" codeSystemName="HL7 ActEncounterCode" displayName="Ambulatory"/>
+      <effectiveTime>
+        <low value="20200513"/>
+        <high value="20200513"/>
+      </effectiveTime>
+      <responsibleParty>
+        <assignedEntity>
+          <id extension="66666666666" root="2.16.840.1.113883.4.6"/>
+          <addr>
+            <streetAddressLine>1234 Facility Drive</streetAddressLine>
+            <city>Provo</city>
+            <state>UT</state>
+            <postalCode>84116</postalCode>
+            <country>US</country>
+          </addr>
+          <telecom use="WP" value="tel:555-777-0123"/>
+          <telecom use="WP" value="fax:555-777-0987"/>
+          <assignedPerson>
+            <name>
+              <given>Assigned</given>
+              <family>Amanda</family>
+            </name>
+          </assignedPerson>
+          <representedOrganization>
+            <name>Houston Urgent Care Clinic</name>
+            <addr>
+              <streetAddressLine>1234 Facility Drive</streetAddressLine>
+              <city>Provo</city>
+              <state>UT</state>
+              <postalCode>84116</postalCode>
+              <country>US</country>
+            </addr>
+          </representedOrganization>
+        </assignedEntity>
+      </responsibleParty>
+      <location>
+        <healthCareFacility>
+          <id extension="1915" root="2.16.840.1.113883.4.6"/>
+          <code code="OF" codeSystem="2.16.840.1.113883.5.111" displayName="Outpatient Facility"/>
+          <location>
+            <addr>
+              <streetAddressLine>1234 Facility Drive</streetAddressLine>
+              <city>Provo</city>
+              <state>UT</state>
+              <postalCode>84116</postalCode>
+              <country>US</country>
+            </addr>
+          </location>
+          <serviceProviderOrganization>
+            <name>Houston Urgent Care Clinic</name>
+            <telecom use="WP" value="tel:555-777-0123"/>
+            <telecom use="WP" value="fax:555-777-0987"/>
+            <addr>
+              <streetAddressLine>1234 Facility Drive</streetAddressLine>
+              <city>Provo</city>
+              <state>UT</state>
+              <postalCode>84116</postalCode>
+              <country>US</country>
+            </addr>
+          </serviceProviderOrganization>
+        </healthCareFacility>
+      </location>
+    </encompassingEncounter>
+  </componentOf>
+
+  <!-- ============================================================
+       structuredBody
+       ============================================================ -->
+  <component>
+    <structuredBody>
+
+      <!-- ===========================================================
+           Section 1: RR Subject Section (88084-9)
+           =========================================================== -->
+      <component>
+        <section>
+          <!-- [RR R1 STU1] Reportability Response Subject Section -->
+          <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.2.1"/>
+          <code code="88084-9" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC"/>
+          <title>.</title>
+          <text>
+            <br/>
+            <content styleCode="Bold">Subject:</content>
+            <paragraph>Public Health Reporting Communication: one or more conditions are reportable, or may be reportable, to public health.</paragraph>
+          </text>
+          <entry typeCode="DRIV">
+            <act classCode="ACT" moodCode="INT">
+              <templateId extension="2014-06-09" root="2.16.840.1.113883.10.20.22.4.20"/>
+              <!-- [RR R1 STU1] Reportability Response Subject -->
+              <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.7"/>
+              <id root="b1c2d3e4-f5a6-7890-bcde-f12345678901"/>
+              <code code="131195008" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Subject of information"/>
+              <text>Public Health Reporting Communication: one or more conditions are reportable, or may be reportable, to public health.</text>
+              <statusCode code="completed"/>
+            </act>
+          </entry>
+        </section>
+      </component>
+
+      <!-- ===========================================================
+           Section 2: eICR Processing Status Section (88082-3)
+           =========================================================== -->
+      <component>
+        <section>
+          <!-- [RR R1 STU1] eICR Processing Status Section -->
+          <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.2.3"/>
+          <code code="88082-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Initial case report processing information Document"/>
+          <text>
+            <content styleCode="Bold">eICR Information:</content>
+            <paragraph>An initial report for a possible reportable condition was received on 20200515120000 with the file name 1.2.840.114350.1.13.380.3.7.1.1&amp;mtgl-204-002-002442323-8888. The eICR was processed successfully.</paragraph>
+          </text>
+
+          <!-- Received eICR Information act -->
+          <entry>
+            <act classCode="ACT" moodCode="EVN">
+              <!-- [RR R1 STU1] eICR Received -->
+              <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.9"/>
+              <id root="c2d3e4f5-a6b7-8901-cdef-234567890123"/>
+              <code code="RR5" codeSystem="2.16.840.1.114222.4.5.232" codeSystemName="PHIN VS (CDC Local Coding System)" displayName="Received eICR Information"/>
+              <statusCode code="completed"/>
+              <!-- Date/time eICR was received -->
+              <effectiveTime value="20200515120000-0600"/>
+              <reference typeCode="REFR">
+                <externalDocument classCode="DOCCLIN" moodCode="EVN">
+                  <templateId extension="2014-06-09" root="2.16.840.1.113883.10.20.22.4.115"/>
+                  <!-- [RR R1 STU1] eICR External Document Reference -->
+                  <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.10"/>
+                  <!-- eICR document ID from source eICR (root = setId root, extension = document id) -->
+                  <id extension="mtgl-204-002-002442323-8888" root="1.2.840.114350.1.13.380.3.7.1.1"/>
+                  <code code="55751-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Public Health Case Report (eICR)"/>
+                  <setId extension="mtgl-204-002" root="1.2.840.114350.1.13.380.3.7.1.1"/>
+                  <versionNumber value="1"/>
+                </externalDocument>
+              </reference>
+            </act>
+          </entry>
+
+          <!-- eICR Processing Status: processed without warnings -->
+          <entry>
+            <act classCode="ACT" moodCode="EVN">
+              <!-- [RR R1 STU1] eICR Processing Status -->
+              <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.29"/>
+              <id root="d3e4f5a6-b7c8-9012-defa-345678901234"/>
+              <code code="RRVS19" codeSystem="2.16.840.1.114222.4.5.274" codeSystemName="PHIN VS (CDC Local Coding System)" displayName="eICR was processed - without warnings"/>
+            </act>
+          </entry>
+        </section>
+      </component>
+
+      <!-- ===========================================================
+           Section 3: Reportability Response Summary Section (55112-7)
+           =========================================================== -->
+      <component>
+        <section>
+          <!-- [RR R1 STU1] Reportability Response Summary Section -->
+          <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.2.2"/>
+          <code code="55112-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC"/>
+          <title>.</title>
+          <text>
+            <content styleCode="Bold">Summary:</content>
+            <paragraph>Your organization electronically submitted an initial case report to determine if reporting to public health is needed for a patient.</paragraph>
+
+            <paragraph>
+              <content styleCode="Bold">"Infection caused by novel Influenza A virus variant (disorder)"</content> is reportable to "Utah Department of Health". The initial case report was sent to "Utah Department of Health". Additional information may be required for this report.
+            </paragraph>
+
+            <paragraph>
+              <content styleCode="Bold">"Infection caused by novel Influenza A virus variant (disorder)" for "Utah Department of Health"</content>
+            </paragraph>
+            <paragraph>Reporting to this Public Health Agency is based on "Both patient home address and provider facility address".<br/></paragraph>
+
+            <paragraph>
+              <content>&gt; Utah Department of Health Contact Information<br/><br/></content>
+              <content>&gt; CDC Influenza webpage (<linkHtml href="https://www.cdc.gov/flu/index.htm">Information only</linkHtml>)<br/><br/></content>
+            </paragraph>
+          </text>
+
+          <!-- Informing healthcare professional act -->
+          <entry typeCode="DRIV">
+            <act classCode="ACT" moodCode="INT">
+              <templateId extension="2014-06-09" root="2.16.840.1.113883.10.20.22.4.20"/>
+              <!-- [RR R1 STU1] Reportability Response Summary act -->
+              <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.8"/>
+              <id root="e4f5a6b7-c8d9-0123-efab-456789012345"/>
+              <code code="304561000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Informing health care professional (procedure)"/>
+              <text>Your organization electronically submitted an initial case report to determine if reporting to public health is needed for a patient.</text>
+              <statusCode code="completed"/>
+            </act>
+          </entry>
+
+          <!-- Reportability Response Priority observation -->
+          <entry typeCode="DRIV">
+            <observation classCode="OBS" moodCode="EVN">
+              <!-- [RR R1 STU1] Reportability Response Priority -->
+              <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.30"/>
+              <code code="RR9" codeSystem="2.16.840.1.114222.4.5.232" codeSystemName="PHIN Questions" displayName="Reportability response priority"/>
+              <!-- RRVS14 = Reportable condition -->
+              <value code="RRVS14" codeSystem="2.16.840.1.114222.4.5.274" codeSystemName="PHIN VS (CDC Local Coding System)" displayName="Reportable Condition" xsi:type="CD"/>
+            </observation>
+          </entry>
+
+          <!-- =========================================================
+               Reportability Response Coded Information organizer
+               Contains one condition component: Influenza A (Novel)
+               ========================================================= -->
+          <entry typeCode="DRIV">
+            <organizer classCode="CLUSTER" moodCode="EVN">
+              <!-- [RR R1 STU1] Reportability Response Coded Information Organizer -->
+              <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.34"/>
+              <code code="RR11" codeSystem="2.16.840.1.114222.4.5.232" codeSystemName="PHIN Questions" displayName="Reportability Response Coded Information"/>
+              <statusCode code="completed"/>
+
+              <!-- Condition: Infection caused by novel Influenza A virus
+                   SNOMED: 541131000124102
+                   Triggered by LOINC 34487-9 (Influenza A RNA) Detected -->
+              <component>
+                <observation classCode="OBS" moodCode="EVN">
+                  <!-- [RR R1 STU1] Relevant Reportable Condition Observation -->
+                  <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.12"/>
+                  <id root="f5a6b7c8-d9e0-1234-fabc-567890123456"/>
+                  <code code="64572001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED" displayName="Condition">
+                    <translation code="75323-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Condition"/>
+                  </code>
+                  <!-- Condition value: Novel Influenza A virus variant -->
+                  <value code="541131000124102" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Infection caused by novel Influenza A virus variant (disorder)" xsi:type="CD"/>
+
+                  <entryRelationship typeCode="COMP">
+                    <organizer classCode="CLUSTER" moodCode="EVN">
+                      <!-- [RR R1 STU1] Reportability Information Organizer -->
+                      <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.13"/>
+                      <id root="a6b7c8d9-e0f1-2345-abcd-678901234567"/>
+                      <!-- Location relevance: both addresses -->
+                      <code code="RRVS7" codeSystem="2.16.840.1.114222.4.5.274" codeSystemName="Location Relevance" displayName="Both patient home address and provider facility address"/>
+                      <statusCode code="completed"/>
+
+                      <!-- Rules Authoring Agency: Utah DOH -->
+                      <participant typeCode="LOC">
+                        <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.4.3"/>
+                        <participantRole>
+                          <id extension="ut" root="2.16.840.1.113883.4.6"/>
+                          <code code="RR12" codeSystem="2.16.840.1.114222.4.5.232" codeSystemName="PHIN Questions" displayName="Rules Authoring Agency"/>
+                          <addr use="WP">
+                            <streetAddressLine>288 N. 1460 W.</streetAddressLine>
+                            <city>Salt Lake City</city>
+                            <state>UT</state>
+                            <postalCode>84116</postalCode>
+                          </addr>
+                          <telecom use="WP" value="edx@utah.gov"/>
+                          <telecom use="WP" value="tel:888-888-8888"/>
+                          <playingEntity>
+                            <name>Utah Department of Health</name>
+                          </playingEntity>
+                        </participantRole>
+                      </participant>
+
+                      <!-- Routing Entity: Utah DOH -->
+                      <participant typeCode="LOC">
+                        <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.4.1"/>
+                        <participantRole>
+                          <id extension="ut" root="2.16.840.1.113883.4.6"/>
+                          <code code="RR7" codeSystem="2.16.840.1.114222.4.5.232" codeSystemName="PHIN Questions" displayName="Routing Entity"/>
+                          <addr use="WP">
+                            <streetAddressLine>288 N. 1460 W.</streetAddressLine>
+                            <city>Salt Lake City</city>
+                            <state>UT</state>
+                            <postalCode>84116</postalCode>
+                          </addr>
+                          <telecom use="WP" value="edx@utah.gov"/>
+                          <telecom use="WP" value="tel:888-888-8888"/>
+                          <playingEntity>
+                            <name>Utah Department of Health</name>
+                          </playingEntity>
+                        </participantRole>
+                      </participant>
+
+                      <!-- Determination of Reportability -->
+                      <component typeCode="COMP">
+                        <observation classCode="OBS" moodCode="EVN">
+                          <!-- [RR R1 STU1] Determination of Reportability Observation -->
+                          <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.19"/>
+                          <id root="b7c8d9e0-f1a2-3456-bcde-789012345678"/>
+                          <code code="RR1" codeSystem="2.16.840.1.114222.4.5.232" codeSystemName="PHIN Questions" displayName="Determination of reportability"/>
+                          <!-- RRVS1 = Reportable -->
+                          <value code="RRVS1" codeSystem="2.16.840.1.114222.4.5.274" codeSystemName="PHIN VS (CDC Local Coding System)" displayName="Reportable" xsi:type="CD"/>
+
+                          <!-- Reportability rule 1: lab detection of Influenza A nucleic acid -->
+                          <entryRelationship typeCode="RSON">
+                            <observation classCode="OBS" moodCode="EVN">
+                              <!-- [RR R1 STU1] Determination of Reportability Rule Observation -->
+                              <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.27"/>
+                              <id root="c8d9e0f1-a2b3-4567-cdef-890123456789"/>
+                              <code code="RR3" codeSystem="2.16.840.1.114222.4.5.232" codeSystemName="PHIN Questions" displayName="Determination of reportability rule"/>
+                              <value xsi:type="ST">Detection of Influenza A nucleic acid in a clinical specimen by any method, including RT-PCR and rapid molecular assays</value>
+                            </observation>
+                          </entryRelationship>
+
+                          <!-- Reportability rule 2: novel Influenza A virus nucleic acid -->
+                          <entryRelationship typeCode="RSON">
+                            <observation classCode="OBS" moodCode="EVN">
+                              <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.27"/>
+                              <id root="d9e0f1a2-b3c4-5678-defa-901234567890"/>
+                              <code code="RR3" codeSystem="2.16.840.1.114222.4.5.232" codeSystemName="PHIN Questions" displayName="Determination of reportability rule"/>
+                              <value xsi:type="ST">Detection of novel Influenza A virus nucleic acid in a clinical specimen by any method, including RT-PCR and gene sequencing</value>
+                            </observation>
+                          </entryRelationship>
+
+                          <!-- Reportability rule 3: lab test ordered for novel Influenza A -->
+                          <entryRelationship typeCode="RSON">
+                            <observation classCode="OBS" moodCode="EVN">
+                              <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.27"/>
+                              <id root="e0f1a2b3-c4d5-6789-efab-012345678901"/>
+                              <code code="RR3" codeSystem="2.16.840.1.114222.4.5.232" codeSystemName="PHIN Questions" displayName="Determination of reportability rule"/>
+                              <value xsi:type="ST">Lab test ordered for detection of novel Influenza A virus nucleic acid in a clinical specimen by any method</value>
+                            </observation>
+                          </entryRelationship>
+                        </observation>
+                      </component>
+
+                      <!-- PHA Contact Information external document reference -->
+                      <component typeCode="COMP">
+                        <act classCode="ACT" moodCode="EVN">
+                          <!-- [RR R1 STU1] Reportability Response Further Information act -->
+                          <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.20"/>
+                          <id root="f1a2b3c4-d5e6-7890-fabc-123456789012"/>
+                          <code code="RRVS12" codeSystem="2.16.840.1.114222.4.5.274" codeSystemName="PHIN VS (CDC Local Coding System)" displayName="PHA Contact Information"/>
+                          <priorityCode code="RRVS15" codeSystem="2.16.840.1.114222.4.5.274" codeSystemName="PHIN VS (CDC Local Coding System)" displayName="Information only"/>
+                          <reference typeCode="REFR">
+                            <externalDocument classCode="DOC" moodCode="EVN">
+                              <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.17"/>
+                              <code nullFlavor="OTH">
+                                <originalText>Utah Department of Health Contact Information</originalText>
+                              </code>
+                            </externalDocument>
+                          </reference>
+                        </act>
+                      </component>
+
+                      <!-- CDC Influenza webpage external document reference -->
+                      <component typeCode="COMP">
+                        <act classCode="ACT" moodCode="EVN">
+                          <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.20"/>
+                          <id root="a2b3c4d5-e6f7-8901-abcd-234567890123"/>
+                          <code code="RRVS13" codeSystem="2.16.840.1.114222.4.5.274" codeSystemName="PHIN VS (CDC Local Coding System)" displayName="Outbreak- or Cluster related"/>
+                          <priorityCode code="RRVS15" codeSystem="2.16.840.1.114222.4.5.274" codeSystemName="PHIN VS (CDC Local Coding System)" displayName="Information only"/>
+                          <reference typeCode="REFR">
+                            <externalDocument classCode="DOC" moodCode="EVN">
+                              <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.17"/>
+                              <code nullFlavor="OTH">
+                                <originalText>CDC Influenza webpage</originalText>
+                              </code>
+                              <text mediaType="text/html">
+                                <reference value="https://www.cdc.gov/flu/index.htm"/>
+                              </text>
+                            </externalDocument>
+                          </reference>
+                        </act>
+                      </component>
+
+                      <!-- Timeframe to report: immediate (novel Influenza A is immediately reportable in UT) -->
+                      <component typeCode="COMP">
+                        <observation classCode="OBS" moodCode="EVN">
+                          <!-- [RR R1 STU1] Reporting Timeframe Observation -->
+                          <templateId extension="2017-04-01" root="2.16.840.1.113883.10.20.15.2.3.14"/>
+                          <id root="b3c4d5e6-f7a8-9012-bcde-345678901234"/>
+                          <code code="RR4" codeSystem="2.16.840.1.114222.4.5.232" codeSystemName="PHIN Questions" displayName="Timeframe to report (urgency)"/>
+                          <!-- 0 minutes = Immediate -->
+                          <value unit="min" value="0" xsi:type="PQ">
+                            <translation code="88694003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Immediate (qualifier value)"/>
+                          </value>
+                        </observation>
+                      </component>
+
+                    </organizer>
+                  </entryRelationship>
+                </observation>
+              </component>
+              <!-- End Influenza A Novel condition component -->
+
+            </organizer>
+          </entry>
+          <!-- End Reportability Response Coded Information organizer entry -->
+
+        </section>
+      </component>
+      <!-- End Summary Section -->
+
+    </structuredBody>
+  </component>
+</ClinicalDocument>

@@ -341,4 +341,13 @@
       test="count(//fhir:Procedure/fhir:recorder/fhir:reference[@value = //fhir:entry[fhir:resource/fhir:Patient]/fhir:fullUrl/@value]) = 1" />
   </x:scenario>
 
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 2): an author that identifies nobody (every id
+         null-flavored, no person, device or organization) got no resource, but references to it were still
+         written and dangled. Now no reference and no Provenance is written for it; its time stays where it
+         already lands. Whole-pipeline test on integration-tests/documents/testProc.xml. -->
+    <x:scenario label="an author that identifies nobody: no recorder">
+        <x:context href="../../integration-tests/documents/testProc.xml" />
+        <x:expect label="1. no recorder" test="count(//fhir:Procedure[fhir:identifier/fhir:value/@value = 'PROC-NOAUTH']) = 1 and empty(//fhir:Procedure[fhir:identifier/fhir:value/@value = 'PROC-NOAUTH']/fhir:recorder)" />
+        <x:expect label="2. every urn:uuid reference in the bundle resolves to an entry" test="every $r in //fhir:reference/@value[starts-with(., 'urn:uuid:')] satisfies $r = //fhir:entry/fhir:fullUrl/@value" />
+    </x:scenario>
 </x:description>

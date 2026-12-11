@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 246-->
+<!--Element count: 285-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -194,6 +194,10 @@
                <entry>
                   <reference value="urn:uuid:UUID013"/>
                </entry>
+               <!--2.16.840.1.113883.10.20.22.4.4:2015-08-01-->
+               <entry>
+                  <reference value="urn:uuid:UUID014"/>
+               </entry>
             </section>
             <section>
                <title value="REASON FOR VISIT"/>
@@ -251,7 +255,7 @@
                   <div xmlns="http://www.w3.org/1999/xhtml">No information</div>
                </text>
                <entry>
-                  <reference value="urn:uuid:UUID014"/>
+                  <reference value="urn:uuid:UUID015"/>
                </entry>
             </section>
             <section>
@@ -376,13 +380,13 @@
                </language>
             </communication>
             <managingOrganization>
-               <reference value="urn:uuid:UUID015"/>
+               <reference value="urn:uuid:UUID016"/>
             </managingOrganization>
          </Patient>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID015"/>
+      <fullUrl value="urn:uuid:UUID016"/>
       <resource>
          <Organization>
             <meta>
@@ -408,7 +412,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID016"/>
+      <fullUrl value="urn:uuid:UUID017"/>
       <resource>
          <Patient>
             <text>
@@ -431,7 +435,7 @@
             <birthDate value="1955-03-15"/>
             <link>
                <other>
-                  <reference value="urn:uuid:UUID017"/>
+                  <reference value="urn:uuid:UUID018"/>
                </other>
                <type value="seealso"/>
             </link>
@@ -439,7 +443,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID017"/>
+      <fullUrl value="urn:uuid:UUID018"/>
       <resource>
          <RelatedPerson>
             <identifier>
@@ -499,17 +503,17 @@
             </period>
             <location>
                <location>
-                  <reference value="urn:uuid:UUID018"/>
+                  <reference value="urn:uuid:UUID019"/>
                </location>
             </location>
             <serviceProvider>
-               <reference value="urn:uuid:UUID019"/>
+               <reference value="urn:uuid:UUID020"/>
             </serviceProvider>
          </Encounter>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID018"/>
+      <fullUrl value="urn:uuid:UUID019"/>
       <resource>
          <Location>
             <meta>
@@ -535,13 +539,13 @@
                <postalCode value="02101"/>
             </address>
             <managingOrganization>
-               <reference value="urn:uuid:UUID019"/>
+               <reference value="urn:uuid:UUID020"/>
             </managingOrganization>
          </Location>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID019"/>
+      <fullUrl value="urn:uuid:UUID020"/>
       <resource>
          <Organization>
             <meta>
@@ -576,7 +580,7 @@
                <value value="1111111111"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID020"/>
+               <reference value="urn:uuid:UUID021"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -590,7 +594,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID020"/>
+      <fullUrl value="urn:uuid:UUID021"/>
       <resource>
          <Practitioner>
             <meta>
@@ -634,7 +638,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID021"/>
+      <fullUrl value="urn:uuid:UUID022"/>
       <resource>
          <DocumentReference><!--DocumentReference.masterIdentifier = ClinicalDocument/id-->
             <masterIdentifier>
@@ -665,7 +669,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID022"/>
+      <fullUrl value="urn:uuid:UUID023"/>
       <resource>
          <Provenance>
             <target>
@@ -687,7 +691,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID023"/>
+      <fullUrl value="urn:uuid:UUID024"/>
       <resource>
          <Provenance>
             <target>
@@ -702,14 +706,14 @@
             <entity>
                <role value="derivation"/>
                <what>
-                  <reference value="urn:uuid:UUID021"/>
+                  <reference value="urn:uuid:UUID022"/>
                </what>
             </entity>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID014"/>
+      <fullUrl value="urn:uuid:UUID015"/>
       <resource>
          <Observation>
             <meta>
@@ -793,7 +797,7 @@
             </meta>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID024"/>
+               <value value="urn:uuid:UUID025"/>
             </identifier>
             <verificationStatus>
                <coding>
@@ -826,7 +830,7 @@
             <onsetDateTime value="2026-01-01"/>
             <recordedDate value="2026-01-01"/>
             <recorder>
-               <reference value="urn:uuid:UUID025"/>
+               <reference value="urn:uuid:UUID026"/>
             </recorder>
             <note>
                <text value="Trigger code problem, negated"/>
@@ -838,19 +842,19 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID025"/>
+      <fullUrl value="urn:uuid:UUID026"/>
       <resource>
          <PractitionerRole>
             <meta>
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
             </meta>
-            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/act[cda:id[@root="UUID026"]]/entryRelationship/observation[cda:id[@root="UUID024"]]/author/assignedAuthor[cda:id[@root="2.16.840.1.113883.4.6"][@extension="4444"]]-->
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/act[cda:id[@root="UUID027"]]/entryRelationship/observation[cda:id[@root="UUID025"]]/author/assignedAuthor[cda:id[@root="2.16.840.1.113883.4.6"][@extension="4444"]]-->
             <identifier>
                <system value="http://hl7.org/fhir/sid/us-npi"/>
                <value value="4444"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID027"/>
+               <reference value="urn:uuid:UUID028"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -864,7 +868,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID027"/>
+      <fullUrl value="urn:uuid:UUID028"/>
       <resource>
          <Practitioner>
             <meta>
@@ -882,19 +886,19 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID028"/>
+      <fullUrl value="urn:uuid:UUID029"/>
       <resource>
          <PractitionerRole>
             <meta>
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-practitionerrole"/>
             </meta>
-            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/act[cda:id[@root="UUID026"]]/entryRelationship/observation[cda:id[@root="UUID024"]]/author/assignedAuthor[cda:id[@root="2.16.840.1.113883.4.6"][@extension="5555"]]-->
+            <!--/ClinicalDocument[cda:id[@root="1.2.3.4"][@extension="doc1"]]/component/structuredBody/component/section/entry/act[cda:id[@root="UUID027"]]/entryRelationship/observation[cda:id[@root="UUID025"]]/author/assignedAuthor[cda:id[@root="2.16.840.1.113883.4.6"][@extension="5555"]]-->
             <identifier>
                <system value="http://hl7.org/fhir/sid/us-npi"/>
                <value value="5555"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID029"/>
+               <reference value="urn:uuid:UUID030"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -908,7 +912,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID029"/>
+      <fullUrl value="urn:uuid:UUID030"/>
       <resource>
          <Practitioner>
             <meta>
@@ -926,7 +930,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID030"/>
+      <fullUrl value="urn:uuid:UUID031"/>
       <resource>
          <Provenance>
             <target>
@@ -941,14 +945,14 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID025"/>
+                  <reference value="urn:uuid:UUID026"/>
                </who>
             </agent>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID031"/>
+      <fullUrl value="urn:uuid:UUID032"/>
       <resource>
          <Provenance>
             <target>
@@ -963,7 +967,7 @@
                   </coding>
                </type>
                <who>
-                  <reference value="urn:uuid:UUID028"/>
+                  <reference value="urn:uuid:UUID029"/>
                </who>
             </agent>
          </Provenance>
@@ -1165,6 +1169,50 @@
    </entry>
    <entry>
       <fullUrl value="urn:uuid:UUID013"/>
+      <resource>
+         <Condition>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/us-ph-condition"/>
+            </meta>
+            <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="COND-NOAUTH"/>
+            </identifier>
+            <clinicalStatus>
+               <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/condition-clinical"/>
+                  <code value="active"/>
+               </coding>
+            </clinicalStatus>
+            <category>
+               <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/condition-category"/>
+                  <code value="problem-list-item"/>
+               </coding>
+            </category>
+            <category>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <code value="64572001"/>
+               </coding>
+            </category>
+            <code>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <code value="27836007"/>
+                  <display value="Pertussis"/>
+               </coding>
+            </code>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <onsetDateTime value="2026-01-01"/>
+            <recordedDate value="2026-03-01T10:30:00+00:00"/>
+         </Condition>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID014"/>
       <resource>
          <Condition>
             <meta>

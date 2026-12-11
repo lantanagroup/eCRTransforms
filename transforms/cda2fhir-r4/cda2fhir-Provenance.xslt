@@ -138,6 +138,10 @@
       </resource>
     </entry>
   </xsl:template>
+  <!-- 20261211 Claude (SG decision 2026-12-11, option 2): no Provenance for a participation that identifies
+       nobody (lcg:participation-is-empty in c-to-fhir-utility.xslt). Its only agent would reference a
+       resource that is never created. -->
+  <xsl:template match="cda:*[lcg:participation-is-empty(.)]" mode="provenance" priority="10" />
   <!-- Entry-level participants -->
   <xsl:template match="cda:author | cda:performer | cda:informant" mode="provenance">
     <xsl:param name="pTargetUUID" />

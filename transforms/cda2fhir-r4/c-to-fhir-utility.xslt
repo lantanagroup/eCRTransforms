@@ -978,6 +978,19 @@
                     and count(lcg:bp-components($pObservation, '8462-4')[. &lt;&lt; $pObservation]) ge count(lcg:bp-components($pObservation, '8480-6'))" />
     </xsl:function>
 
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 2): true for a participation that identifies nobody:
+         its assignedAuthor or assignedEntity has no person, device or organization and no id that is not
+         null-flavored (for example <id nullFlavor="UNK"/> with a null-flavored addr and telecom). No resource
+         can be built for it, so nothing may reference it: rename-reference-participant writes no reference
+         and no Provenance is created (cda2fhir-Provenance.xslt). Its time is still read where a resource
+         has an element for it (Condition.recordedDate, ServiceRequest.authoredOn, Observation.issued). -->
+    <xsl:function name="lcg:participation-is-empty" as="xs:boolean">
+        <xsl:param name="pParticipation" as="element()" />
+        <xsl:variable name="vRole" select="($pParticipation/cda:assignedAuthor | $pParticipation/cda:assignedEntity)[1]" />
+        <xsl:sequence
+            select="exists($vRole) and not($vRole/cda:assignedPerson) and not($vRole/cda:assignedAuthoringDevice) and not($vRole/cda:representedOrganization) and not($vRole/cda:id[not(@nullFlavor)])" />
+    </xsl:function>
+
     <xsl:function name="lcg:participation-target-kind" as="xs:string">
         <xsl:param name="pParticipation" as="element()" />
         <xsl:choose>
@@ -1052,6 +1065,8 @@
         <xsl:param name="pOmitDeviceTargets" select="false()" />
         <xsl:variable name="vKind" select="if ($pPersonOnlyTargets or $pOmitDeviceTargets) then lcg:participation-target-kind(.) else ''" />
         <xsl:choose>
+            <!-- 20261211 Claude: a participation that identifies nobody is not referenced -->
+            <xsl:when test="lcg:participation-is-empty(.)" />
             <!-- Returns the uuid for just the Organization because some references require Organization -->
             <xsl:when test="$pParticipantType = 'organization'">
                 <xsl:choose>

@@ -61,8 +61,11 @@ limitations under the License.
          20261124 Claude (SG decision 2026-11-24, re-trace finding RT-A10): the same now applies to a hollow
          assignedEntity of a document-level legalAuthenticator, authenticator, dataEnterer or informant, whose
          references (Composition.attester.party, document Provenance agent.who and signature.who) dangled.
-         They share the performers' rule that participants with the same id get one Practitioner. -->
-    <xsl:template match="cda:assignedAuthor[cda:id][not(descendant::node()/descendant::node())]/@lcg:uuid | cda:performer/cda:assignedEntity[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())]/@lcg:uuid | /cda:ClinicalDocument/cda:*[self::cda:legalAuthenticator or self::cda:authenticator or self::cda:dataEnterer or self::cda:informant]/cda:assignedEntity[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())]/@lcg:uuid" mode="update-referenced-actor-uuids">
+         They share the performers' rule that participants with the same id get one Practitioner.
+         20261211 Claude (SG decision 2026-12-11, option 2): the performers' rule now holds for authors too. An
+         assignedAuthor whose ids are ALL null-flavored is left alone (it used to get a Practitioner made only
+         of data-absent-reasons); nothing references it (lcg:participation-is-empty). -->
+    <xsl:template match="cda:assignedAuthor[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())]/@lcg:uuid | cda:performer/cda:assignedEntity[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())]/@lcg:uuid | /cda:ClinicalDocument/cda:*[self::cda:legalAuthenticator or self::cda:authenticator or self::cda:dataEnterer or self::cda:informant]/cda:assignedEntity[cda:id[not(@nullFlavor)]][not(descendant::node()/descendant::node())]/@lcg:uuid" mode="update-referenced-actor-uuids">
         <!-- get author id we need to match -->
         <xsl:variable name="vAuthorIdRoot">
             <!-- can only match one -->

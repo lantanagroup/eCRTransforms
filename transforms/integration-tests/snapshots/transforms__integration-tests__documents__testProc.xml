@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Element count: 176-->
+<!--Element count: 194-->
 <Bundle xmlns="http://hl7.org/fhir">
    <id value="eICR-bundle-GENID"/>
    <meta>
@@ -190,6 +190,10 @@
                <entry>
                   <reference value="urn:uuid:UUID009"/>
                </entry>
+               <!--2.16.840.1.113883.10.20.22.4.14:2014-06-09-->
+               <entry>
+                  <reference value="urn:uuid:UUID010"/>
+               </entry>
             </section>
             <section>
                <title value="REASON FOR VISIT"/>
@@ -247,7 +251,7 @@
                   <div xmlns="http://www.w3.org/1999/xhtml">No information</div>
                </text>
                <entry>
-                  <reference value="urn:uuid:UUID010"/>
+                  <reference value="urn:uuid:UUID011"/>
                </entry>
             </section>
             <section>
@@ -264,7 +268,7 @@
                   <div xmlns="http://www.w3.org/1999/xhtml">No information</div>
                </text>
                <entry>
-                  <reference value="urn:uuid:UUID011"/>
+                  <reference value="urn:uuid:UUID012"/>
                </entry>
             </section>
             <section>
@@ -389,13 +393,13 @@
                </language>
             </communication>
             <managingOrganization>
-               <reference value="urn:uuid:UUID012"/>
+               <reference value="urn:uuid:UUID013"/>
             </managingOrganization>
          </Patient>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID012"/>
+      <fullUrl value="urn:uuid:UUID013"/>
       <resource>
          <Organization>
             <meta>
@@ -421,7 +425,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID013"/>
+      <fullUrl value="urn:uuid:UUID014"/>
       <resource>
          <Patient>
             <text>
@@ -444,7 +448,7 @@
             <birthDate value="1955-03-15"/>
             <link>
                <other>
-                  <reference value="urn:uuid:UUID014"/>
+                  <reference value="urn:uuid:UUID015"/>
                </other>
                <type value="seealso"/>
             </link>
@@ -452,7 +456,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID014"/>
+      <fullUrl value="urn:uuid:UUID015"/>
       <resource>
          <RelatedPerson>
             <identifier>
@@ -507,7 +511,7 @@
             </subject>
             <participant>
                <individual>
-                  <reference value="urn:uuid:UUID015"/>
+                  <reference value="urn:uuid:UUID016"/>
                </individual>
             </participant>
             <period>
@@ -516,17 +520,17 @@
             </period>
             <location>
                <location>
-                  <reference value="urn:uuid:UUID016"/>
+                  <reference value="urn:uuid:UUID017"/>
                </location>
             </location>
             <serviceProvider>
-               <reference value="urn:uuid:UUID017"/>
+               <reference value="urn:uuid:UUID018"/>
             </serviceProvider>
          </Encounter>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID015"/>
+      <fullUrl value="urn:uuid:UUID016"/>
       <resource>
          <PractitionerRole>
             <meta>
@@ -538,7 +542,7 @@
                <value value="7777"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID018"/>
+               <reference value="urn:uuid:UUID019"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -552,7 +556,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID018"/>
+      <fullUrl value="urn:uuid:UUID019"/>
       <resource>
          <Practitioner>
             <meta>
@@ -570,7 +574,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID016"/>
+      <fullUrl value="urn:uuid:UUID017"/>
       <resource>
          <Location>
             <meta>
@@ -596,13 +600,13 @@
                <postalCode value="02101"/>
             </address>
             <managingOrganization>
-               <reference value="urn:uuid:UUID017"/>
+               <reference value="urn:uuid:UUID018"/>
             </managingOrganization>
          </Location>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID017"/>
+      <fullUrl value="urn:uuid:UUID018"/>
       <resource>
          <Organization>
             <meta>
@@ -637,7 +641,7 @@
                <value value="1111111111"/>
             </identifier>
             <practitioner>
-               <reference value="urn:uuid:UUID019"/>
+               <reference value="urn:uuid:UUID020"/>
             </practitioner>
             <telecom>
                <system value="other"/>
@@ -651,7 +655,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID019"/>
+      <fullUrl value="urn:uuid:UUID020"/>
       <resource>
          <Practitioner>
             <meta>
@@ -695,7 +699,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID020"/>
+      <fullUrl value="urn:uuid:UUID021"/>
       <resource>
          <DocumentReference><!--DocumentReference.masterIdentifier = ClinicalDocument/id-->
             <masterIdentifier>
@@ -726,7 +730,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID021"/>
+      <fullUrl value="urn:uuid:UUID022"/>
       <resource>
          <Provenance>
             <target>
@@ -748,7 +752,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID022"/>
+      <fullUrl value="urn:uuid:UUID023"/>
       <resource>
          <Provenance>
             <target>
@@ -763,14 +767,14 @@
             <entity>
                <role value="derivation"/>
                <what>
-                  <reference value="urn:uuid:UUID020"/>
+                  <reference value="urn:uuid:UUID021"/>
                </what>
             </entity>
          </Provenance>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID010"/>
+      <fullUrl value="urn:uuid:UUID011"/>
       <resource>
          <Condition>
             <meta>
@@ -794,7 +798,7 @@
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID011"/>
+      <fullUrl value="urn:uuid:UUID012"/>
       <resource>
          <Observation>
             <meta>
@@ -876,7 +880,7 @@
                         urn:hl7ii:2.16.840.1.113883.10.20.22.4.61:2015-08-01-->
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID023"/>
+               <value value="urn:uuid:UUID024"/>
             </identifier>
             <status value="active"/>
             <type>
@@ -903,13 +907,13 @@
                </coding>
             </relationship>
             <payor>
-               <reference value="urn:uuid:UUID024"/>
+               <reference value="urn:uuid:UUID025"/>
             </payor>
          </Coverage>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID024"/>
+      <fullUrl value="urn:uuid:UUID025"/>
       <resource>
          <Organization>
             <identifier>
@@ -935,8 +939,37 @@
                <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-procedure"/>
             </meta>
             <identifier>
+               <system value="urn:oid:2.16.840.1.113883.19.5"/>
+               <value value="PROC-NOAUTH"/>
+            </identifier>
+            <status value="completed"/>
+            <code>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <code value="80146002"/>
+                  <display value="Appendectomy"/>
+               </coding>
+            </code>
+            <subject>
+               <reference value="urn:uuid:UUID003"/>
+            </subject>
+            <performedPeriod>
+               <start value="2026-07-25"/>
+               <end value="2026-07-25"/>
+            </performedPeriod>
+         </Procedure>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:UUID010"/>
+      <resource>
+         <Procedure>
+            <meta>
+               <profile value="http://hl7.org/fhir/us/ecr/StructureDefinition/eicr-procedure"/>
+            </meta>
+            <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID025"/>
+               <value value="urn:uuid:UUID026"/>
             </identifier>
             <status value="completed"/>
             <code>
@@ -957,18 +990,18 @@
                <end value="2026-07-25"/>
             </performedPeriod>
             <location>
-               <reference value="urn:uuid:UUID026"/>
+               <reference value="urn:uuid:UUID027"/>
             </location>
             <focalDevice>
                <manipulated>
-                  <reference value="urn:uuid:UUID027"/>
+                  <reference value="urn:uuid:UUID028"/>
                </manipulated>
             </focalDevice>
          </Procedure>
       </resource>
    </entry>
    <entry>
-      <fullUrl value="urn:uuid:UUID026"/>
+      <fullUrl value="urn:uuid:UUID027"/>
       <resource>
          <Location>
             <meta>
@@ -1002,12 +1035,12 @@
    <!--WARNING: No match for  encounter-->
    <!--INFO: cda:participant/cda:participantRole [C-CDA R1.1] Product Instance-->
    <entry>
-      <fullUrl value="urn:uuid:UUID027"/>
+      <fullUrl value="urn:uuid:UUID028"/>
       <resource>
          <Device>
             <identifier>
                <system value="urn:ietf:rfc:3986"/>
-               <value value="urn:uuid:UUID028"/>
+               <value value="urn:uuid:UUID029"/>
             </identifier>
             <!--INFO: cda:participant/cda:participantRole [C-CDA R1.1] Product Instance-->
          </Device>

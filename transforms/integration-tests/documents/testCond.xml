@@ -206,6 +206,29 @@
               </entryRelationship>
             </act>
           </entry>
+          <!-- 20261211 Claude (SG decision 2026-12-11): an author that identifies nobody (every id null-flavored, no
+               person, device or organization). No reference to it and no Provenance for it may be written. -->
+          <entry>
+            <act classCode="ACT" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.3" extension="2015-08-01"/>
+              <id root="2.16.840.1.113883.19.5" extension="CONCERN-NOAUTH"/>
+              <code code="CONC" codeSystem="2.16.840.1.113883.5.6"/>
+              <statusCode code="active"/>
+              <effectiveTime><low value="20260101"/></effectiveTime>
+              <author><templateId root="2.16.840.1.113883.10.20.22.4.119"/><time value="20260301103000+0000"/><assignedAuthor><id nullFlavor="UNK"/><addr><streetAddressLine nullFlavor="UNK"/><city nullFlavor="UNK"/><state nullFlavor="UNK"/><postalCode nullFlavor="UNK"/></addr><telecom nullFlavor="UNK"/></assignedAuthor></author>
+              <entryRelationship typeCode="SUBJ">
+                <observation classCode="OBS" moodCode="EVN">
+                  <templateId root="2.16.840.1.113883.10.20.22.4.4" extension="2015-08-01"/>
+                  <id root="2.16.840.1.113883.19.5" extension="COND-NOAUTH"/>
+                  <code code="64572001" codeSystem="2.16.840.1.113883.6.96"/>
+                  <statusCode code="completed"/>
+                  <effectiveTime><low value="20260101"/></effectiveTime>
+                  <value xsi:type="CD" code="27836007" codeSystem="2.16.840.1.113883.6.96" displayName="Pertussis"/>
+                  <author><templateId root="2.16.840.1.113883.10.20.22.4.119"/><time value="20260301103000+0000"/><assignedAuthor><id nullFlavor="UNK"/><addr><streetAddressLine nullFlavor="UNK"/><city nullFlavor="UNK"/><state nullFlavor="UNK"/><postalCode nullFlavor="UNK"/></addr><telecom nullFlavor="UNK"/></assignedAuthor></author>
+                </observation>
+              </entryRelationship>
+            </act>
+          </entry>
           <entry>
             <act classCode="ACT" moodCode="EVN">
               <templateId root="2.16.840.1.113883.10.20.22.4.3" extension="2015-08-01"/>

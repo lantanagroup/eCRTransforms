@@ -123,6 +123,18 @@
           <code code="47519-4" codeSystem="2.16.840.1.113883.6.1"/>
           <title>Procedures</title>
           <text>Procedures</text>
+          <!-- 20261211 Claude (SG decision 2026-12-11): an author that identifies nobody (every id null-flavored, no
+               person, device or organization). No reference to it and no Provenance for it may be written. -->
+          <entry>
+            <procedure classCode="PROC" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.14" extension="2014-06-09"/>
+              <id root="2.16.840.1.113883.19.5" extension="PROC-NOAUTH"/>
+              <code code="80146002" codeSystem="2.16.840.1.113883.6.96" displayName="Appendectomy"/>
+              <statusCode code="completed"/>
+              <effectiveTime value="20260725"/>
+              <author><templateId root="2.16.840.1.113883.10.20.22.4.119"/><time value="20260725103000+0000"/><assignedAuthor><id nullFlavor="UNK"/><addr><streetAddressLine nullFlavor="UNK"/><city nullFlavor="UNK"/><state nullFlavor="UNK"/><postalCode nullFlavor="UNK"/></addr><telecom nullFlavor="UNK"/></assignedAuthor></author>
+            </procedure>
+          </entry>
           <entry>
             <procedure classCode="PROC" moodCode="EVN">
               <templateId root="2.16.840.1.113883.10.20.22.4.14" extension="2014-06-09"/>

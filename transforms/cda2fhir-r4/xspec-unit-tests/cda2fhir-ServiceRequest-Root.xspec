@@ -162,4 +162,16 @@
             test="every $m in //fhir:ServiceRequest satisfies count($m/fhir:*[starts-with(local-name(), 'occurrence')]) le 1" />
     </x:scenario>
 
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 2): an author that identifies nobody (every id
+         null-flavored, no person, device or organization) got no resource, but references to it were still
+         written and dangled. Now no reference and no Provenance is written for it; its time stays where it
+         already lands. Whole-pipeline test on integration-tests/documents/testSR.xml. -->
+    <x:scenario label="an author that identifies nobody: no requester">
+        <x:context href="../../integration-tests/documents/testSR.xml" />
+        <x:expect label="1. no requester" test="count(//fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-NOAUTH']) = 1 and empty(//fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-NOAUTH']/fhir:requester)" />
+        <x:expect label="2. the author time is still authoredOn" test="starts-with(//fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-NOAUTH']/fhir:authoredOn/@value, '2026-07-27T10:30:00')" />
+        <x:expect label="3. the same when the author is only a null-flavored id: no requester, authoredOn kept" test="count(//fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-NOAUTH-BARE']) = 1 and empty(//fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-NOAUTH-BARE']/fhir:requester) and starts-with(//fhir:ServiceRequest[fhir:identifier/fhir:value/@value = 'SR-NOAUTH-BARE']/fhir:authoredOn/@value, '2026-07-27T11:30:00')" />
+        <x:expect label="4. no Practitioner made only of data-absent-reasons" test="empty(//fhir:Practitioner[not(fhir:identifier/fhir:value/@value)][not(fhir:name/fhir:family/@value)][not(fhir:name/fhir:text/@value)])" />
+        <x:expect label="5. every urn:uuid reference in the bundle resolves to an entry" test="every $r in //fhir:reference/@value[starts-with(., 'urn:uuid:')] satisfies $r = //fhir:entry/fhir:fullUrl/@value" />
+    </x:scenario>
 </x:description>

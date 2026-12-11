@@ -9,9 +9,11 @@
       <!-- 20260803 Claude (item 41): 2 -> 3. This document contains a hollow assignedAuthor whose only
            id is nullFlavor; its uuid used to be blanked by the update-referenced-actor-uuids phase and
            no resource was created. Unmatched hollow authors now produce an identifier-only Practitioner
-           (identifier + name both data-absent-reason here), which adds one identifier/system. -->
+           (identifier + name both data-absent-reason here), which adds one identifier/system.
+           20261211 Claude (SG decision 2026-12-11): 3 -> 2. An author whose ids are all null-flavored
+           identifies nobody; it no longer gets a Practitioner made only of data-absent-reasons. -->
       <x:expect label="SHOULD contain zero or one [0..1] @extension (CONF:1198-32885)"
-          test="count(//fhir:Practitioner/fhir:identifier/fhir:system) = 3" />
+          test="count(//fhir:Practitioner/fhir:identifier/fhir:system) = 2" />
       <x:expect label="SHALL contain exactly one [1..1] @root='2.16.840.1.113883.4.6' National Provider Identifier (CONF:1198-32884)" 
           test="count(//fhir:Practitioner/fhir:identifier[fhir:system/@value='urn:ietf:rfc:3986'][fhir:value/@value='urn:uuid:ec399842-7c0d-4cfc-ada3-f11a799d0460']) = 1" />
       

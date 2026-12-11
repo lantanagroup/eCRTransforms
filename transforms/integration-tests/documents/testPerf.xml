@@ -131,6 +131,27 @@
               <performer><assignedEntity><id root="2.16.840.1.113883.19.80" extension="PERSON-1"/><assignedPerson><name><given>Nora</given><family>Nurse</family></name></assignedPerson></assignedEntity></performer>
             </substanceAdministration>
           </entry>
+          <!-- 20261211 Claude: vaccine code null-flavored with a coded translation (the shape and code sent in a production eICR; the display is one tx.fhir.org lists as current for 71181003, where the source sent "vaccine"), and a control with no translation -->
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="EVN" negationInd="false">
+              <templateId root="2.16.840.1.113883.10.20.22.4.52" extension="2015-08-01"/>
+              <id root="2.16.840.1.113883.19.5" extension="IMM-CODE-OTH"/>
+              <statusCode code="completed"/>
+              <effectiveTime value="20260726"/>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.54" extension="2014-06-09"/><manufacturedMaterial><code nullFlavor="OTH"><translation code="71181003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Vaccine product"/></code></manufacturedMaterial></manufacturedProduct></consumable>
+              <performer><assignedEntity><id root="2.16.840.1.113883.19.80" extension="PERSON-1"/><assignedPerson><name><given>Nora</given><family>Nurse</family></name></assignedPerson></assignedEntity></performer>
+            </substanceAdministration>
+          </entry>
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="EVN" negationInd="false">
+              <templateId root="2.16.840.1.113883.10.20.22.4.52" extension="2015-08-01"/>
+              <id root="2.16.840.1.113883.19.5" extension="IMM-CODE-UNK"/>
+              <statusCode code="completed"/>
+              <effectiveTime value="20260726"/>
+              <consumable><manufacturedProduct classCode="MANU"><templateId root="2.16.840.1.113883.10.20.22.4.54" extension="2014-06-09"/><manufacturedMaterial><code nullFlavor="UNK"/></manufacturedMaterial></manufacturedProduct></consumable>
+              <performer><assignedEntity><id root="2.16.840.1.113883.19.80" extension="PERSON-1"/><assignedPerson><name><given>Nora</given><family>Nurse</family></name></assignedPerson></assignedEntity></performer>
+            </substanceAdministration>
+          </entry>
         </section>
       </component>
       <component>

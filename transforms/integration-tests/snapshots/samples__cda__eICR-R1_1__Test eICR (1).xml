@@ -4031,11 +4031,6 @@
             <status value="not-done"/>
             <vaccineCode>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="http://hl7.org/fhir/sid/ndc"/>
                   <code value="58160-842-11"/>
                </coding>
@@ -4138,11 +4133,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -4335,11 +4325,6 @@
             </meta>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="http://hl7.org/fhir/sid/ndc"/>
                   <code value="0019-1188-81"/>
                </coding>
@@ -4423,11 +4408,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -4604,11 +4584,6 @@
             </meta>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="http://hl7.org/fhir/sid/ndc"/>
                   <code value="0019-1188-81"/>
                </coding>
@@ -4647,11 +4622,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -4871,11 +4841,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -5085,11 +5050,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -5309,11 +5269,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -5523,11 +5478,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -5747,11 +5697,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -5927,11 +5872,6 @@
             </meta>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="http://hl7.org/fhir/sid/ndc"/>
                   <code value="71285-6044-1"/>
                </coding>
@@ -5970,11 +5910,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -6201,11 +6136,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -6470,11 +6400,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -6642,11 +6567,6 @@
             </meta>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="http://hl7.org/fhir/sid/ndc"/>
                   <code value="71286-2081-1"/>
                </coding>
@@ -6685,11 +6605,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -6909,11 +6824,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -7131,11 +7041,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -7355,11 +7260,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -7578,11 +7478,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -7769,11 +7664,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -8105,11 +7995,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -8218,11 +8103,6 @@
             </meta>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="http://snomed.info/sct"/>
                   <code value="410942007"/>
                   <display value="Drug or medicament (substance)"/>
@@ -8293,11 +8173,6 @@
                <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication"/>
             </meta>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="http://snomed.info/sct"/>
                   <code value="410942007"/>
@@ -8494,11 +8369,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -8686,11 +8556,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -9028,11 +8893,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -9250,11 +9110,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -9474,11 +9329,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -9696,11 +9546,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -9920,11 +9765,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -10111,11 +9951,6 @@
                </coding>
             </code>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
@@ -10395,11 +10230,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -10678,11 +10508,6 @@
             </code>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.7.7.10.688867.4160"/>
                   <code value="42"/>
                   <display value="Obstetrics &amp; Gynecology"/>
@@ -10791,11 +10616,6 @@
             </meta>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="http://terminology.hl7.org/CodeSystem/nddf"/>
                   <code value="599204"/>
                </coding>
@@ -10839,11 +10659,6 @@
                <profile value="http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication"/>
             </meta>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="http://terminology.hl7.org/CodeSystem/nddf"/>
                   <code value="599204"/>
@@ -12568,11 +12383,6 @@
             </category>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.5220"/>
                   <code value="NAR"/>
                </coding>
@@ -13152,11 +12962,6 @@
             </category>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.5220"/>
                   <code value="NAR"/>
                </coding>
@@ -13632,11 +13437,6 @@
             </category>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.212.2.7.2.768282"/>
                   <code value="102962"/>
                   <display value="COVID19 Result Comment"/>
@@ -13716,11 +13516,6 @@
             </category>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.212.2.7.2.768282"/>
                   <code value="102959"/>
                   <display value="COVID Specimen Source"/>
@@ -13796,11 +13591,6 @@
                </coding>
             </category>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.212.2.7.2.768282"/>
                   <code value="102966"/>
@@ -13878,11 +13668,6 @@
             </category>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.212.2.7.2.768282"/>
                   <code value="102967"/>
                   <display value="Symptomatic of COVID-19"/>
@@ -13958,11 +13743,6 @@
                </coding>
             </category>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.212.2.7.2.768282"/>
                   <code value="102968"/>
@@ -14040,11 +13820,6 @@
             </category>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.212.2.7.2.768282"/>
                   <code value="102969"/>
                   <display value="Hospitalized for COVID-19"/>
@@ -14120,11 +13895,6 @@
                </coding>
             </category>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.212.2.7.2.768282"/>
                   <code value="102970"/>
@@ -14202,11 +13972,6 @@
             </category>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.212.2.7.2.768282"/>
                   <code value="102971"/>
                   <display value="Employed in healthcare setting (COVID-19)"/>
@@ -14282,11 +14047,6 @@
                </coding>
             </category>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.212.2.7.2.768282"/>
                   <code value="102972"/>
@@ -14364,11 +14124,6 @@
             </category>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.212.2.7.2.768282"/>
                   <code value="102973"/>
                   <display value="Patient Pregnant (COVID-19)"/>
@@ -14444,11 +14199,6 @@
                </coding>
             </category>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.212.2.7.2.768282"/>
                   <code value="102974"/>
@@ -14526,11 +14276,6 @@
             </category>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.212.2.7.2.768282"/>
                   <code value="102975"/>
                   <display value="Patient Ethnicity (COVID-19)"/>
@@ -14606,11 +14351,6 @@
                </coding>
             </category>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.72.1.5220"/>
                   <code value="NAR"/>

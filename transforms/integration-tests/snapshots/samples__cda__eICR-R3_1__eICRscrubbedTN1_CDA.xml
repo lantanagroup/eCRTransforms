@@ -3114,11 +3114,6 @@
             </category>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.502.3.7.2.768282"/>
                   <code value="12311000012"/>
                   <display value="Anti-B Titer IgG"/>
@@ -3186,11 +3181,6 @@
                </coding>
             </category>
             <code>
-               <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
                <coding>
                   <system value="urn:oid:1.2.840.114350.1.13.502.3.7.2.768282"/>
                   <code value="12311000013"/>

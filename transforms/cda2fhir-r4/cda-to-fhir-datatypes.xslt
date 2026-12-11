@@ -1386,12 +1386,23 @@
         </xsl:choose>
       </xsl:for-each>
     </xsl:variable>
+    <!-- 20261211 Claude (SG decision 2026-12-11, option 1): when the code itself gives only a
+         data-absent-reason (a null-flavored code, such as nullFlavor="OTH") and one of its translations
+         carries a code, the coding for the code itself is left out and the translations are the only
+         codings. The translation already says what the concept is. The extra coding made tx.fhir.org
+         fail the whole CodeableConcept ("Invalid JSON"), which in turn failed profile slices that depend
+         on it (seen on Immunization.vaccineCode in a production eICR). A null-flavored code with no
+         coded translation keeps its data-absent-reason coding as before. -->
+    <xsl:variable name="vContentIsAbsentReasonOnly" as="xs:boolean" select="exists($content/fhir:extension) and empty($content/*[not(self::fhir:extension)])" />
+    <xsl:variable name="vTranslationHasCode" as="xs:boolean" select="$includeTranslations and exists((cda:translation | cda:code)[normalize-space(@code)])" />
     <xsl:element name="{$pElementName}">
       <xsl:choose>
         <xsl:when test="$pIncludeCoding = true()">
-          <coding>
-            <xsl:copy-of select="$content" />
-          </coding>
+          <xsl:if test="not($vContentIsAbsentReasonOnly and $vTranslationHasCode)">
+            <coding>
+              <xsl:copy-of select="$content" />
+            </coding>
+          </xsl:if>
           <xsl:if test="$includeTranslations">
             <xsl:copy-of select="$translations" />
           </xsl:if>

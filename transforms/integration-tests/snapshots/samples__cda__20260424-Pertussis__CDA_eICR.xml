@@ -2924,11 +2924,6 @@
             </category>
             <code>
                <coding>
-                  <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
-                     <valueCode value="unknown"/>
-                  </extension>
-               </coding>
-               <coding>
                   <system value="http://www.ama-assn.org/go/cpt"/>
                   <code value="80362"/>
                   <display value="HEPATITIS C RNA, QUANTITATIVE, PCR"/>
